@@ -1,35 +1,40 @@
-# 字母森林 🦊
+# Letter Forest 🦊
 
-[打开游戏](https://nuncazzz.github.io/letter-forest/)
+[Play Letter Forest](https://nuncazzz.github.io/letter-forest/?v=english-play-2)
 
-给小狐狸做饭、洗澡，照顾蛋宝宝：面向幼儿的字母情景小游戏，手机、平板和电脑浏览器都可以玩，无需安装。
+An English-only alphabet playground for little hands. Cook for Foxy, splash in the bath and hatch a new friend. Works in a phone, tablet or desktop browser without an account or installation.
 
-## 一起照顾小狐狸
+## Little Chef
 
-- **小小厨师**：听字母挑食材，拖进锅里，再搅一搅、端饭喂狐狸。
-- **洗香香**：搓掉正确的字母泡泡，洗掉小泥点，最后戳泡泡。
-- **蛋宝宝**：送字母星星暖蛋，敲开蛋宝宝，迎接小恐龙。
+Pick **Soup** or **Smoothie**. Listen for a letter, choose an ingredient, then swipe or tap to chop it into pieces. Add three ingredients, stir the soup or run the blender, then feed Foxy three bites or sips. Foxy opens wide, chews and asks for more. Tap Foxy's nose for a little reaction!
 
-每关三个字母任务，每次最多两个选择；支持点按和拖动。正确一次得 10 颗小星星，完成收尾再得 30 颗。完成任务可拿到帽子、玩具等礼物，在小窝穿戴和互动。每种任务有三件礼物，优先解锁未收藏的礼物。
+The recipe changes the food, utensil, mixing action and finished meal. Every drag also has a tap alternative. Chopping, mixing and feeding do not consume letter-finding time.
 
-首页「小游乐园」保留接豆豆、连单词勋章和贪吃蛇。
+## More places to play
 
-## 家长设置
+- **Bubble Bath:** rub or tap the letter bubbles to wash away mud, splash with the duck and pop the final bubbles.
+- **Egg Surprise:** bring letter stars to the egg, knock on the shell and meet a little dinosaur.
+- **Foxy's home:** collect presents, try on hats and bows, and play with the toys.
+- **Playground:** the original Letter Catch, Word Friends and Hungry Snake games remain available.
 
-底部「家长」入口可以自定义字母范围、掌握分组、大小写、指定单词、声音、动效和休息间隔。数字门槛只用于减少儿童误触。
+Each adventure uses three letter tasks, with at most two choices at once. Each correct letter earns 10 stars; completing the interactive ending earns 30 more. Wrong answers never remove points. Each adventure has three presents, with uncollected presents awarded first.
 
-找字母默认限时 60 秒，可设为 30 / 60 / 90 秒。新任务中的搅锅、喂饭、戳泡泡、敲蛋不扣倒计时；休息累计时间包含这些互动。选错不扣分，到时自动结算。切到后台自动暂停。
+## Grown-ups
 
-原有分组、得分、单词勋章和新玩具保存在当前浏览器本地，不跨设备同步。游戏得分不会自动修改家长标记的掌握程度。没有账号、广告或后台数据库。
+Use **Parents** to choose a custom letter range, mastery groups, uppercase/lowercase, word tasks, sound, motion and break intervals. The number-word gate helps prevent accidental taps; it is not account security.
 
-## 运行与发布
+Letter-finding time defaults to 60 seconds and can be set to 30, 60 or 90 seconds. The game pauses when hidden. Break reminders include chopping, mixing and feeding time, with at least 20 seconds per break.
 
-原生 HTML / CSS / JavaScript。下载仓库后，在目录运行 `python3 -m http.server 4173`，打开 http://localhost:4173。
+Progress stays in the current browser. Existing letter selections, groups, badges, scores and toys are preserved. Built-in group names are migrated to English; custom names remain as entered. Scores never automatically change parent-assigned mastery. Progress does not sync between devices. There are no ads or server accounts.
 
-GitHub Pages 使用 main 分支根目录。`index.html` 包含样式、逻辑、图形和原有音频，`quest-audio.js` 提供新场景语音；部署时保留这两个文件。更新提交后 Pages 会重新发布。
+## Voice
 
-## 声音
+All game guidance is English, using the Ana synthetic child voice. There are 65 bundled MP3 clips: 26 letter names, 10 words and 29 short prompts. The original alphabet and word recordings are unchanged. The game plays static audio and never calls a speech-generation service while playing. Speech takes priority over sound effects. Muting or an audio failure reveals the target letter.
 
-共 55 段内置 MP3：26 个字母、10 个单词、19 段中文提示。英文使用 Ana 合成女童声，中文使用晓伊活泼卡通音色的童声风格，不是真人儿童录音。运行时直接播放站内音频，不调用语音合成服务。字母发音优先，奖励音效不会盖住字母读音。静音或音频失败时显示目标字母。
+[Voice information](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support)
 
-[音色资料](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support)
+## Run and publish
+
+This repository contains a buildless static release. Run `python3 -m http.server 4173` and open http://localhost:4173.
+
+GitHub Pages serves the root of the `main` branch. Keep **index.html** and **english-audio-v2.js** together. The older quest-audio.js is retained for compatibility with previously cached pages; the English release does not load it.
