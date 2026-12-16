@@ -1,6 +1,6 @@
 # Letter Forest 🦊
 
-[Play Letter Forest](https://nuncazzz.github.io/letter-forest/?v=picture-talk-4)
+[Play Letter Forest](https://nuncazzz.github.io/letter-forest/?v=voice-play-5)
 
 An English-only alphabet playground for little hands. Cook for Foxy, splash in the bath and hatch a new friend. Works in a phone, tablet or desktop browser without an account or installation.
 
@@ -14,11 +14,21 @@ Tap a cookie to hear a letter and its word, followed by a request. For example, 
 
 The guest asks for a topping. Try their suggestion or invent a different cookie. Tap the cookie or drag it to your guest. Listen for “Here you go!” and “Thank you!” Tap the heart to reply “You're welcome!” Count strawberries, play notes or listen to color names as you paint. Tap a picture at the end of the round to hear the word and letter again.
 
+### Voice play
+
+1. Turn sound on. Find a cookie, stamp the picture if prompted, then add a topping. Tap the blue microphone.
+2. A grown-up can choose **Auto turns** or **Tap to talk** and allow microphone access. Listen to the example, then wait for the green **Your turn!** signal.
+3. Say **“Here you go!”** Your friend takes the cookie and says **“Thank you!”** Reply **“You're welcome!”** on the next green turn to make hearts appear.
+
+With **Auto turns**, the game listens after a topping and again after a spoken handoff. With **Tap to talk**, tap the mic for each phrase. Tap an active mic to stop. Change modes or turn voice play off under **Parents → Settings**. Reloading resets the game's choice.
+
+Each microphone turn lasts up to six seconds. The game checks just the expected phrase on your device. It does not save audio, send it anywhere or grade pronunciation. The recognizer was developed with synthetic speech. It can miss a phrase or mistake similar sounds for one. Try again, tap or drag at any time. The score is the same. For voice play, use the HTTPS link in a browser with microphone and AudioWorklet support.
+
 ### English away from the screen
 
 - Take turns at snack time. Ask “Can I have an apple?” Let your child pass it to you, say “Here you go!” or do both. Say “Thank you!” and swap roles.
 - Use a real hat to act out “Put on my hat!” and “Take it off!” Try “Where is my teddy bear?” with a favorite toy.
-- Open **Parents → Audio** to hear the words, questions and replies. The selected letters appear first in **Picture orders**. Switch picture orders off under **Parents → Settings** for a shorter game. The game never records or grades speech.
+- Open **Parents → Audio** to hear the words, questions and replies. The selected letters appear first in **Picture orders**. Switch picture orders off under **Parents → Settings** for a shorter game.
 
 ### Toppings and rewards
 
@@ -52,6 +62,8 @@ Progress stays in the current browser. Existing letter selections, groups, badge
 ## Voice
 
 All game guidance is English, using the Ana synthetic child voice. The game includes 164 bundled MP3 clips covering 26 letter names, 10 word-game words, 26 illustrated word pairs, 26 everyday requests and 76 other prompts. The original alphabet and word recordings are unchanged. The game plays static audio and never calls a speech-generation service while playing. Speech takes priority over sound effects. Muting or an audio failure reveals the target letter.
+
+The on-device phrase model was trained on synthetic examples generated locally with the [Piper en_US-libritts_r-medium voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/libritts_r/medium/MODEL_CARD), based on [LibriTTS-R by Koizumi et al.](https://www.openslr.org/141/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Only the compact classifier runs in the game.
 
 [Voice information](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support)
 
