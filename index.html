@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f0">
-  <meta name="description" content="Listen for a letter, stamp a picture cookie and speak English with your forest friends.">
+  <meta name="description" content="Make letter cookies, play with your forest friends and speak a little English along the way.">
   <title>Cookie Café · Letter Forest</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMjAiIGZpbGw9IiM1NDc0NWIiLz48cGF0aCBkPSJNMTggNDNDOSAyMCAzNyAxMyA0OCAxNWMyIDI2LTE2IDM4LTMwIDI4WiIgZmlsbD0iI2RmZTlhZCIvPjxwYXRoIGQ9Im0xNiA1MCAyMi0yNSIgc3Ryb2tlPSIjNTQ3NDViIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=">
   <style>
@@ -56,6 +56,39 @@
 @media(prefers-reduced-motion:reduce){.q-fox.mood-excited .friend-arm,.q-fox.mood-chew .friend-head,.q-feed-spoon,.q-booped .friend-head,.q-toy-cutter,.q-blender>svg,.q-blender .q-pot-food,.q-bite-hearts .filled,.q-bath-duck.toy-playing,.q-tasty-bite{animation:none!important}}
 .q-stage.recipe-smoothie .q-meal-dish{display:none}.q-stage.recipe-smoothie .q-feed-spoon{left:50%;transform:translateX(-50%);top:43%;width:200px;height:188px}.q-stage.recipe-smoothie .q-feed-spoon .q-action-hand{right:5%;top:58%}.q-stage.recipe-smoothie.feast .q-meal-dish{display:block;left:50%;top:39%;width:155px;height:145px}.q-fox .friend-head{transform-box:fill-box;transform-origin:center 65%}
 .q-fox.mood-chew .friend-head,.pet-wiggle .friend-head{transform-origin:center 65%;transform-box:fill-box}
+
+/* Put the playable letters into the bath, around the egg and on the food. */
+.q-play .q-clock,.q-play .q-instruction{display:none}
+.q-play .q-mission:empty{height:clamp(35px,9svh,94px)}
+.q-play .q-stage{max-height:710px;margin:auto}
+.q-play .q-options{inset:0;transform:none;pointer-events:none;display:block}
+.q-play .q-token{position:absolute;pointer-events:auto;translate:-50% -50%;display:grid;place-items:center}
+.q-play .q-token strong,.ingredient-letter,.q-letter-pop{font-family:Fredoka,ui-rounded,sans-serif;font-weight:650}
+.q-play .token-bath{--bubble:min(23vw,15svh,124px);width:var(--bubble);height:var(--bubble);box-shadow:inset -5px -7px 5px #93c9e440,inset 0 3px 4px white,0 4px 8px #44788530;background:radial-gradient(circle at 32% 24%,#fffc 0 7%,transparent 8%),radial-gradient(circle at 48% 50%,#f9ffffe8 10%,#b4f2f4dc 63%,#faf3ff 72%,#7cd4cb)}
+.q-play .token-bath strong{color:#166b82;font-size:calc(var(--bubble)*.48)}
+.q-play .token-bath[data-piece="0"]{left:max(16%,calc(50% - 167px));top:34%}
+.q-play .token-bath[data-piece="1"]{left:50%;top:60%}
+.q-play .token-bath[data-piece="2"]{left:min(84%,calc(50% + 167px));top:33%}
+.q-play .q-bath-duck{left:57%;bottom:9%}
+.q-play .token-hatch{--star:min(28vw,21svh,161px);width:var(--star);height:var(--star);padding:0}
+.q-play .token-hatch strong{font-size:calc(var(--star)*.3);color:#864419}
+.q-play .token-hatch[data-piece="0"]{left:23%;top:54%}
+.q-play .token-hatch[data-piece="1"]{left:50%;top:73%}
+.q-play .token-hatch[data-piece="2"]{left:77%;top:54%}
+.q-play .q-letter-pop,.q-play .ingredient-letter{position:absolute;display:grid;place-items:center;pointer-events:none;line-height:1;color:#7e421f;background:#fff9e2;border:3px solid white;border-radius:50%;box-shadow:0 4px #edbc76,0 6px 10px #65321338}
+.q-play .q-letter-pop{z-index:7;left:50%;top:45%;translate:-50% -50%;width:min(18vw,95px);aspect-ratio:1;font-size:min(12vw,64px);animation:letterSteam 1.15s ease-out forwards}
+.q-play .ingredient-letter{width:31%;aspect-ratio:1;font-size:clamp(32px,6svh,48px);top:34%;left:32%;rotate:-9deg}
+.q-play .q-chop-target:active .ingredient-letter{scale:1.2}
+@keyframes letterSteam{0%{scale:.5}35%,60%{scale:1.1;opacity:1}100%{opacity:0;translate:-50% -160%}}
+@media(max-height:520px) and (orientation:landscape){
+ .q-play{min-height:318px}
+ .q-play .q-adventure-main{max-width:100%;height:145svh;zoom:.68}
+ .q-play .q-mission{height:61px}
+ .q-play .q-mission:empty{height:24px}
+ .q-play .q-token.token-bath{--bubble:100px}
+ .q-play .q-token.token-hatch{--star:132px}
+}
+
 
 </style>
   <style>
@@ -565,6 +598,77 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(prefers-reduced-motion:reduce){.chat-friend,.chat-wing{animation:none!important}}
 .low-motion .chat-friend,.low-motion .chat-wing{animation:none!important}
 
+/* Free play. The toys live on the counter, not in the topping dishes. */
+.cafe .mini-cookie{display:block;width:1.9em;height:1.9em;rotate:-9deg;filter:drop-shadow(0 .08em .04em #80360255)}
+.cookie-pal{position:absolute;display:block;right:-3%;bottom:0;width:42%;aspect-ratio:1;rotate:11deg;pointer-events:none;
+  filter:drop-shadow(0 2px 0 ivory) drop-shadow(0 -2px 0 ivory) drop-shadow(2px 0 0 ivory) drop-shadow(-2px 0 0 ivory) drop-shadow(0 4px 2px #733c1c61)}
+.play-cafe .ca-choices{gap:min(4vw,7svh)}
+.play-cafe .ca-choices .ca-plate:active .cookie-pal{rotate:-10deg}
+.play-cafe .ca-choices .ca-plate:nth-child(2) .cookie-pal{rotate:-10deg}
+.play-cafe .ca-choices .ca-cookie b{inset:0 3% 5% 0}
+.play-cafe .ca-choices .ca-plate:nth-child(2){translate:0 -3%}
+.play-cafe .play-wish{font-size:calc(var(--size)*.105)}
+.icing-board{position:absolute;z-index:3;left:50%;top:78.6%;transform:translate(-50%,-50%)}
+.cafe .icing-plate{--plate:min(57vw,38.5svh);animation:iceUp .35s ease-out;touch-action:none}
+.cafe .icing-plate:hover,.cafe .icing-plate:active{transform:none}
+.icing-plate .ca-cookie{width:90%}
+.icing-art{position:absolute;width:76%;height:76%;top:12%;left:12%;overflow:visible;--jam:#a33358}
+.color-1 .icing-art{--jam:#924720}.color-2 .icing-art{--jam:#216382}
+.icing-done{width:70%;height:70%;top:15%;left:15%}
+.icing-tip,.icing-hand{filter:drop-shadow(0 .4svh .22svh #76371570)}
+.icing-tip{pointer-events:none}
+.icing-hand{position:absolute;width:25%;aspect-ratio:1;right:1%;bottom:5%;border-radius:50%;color:#914720;display:grid;place-items:center;background:#fffcdf;border:3px solid white;animation:iceHand 1.75s ease-in-out infinite}
+.icing-hand .icon{width:70%;height:70%;fill:#ffdc87}
+.icing-hand.hide-hand{visibility:hidden}
+@keyframes iceUp{from{scale:.72;rotate:-9deg}}
+@keyframes iceHand{0%,90%,100%{transform:translate(10%,6%) rotate(-28deg)}45%{transform:translate(-90%,-60%) rotate(-18deg)}}
+.cafe .play-prop{position:absolute;z-index:2;width:min(23vw,23svh);aspect-ratio:1;bottom:-3.6svh;left:max(4vw,calc(50% - 62svh));isolation:isolate;touch-action:manipulation}
+.play-prop:before{content:"";position:absolute;inset:83% 12% 3%;background:#72330844;filter:blur(4px);border-radius:50%;z-index:-1}
+.prop-toy{display:grid;place-items:center;width:100%;height:100%;transform-origin:50% 90%;filter:drop-shadow(0 3px 2px #86431b42);font-size:min(15vw,14svh)}
+.prop-toy>img,.prop-toy>svg{width:98%;height:auto;max-height:100%;object-fit:contain}
+.prop-E .prop-toy>img{width:92%}
+.waiting .prop-toy{animation:propHello .5s ease-out,propRock 3.7s .6s ease-in-out infinite}
+.play-prop.waiting:after{content:"✦";position:absolute;top:6%;left:12%;font-size:calc(var(--size)*.12);color:#fffefa;text-shadow:0 0 .1em #fba920,0 .02em .1em #c77401;animation:caTwinkle 2.15s ease-in-out infinite}
+.play-prop .play-pal,.play-prop .apple-pal{position:absolute;z-index:2;width:56%;bottom:0;right:-20%;font-size:.61em}
+.play-prop .apple-pal{bottom:43%;right:-4%;rotate:12deg}
+.cozy-quilt{position:absolute;bottom:2%;width:91%;height:36%;rotate:-6deg;border-radius:16% 15% 30% 35%;border-top:.11em solid #fffdec;background:repeating-linear-gradient(90deg,#fff4 0 12%,transparent 12% 24%),repeating-linear-gradient(#ffbdc1 0 24%,#e47a90 24% 48%);box-shadow:0 3px 0 #b64e699e}
+.suds{position:absolute;width:27%;aspect-ratio:1;bottom:4%;left:10%;background:radial-gradient(circle at 31% 28%,#fff 12%,#c2f3ff 17%,#a6e6f5 68%,#fff 77%);border:2px solid white;border-radius:100%;box-shadow:.25em .05em #eefffd,.56em -.02em #d1fbff,.72em -.38em -.025em #b6f3ff,-.1em -.19em 0 -.02em #fff}
+.play-bits{position:absolute;inset:0;overflow:visible;pointer-events:none;font-size:calc(var(--size)*.122)}
+.play-bits i{position:absolute;font-style:normal;left:41%;top:24%;font-weight:700;opacity:0;color:#f4587d;paint-order:stroke fill;-webkit-text-stroke:.115em ivory;animation:toyBits 1.26s ease-out both;animation-delay:calc((1 + var(--side))*.084s)}
+.play-bits i:nth-child(2){color:#f8ae10}.play-bits i:last-child{color:#26abc6}
+.prop-D .play-bits i,.prop-F .play-bits i{color:#9ae7ff}
+.prop-toy.toy-spin{animation:propSpin .8s ease-in-out}
+.prop-toy.toy-soft{animation:propSoft 1.1s ease-in-out}
+.prop-toy.toy-jump{animation:propJump .85s ease-out}
+.play-cafe .ca-chip{width:31%;height:31%;top:-2%;left:62%}
+.play-cafe .chip-1{top:59%;left:3%}.play-cafe .chip-2{top:60%;left:66%}
+.play-cafe .chip-3{top:3%;left:2%}.play-cafe .chip-4{top:77%;left:32%}
+@keyframes propHello{from{transform:translateY(-34%) scale(.38)}65%{transform:scale(1.1)}}
+@keyframes propRock{0%,22%,100%{rotate:0deg}6%,16%{rotate:-8deg}11%{rotate:9deg}}
+@keyframes propJump{20%,70%{transform:translateY(-25%) rotate(-12deg)}43%,90%{transform:scale(1.08,.88)}}
+@keyframes propSoft{50%{transform:translateY(3%) rotate(-14deg) scale(.9)}}
+@keyframes propSpin{20%,60%{rotate:16deg;scale:1.08}40%,80%{rotate:-16deg}}
+@keyframes toyBits{0%{transform:scale(.3)}24%,70%{opacity:1}100%{opacity:0;transform:translate(calc(1.65em*var(--side)),-2.45em) rotate(calc(34deg*var(--side)))}}
+@media(max-aspect-ratio:1/1){
+ .cafe .play-prop{left:1vw;width:21vw}
+ .play-cafe .play-wish{font-size:calc(var(--size)*.091);left:48%}
+}
+@media(max-aspect-ratio:3/4){
+ .play-cafe .ca-choices{gap:2vw}
+ .play-cafe .ca-choices .ca-plate{--plate:29vw}
+ .play-cafe .play-wish{left:50%;translate:-50% 0;top:-32%;max-width:95vw;font-size:calc(var(--size)*.098)}
+ .play-cafe .play-wish:before{left:27%}
+ .cafe .play-prop{left:1.8vw;width:min(25vw,14svh);bottom:-2svh}
+ .play-prop .prop-toy{font-size:min(17vw,9svh)}
+ .cafe .icing-plate{--plate:min(71vw,37svh)}
+ .icing-board{top:79%}
+ .icing-hand{right:0}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .cafe .icing-plate{--plate:40svh}
+}
+
+
 </style>
 </head>
 <body>
@@ -604,7 +708,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     {id:'cup',emoji:'☕',cn:'Cup',color:'#b1c6ce'},
     {id:'fish',emoji:'🐠',cn:'Fish',color:'#e8b087'}
   ];
-  const defaults=()=>({version:2,groups:[{id:'new',name:'New',color:'#c7cebc'},{id:'learning',name:'Learning',color:'#d9be82'},{id:'familiar',name:'Familiar',color:'#b6a3c8'},{id:'mastered',name:'Mastered',color:'#8eab7c'}],progress:{upper:{},lower:{}},nextClues:[],settings:{sound:true,story:true,pictures:true,lower:false,lowMotion:false,restMinutes:5,hints:true,duration:60,speed:'slow'},task:{letters:['A','B','C','D','E','F'],case:'upper',words:['cat','dog']},badges:[],stickers:[],forest:{toys:[],wearing:'',completed:0},scores:{cafe:0,beans:0,words:0,snake:0,kitchen:0,bath:0,hatch:0},history:[]});
+  const defaults=()=>({version:2,groups:[{id:'new',name:'New',color:'#c7cebc'},{id:'learning',name:'Learning',color:'#d9be82'},{id:'familiar',name:'Familiar',color:'#b6a3c8'},{id:'mastered',name:'Mastered',color:'#8eab7c'}],progress:{upper:{},lower:{}},nextClues:[],settings:{guided:false,sound:true,story:true,pictures:true,lower:false,lowMotion:false,restMinutes:5,hints:true,duration:60,speed:'slow'},task:{letters:['A','B','C','D','E','F'],case:'upper',words:['cat','dog']},badges:[],stickers:[],forest:{toys:[],wearing:'',completed:0},scores:{cafe:0,beans:0,words:0,snake:0,kitchen:0,bath:0,hatch:0},history:[]});
   function restore(input){
     const d=defaults();if(!input||![1,2].includes(input.version))return d;
     const s=input;
@@ -616,7 +720,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     for(const c of ['upper','lower'])for(const l of alphabet)if(d.groups.some(g=>g.id===s.progress?.[c]?.[l]))d.progress[c][l]=s.progress[c][l];
     if(Array.isArray(s.nextClues))d.nextClues=alphabet.filter(l=>s.nextClues.includes(l));
-    for(const k of ['sound','lower','hints','pictures','story'])if(typeof s.settings?.[k]==='boolean')d.settings[k]=s.settings[k];
+    for(const k of ['guided','sound','lower','hints','pictures','story'])if(typeof s.settings?.[k]==='boolean')d.settings[k]=s.settings[k];
     if(s.version===2&&typeof s.settings?.lowMotion==='boolean')d.settings.lowMotion=s.settings.lowMotion;
     if([3,5,8].includes(s.settings?.restMinutes))d.settings.restMinutes=s.settings.restMinutes;
     if([30,60,90].includes(s.settings?.duration))d.settings.duration=s.settings.duration;
@@ -644,8 +748,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   function createGame(mode,state){return {mode,status:'ready',case:state.task.case,letters:[...state.task.letters],wordScope:[...state.task.words],duration:state.settings.duration,remaining:state.settings.duration*1000,score:0,hits:0,misses:0,round:0,target:'',targetCase:'upper',nodes:[],selected:[],beans:[],spawnIn:0,id:0,word:null,wordQueue:[],tail:[{x:30,y:76},{x:23,y:76},{x:16,y:76}],food:[],moving:false,path:[],travel:0,newBadges:[],playedMs:0,ended:false};}
   // A cafe round is three orders. Only the order phase spends letter time.
-  function openCafe(state){
+  function openCafe(state,freePlay=false){
     const game=createGame('cafe',state);
+    game.freePlay=freePlay;
     game.cafe={guest:0,phase:'order',served:[],servedWords:[],queue:[],items:[],toppings:[],popped:[],idle:0,elapsed:0};
     cafeOrder(game);
     return game;
@@ -659,14 +764,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     game.target=c.queue.shift();
     game.targetCase=chooseCase(game.case,game.round++);
     game.audioFailed=false;
-    const options=game.round===1&&game.letters.join('')==='ABCDEF'
+    let options=game.round===1&&game.letters.join('')==='ABCDEF'
       ? (game.target<'D'?['A','B','C']:['D','E','F'])
       : shuffle([game.target,...shuffle(game.letters.filter(l=>l!==game.target)).slice(0,2)]);
-    Object.assign(c,{phase:'order',items:options,stamps:[],stamped:false,question:false,answer:null,pictureTries:0,thanked:false,toppings:[],popped:[],elapsed:0,idle:0,misses:0,selected:-1});
+    if(game.freePlay){
+      // Offer new ingredients first. There is no correct plate in free play.
+      const tried=c.servedWords.map(w=>w.letter);
+      const fresh=shuffle(game.letters.filter(l=>!tried.includes(l)));
+      options=[...fresh,...shuffle([...new Set(tried)])].slice(0,3);
+      if(game.round===1&&game.letters.join('')==='ABCDEF')options=['A','B','E'];
+      game.target='';
+    }
+    Object.assign(c,{icing:0,pouring:false,friend:null,joined:false,phase:'order',items:options,stamps:[],stamped:false,question:false,answer:null,pictureTries:0,thanked:false,toppings:[],popped:[],elapsed:0,idle:0,misses:0,selected:-1});
   }
   function pickCookie(game,index,pictures=false){
     const c=game.cafe;
     if(game.status!=='playing'||c.phase!=='order'||!c.items[index])return 'ignored';
+    if(game.freePlay){
+      game.target=c.items[index];c.selected=index;c.elapsed=0;
+      c.phase='icing';return c.phase;
+    }
     if(c.items[index]!==game.target){game.misses++;c.misses++;return 'wrong';}
     c.selected=index;c.elapsed=0;award(game,10);
     if(pictures){
@@ -674,6 +791,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       c.stamps=shuffle([game.target,...other]);c.phase='picture';
     }else c.phase='decorate';
     return c.phase;
+  }
+  function iceCookie(game,amount){
+    const c=game.cafe;
+    if(!game.freePlay||game.ended||game.status!=='playing'||c.phase!=='icing'||!Number.isFinite(amount)||amount<=0)return false;
+    c.icing=Math.min(1,c.icing+amount);
+    if(c.icing<1)return false;
+    c.phase='decorate';c.elapsed=0;c.pouring=false;
+    return award(game,10);
   }
   function pickStamp(game,index){
     const c=game.cafe;
@@ -711,27 +836,49 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     do{c.guest=(c.guest+1)%3;}while(c.served.some(id=>Math.floor(id/3)===c.guest));
     cafeOrder(game);return 'order';
   }
-  function prepareQuest(game){
+  function prepareQuest(game,freePlay=false){
     if(!isQuest(game.mode))return;
+    game.freePlay=freePlay;
     game.quest={step:0,goal:3,phase:'choose',reactionMs:0,voiceDone:false,playCount:0,chops:0,feedCount:0,recipe:'soup',popped:[],idleMs:0,misses:0,complete:false,choices:[]};
     nextQuestLetter(game);
   }
   function nextQuestLetter(game){
     const q=game.quest;if(!q||q.step>=q.goal)return;
+    if(game.freePlay){
+      if(!q.pieces){
+        const letters=shuffle(game.letters);
+        q.pieces=Array.from({length:q.goal},(_,i)=>({l:letters[i%letters.length],id:String(++game.id),slot:i,form:chooseCase(game.case,i)}));
+      }
+      game.targetCase=chooseCase(game.case,game.round++);
+      q.choices=q.pieces.slice();q.phase='choose';q.reactionMs=0;q.voiceDone=false;
+      game.target='';game.audioFailed=false;
+      if(game.mode==='kitchen'){
+        game.target=q.pieces.shift().l;q.phase='prep';q.step++;q.chops=0;
+      }
+      return;
+    }
     game.target=targets(game.letters,game.target);game.targetCase=chooseCase(game.case,game.round++);game.audioFailed=false;
     q.choices=shuffle([game.target,...shuffle(game.letters.filter(l=>l!==game.target)).slice(0,1)]).map(l=>({id:String(++game.id),l}));
     q.phase='choose';q.idleMs=0;q.misses=0;q.reactionMs=0;q.voiceDone=false;
   }
   function chooseQuest(game,id){
-    const q=game.quest;if(!q||game.ended||game.status!=='playing'||q.phase!=='choose')return 'ignored';
+    const q=game.quest;
+    if(!q||game.ended||game.status!=='playing')return 'ignored';
+    if(game.freePlay&&game.mode!=='kitchen'&&q.phase==='reaction'&&q.pieces.some(piece=>piece.id===id))nextQuestLetter(game);
+    if(q.phase!=='choose')return 'ignored';
     const choice=q.choices.find(c=>c.id===id);if(!choice)return 'ignored';
+    if(game.freePlay){
+      game.target=choice.l;game.targetCase=choice.form;
+      q.pieces=q.pieces.filter(piece=>piece.id!==id);q.choices=q.pieces.slice();
+      q.lastSlot=choice.slot;
+    }
     if(choice.l!==game.target){game.misses++;q.misses++;q.idleMs=0;return 'wrong';}
     award(game,10);q.step++;q.chops=0;q.phase=game.mode==='kitchen'?'prep':'reaction';q.reactionMs=0;q.voiceDone=false;q.idleMs=0;
     return 'correct';
   }
   function questPlay(game,bubble){
     const q=game.quest;if(!q||q.complete||game.ended||game.status!=='playing'||!['prep','finale','serve'].includes(q.phase))return 'ignored';
-    if(q.phase==='prep'){q.chops++;if(q.chops<3)return 'chop';q.phase='reaction';q.reactionMs=0;q.voiceDone=true;return 'ingredient';}
+    if(q.phase==='prep'){q.chops++;if(q.chops<3)return 'chop';if(game.freePlay)award(game,10);q.phase='reaction';q.reactionMs=0;q.voiceDone=true;return 'ingredient';}
     if(q.phase==='serve'){q.feedCount++;q.phase='feast';q.reactionMs=0;q.voiceDone=false;return 'feast';}
     if(game.mode==='bath'){const slot=bubble===undefined?[0,1,2].find(i=>!q.popped.includes(i)):Number(bubble);if(![0,1,2].includes(slot)||q.popped.includes(slot))return 'ignored';q.popped.push(slot);}
     q.playCount++;
@@ -750,7 +897,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(game.selected.length===game.word.id.length){game.score+=30;game.status='reward';return 'complete';}
     return 'correct';
   }
-  function advance(game,dt){if(game.status!=='playing'||game.ended||(game.quest&&game.quest.phase!=='choose')||(game.cafe&&game.cafe.phase!=='order'))return false;const elapsed=Math.max(0,Math.min(dt,1000));game.remaining=Math.max(0,game.remaining-elapsed);game.playedMs+=elapsed;return game.remaining===0;}
+  function advance(game,dt){
+    if(game.freePlay){
+      if(game.status==='playing'&&!game.ended)game.playedMs+=Math.max(0,Math.min(dt,1000));
+      return false;
+    }
+    if(game.status!=='playing'||game.ended||(game.quest&&game.quest.phase!=='choose')||(game.cafe&&game.cafe.phase!=='order'))return false;const elapsed=Math.max(0,Math.min(dt,1000));game.remaining=Math.max(0,game.remaining-elapsed);game.playedMs+=elapsed;return game.remaining===0;}
   function finish(game,state,at=Date.now()){
     if(game.ended)return false;game.ended=true;game.status='result';
     if(game.quest?.complete){
@@ -763,7 +915,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     state.scores[game.mode]=Math.max(state.scores[game.mode]||0,game.score);
     state.history.unshift({at,mode:game.mode,score:game.score,total:game.hits,activeSeconds:Math.round(game.playedMs/1000),case:game.case,letters:[...game.letters]});state.history=state.history.slice(0,100);return true;
   }
-  const api={openCafe,pickCookie,pickStamp,addCandy,serveCookie,catchCandy,nextGuest,alphabet,words,quests,treasures,isQuest,prepareQuest,nextQuestLetter,chooseQuest,questPlay,defaults,restore,shuffle,glyph,chooseCase,targets,wordNodes,createGame,award,connect,advance,finish};
+  const api={openCafe,pickCookie,iceCookie,pickStamp,addCandy,serveCookie,catchCandy,nextGuest,alphabet,words,quests,treasures,isQuest,prepareQuest,nextQuestLetter,chooseQuest,questPlay,defaults,restore,shuffle,glyph,chooseCase,targets,wordNodes,createGame,award,connect,advance,finish};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Forest=api;
 })(typeof window!=='undefined'?window:globalThis);
 
@@ -1009,7 +1161,20 @@ const CafeVoice=(()=>{
       }
       const start=Math.max(0,first+space-3)*step;
       const sample=buffer.subarray(start,end);
-      if(topic){heard=true;return classify(sample,topic);}
+      if(topic){
+        heard=true;
+        const answer=classify(sample,topic);
+        // A handoff can be offered in place of talking about the toy.
+        if(!answer&&topic.startsWith('play-')&&typeof CAFE_WEIGHTS!=='undefined'&&sample.length>=9700){
+          const score=scores(sample)[1];
+          if(score>=.59)return 'give';
+          if(score>=.16){
+            const slower=Float32Array.from({length:Math.floor(sample.length/.8)},(_,i)=>sample[Math.floor(i*.8)]);
+            if(scores(slower)[1]>=.68)return 'give';
+          }
+        }
+        return answer;
+      }
       const score=scores(sample)[cls];
       if(score>=.52)return true;
       if(score<.16)return false;
@@ -1441,6 +1606,10 @@ if(typeof module!=='undefined'&&module.exports)module.exports={ANSWERS,BRANCHES,
 // Match words in a longer local transcript. Do not echo, display, persist or
 // send arbitrary text. A turn can only choose a line in this story.
 function answerTopics(topic){
+  if(/^play-[A-Z]$/.test(topic)){
+    const l=topic.at(-1);
+    return 'CDGJNOTW'.includes(l)?[l,'agree','help']:[l,'help'];
+  }
   if(topic==='sound')return ['sound','agree','help'];
   if(topic==='agree')return ['agree','help'];
   return Object.hasOwn(BRANCHES,topic)?[topic,'help']:[];
@@ -1454,6 +1623,11 @@ function answerFromWords(topic,words){
   const topics=answerTopics(topic);
   if(!topics.length)return '';
   if(/\b(i dont know|not sure|no idea|help me|tell me|dunno)\b/.test(text))return 'help-0';
+  if(topic.startsWith('play-')&&/^(?:here you (?:go|are)|there you go)(?: foxy)?$/.test(text))return 'give';
+  if(topic==='play-X'){
+    if(/\b(high|higher)\b/.test(text))return 'X-0';
+    if(/\b(low|lower)\b/.test(text))return 'X-1';
+  }
   if(topic==='agree'||topic==='sound'){
     if(/\b(dont|cant|cannot|not|no|nope|nah)\b/.test(text))return 'agree-1';
   }
@@ -1478,14 +1652,231 @@ if(typeof module!=='undefined'&&module.exports)Object.assign(module.exports,{ans
 </script>
 <script>
 'use strict';
+// A friend or toy lives on the counter while the child decorates the cookie.
+// Each row has a spoken opening, a touch action and the short voice reactions
+// in the same order as ANSWERS. No answer is required to feed a guest.
+const PLAY_SCENES={
+ A:["Who's in my apple?",'Tickle the apple',0,"A worm! Wiggle with me?","A caterpillar! Want a bite?","A bug! Let's follow it!"],
+ B:["Banana! What can we make?",'Blend the banana',1,"Mash it! Want pancakes?","A smoothie! Ready to spin?","A bite? Me too!"],
+ C:["Kitty's in bed. Night-night?",'Tuck the kitten in',1,"So cozy! Blanket?","Sleepy kitty. Sing with me?","Hiding! Peekaboo!"],
+ D:["Muddy paws! Bath time?",'Wash the puppy',0,"Bath time! More bubbles?","A towel! Dry his paws?","Outside! Want a walk?"],
+ E:["Knock, knock! Who's inside?",'Hatch the egg',0,"A chick! Can you cheep?","A duckling! Can you quack?","A bird! Make a nest?","Wow! Can you roar?"],
+ F:["Oh! What's in the water?",'Splash with the fish',1,"Our shadow! Stay still?","Big fish! Swim with me?","A boat! Shh!"],
+ G:["Look! Tiny grapes. Want one?",'Share the grapes',1,"Sunny and hot! Want one?","Raisins! Want some?","Old grapes! Want a taste?"],
+ H:["My hat! Let's play boats!",'Sail the hat',0,"A boat! Blow with me?","A bowl! Make some soup?","An umbrella! Come under!"],
+ I:["Uh-oh! My ice cream's dripping!",'Catch the drips',1,"A bowl! Want a scoop?","Quick! Want a lick?","Oops! Wipe my hands?"],
+ J:["Juice! Want to share?",'Pour some juice',0,"Two cups! Ready?","Your turn! Want a sip?","More juice? Let's squeeze!"],
+ K:["My kite's stuck! Who can help?",'Loosen the kite string',2,"Daddy! Wave to Daddy?","Mommy! Wave to Mommy?","Let's ask for help!"],
+ L:["Too sour! What can we add?",'Stir the lemonade',1,"Sugar! Want to stir?","Honey! More, please?","Fruit! Want to squeeze it?"],
+ M:["Oops! I spilled my milk!",'Wipe up the milk',0,"A towel! Help me wipe?","Let's clean up! Together?","Little helper! Want to help?"],
+ N:["Baby birds! Cold, huh?",'Tuck in the birds',0,"A blanket! Tuck them in?","So soft! Sing with me?","A nest! Want to help?"],
+ O:["Orange! Want some?",'Share the orange',1,"Peel it! Want a bite?","One each! Ready?","Juice! Want to squeeze?"],
+ P:["Oh, my pear! What happened?",'Catch the pear',0,"It fell! Pick it up?","Ouch! A bump! Cuddle?","So soft! Wrap it up?"],
+ Q:["Let's bake! What do we need?",'Bake with the queen',1,"All dressed up! Ready?","Let's mix! Want a turn?","Yum! Stir it in?"],
+ R:["Rainbow slide! Where to?",'Slide down the rainbow',3,"Splash! Want to swim?","Flowers! Can you smell them?","Home! Nap time?","Up high! Want to fly?"],
+ S:["Twinkle, twinkle! Where's my star?",'Wake the star',0,"A cloud! Blow it away?","Up there! Take a peek?","Sleepy star. Sing with me?"],
+ T:["Teddy's sad. A hug?",'Hug Teddy',1,"That's sweet! A hug too?","A hug! Big squeeze?","Lights on?"],
+ U:["Rain! Come under my umbrella!",'Keep Bunny dry',0,"Come closer! Room for two?","All dry! Nice and warm?","Home! Shall we go in?"],
+ V:["Let's play some music!",'Play the violin',2,"Softly! Like this?","Take a look?","Again? Let's play!"],
+ W:["So heavy! Help me?",'Roll the watermelon',2,"Together! Ready?","A cart! Lift it in?","Roll it to me?"],
+ X:["Let's play! High or low?",'Play a tune',2,"High! Want to sing?","Low! Sing with me?","Both! Ready?"],
+ Y:["Oh no! My yo-yo's stuck!",'Pull the yo-yo',2,"A knot! Help me?","Uh-oh! Fix it?","Give it a pull?"],
+ Z:["Hi, Zebra! Look at you!",'Play peekaboo with Zebra',0,"Stripes! Want to look?","So tall! Stretch with me?","Peekaboo! Again?"]
+};
+const PLAY_ENDS={
+  chick:'Cheep, cheep! Hi, chick!',duck:'Quack, quack! Hi, ducky!',chickDuck:'Quack! A duck came too!',duckChick:'Cheep! A chick came too!',
+  no:'Okay!',quiet:'Shh. Night-night!',help:"Let's play!",repeat:'Show me!',wiggle:'Wiggle, wiggle!',look:'Peekaboo!',walk:'Here we go!',
+  mix:'Mix, mix, mix!',blend:'Whizz! All done!',taste:'Mmm! Yummy!',sleep:'Night-night!',sing:'La la la!',wash:'Pop! All clean!',wipe:'All clean!',
+  nest:'Nice and cozy!',roar:'Roar!',still:'Shh!',swim:'Splash, splash!',blow:'Whoosh!',invite:'Come on in!',pour:'There you go!',squeeze:'Squeeze!',
+  wave:'Hello!',wrap:'Nice and warm!',float:'Up we go!',hug:'I love you!',light:'Lights on!',lift:'Up, up, up!',roll:'Here it comes!',low:'La, la, la!',pull:'Boing!'
+};
+const PLAY_LINES=Object.fromEntries([
+  ...Object.entries(PLAY_SCENES).flatMap(([letter,[intro,,, ...replies]])=>[
+    ['play-ask-'+letter,intro],...replies.map((line,i)=>['play-say-'+letter+'-'+i,line])]),
+  ...Object.entries(PLAY_ENDS).map(([key,text])=>['play-end-'+key,text]),
+  ['play-icing',"Let's add icing!"],['play-bath',"Bath time!"],['play-hatch',"Let's hatch an egg!"],
+  ['play-chef',"Let's cook!"],['play-mine','Can I have a cookie?'],['play-more','One more, please!']
+]);
+if(typeof module!=='undefined'&&module.exports)module.exports={PLAY_LINES,PLAY_SCENES,PLAY_ENDS};
+
+</script>
+<script>
+'use strict';
+// Each new M starts a new icing stroke. The child controls the pace.
+// A quick tap pipes the whole letter, without judging a child's tracing.
+const ICING_PATHS={
+  A:'M19 85L50 14L81 85M30 61H70',B:'M27 85V15H53C81 15 80 48 54 48H27M54 48C86 48 84 85 53 85H27',
+  C:'M76 26C32 -13 -3 65 39 83Q59 91 76 74',D:'M26 85V15H45C89 15 89 85 45 85Z',
+  E:'M74 15H27V85H74M27 49H65',F:'M74 15H27V85M27 49H64',G:'M77 27C41 -10 1 42 28 75Q48 95 78 77V52H56',
+  H:'M23 15V85M77 15V85M23 50H77',I:'M29 15H71M50 15V85M29 85H71',J:'M35 15H75M65 15V64Q65 86 45 86Q26 86 24 69',
+  K:'M25 15V85M74 15L25 56M43 41L77 85',L:'M27 15V85H75',M:'M15 85V15L50 62L85 15V85',
+  N:'M23 85V15L77 85V15',O:'M50 14C7 14 7 86 50 86C93 86 93 14 50 14Z',P:'M27 85V15H52C85 15 85 56 52 56H27',
+  Q:'M50 14C9 14 9 82 50 82C91 82 91 14 50 14ZM59 64L80 86',R:'M27 85V15H52C85 15 85 54 52 54H27M50 54L77 85',
+  S:'M74 24C46 -1 0 30 46 47C107 63 57 103 23 76',T:'M19 15H81M50 15V85',U:'M23 15V57C23 95 77 95 77 57V15',
+  V:'M20 15L50 85L80 15',W:'M12 16L31 84L50 35L69 84L88 16',X:'M23 15L77 85M77 15L23 85',
+  Y:'M21 15L50 50L79 15M50 50V85',Z:'M23 15H77L23 85H77',
+  a:'M73 35V83M73 59C73 25 26 25 26 59C26 93 73 93 73 59',b:'M27 13V83M27 59C27 25 75 25 75 59C75 93 27 93 27 59',
+  c:'M71 42C56 25 26 36 26 59S55 93 71 76',d:'M73 13V83M73 59C73 25 25 25 25 59C25 93 73 93 73 59',
+  e:'M26 58H75C75 26 25 24 25 58C25 80 47 92 69 77',f:'M67 17Q44 9 44 35V83M26 40H64',
+  g:'M73 29V68Q73 98 32 84M73 49C73 18 27 18 27 49C27 79 73 79 73 49',h:'M28 14V83M28 58C28 28 73 26 73 57V83',
+  i:'M50 39V83M50 16V17',j:'M57 34V69Q57 93 34 85M57 13V14',k:'M29 14V83M69 34L29 63M47 50L73 83',
+  l:'M46 14V73Q46 83 56 83',m:'M16 36V83M16 53C16 27 50 27 50 53V83M50 53C50 27 84 27 84 53V83',
+  n:'M27 35V83M27 57C27 28 73 25 73 57V83',o:'M50 34C17 34 17 84 50 84C83 84 83 34 50 34Z',
+  p:'M27 28V89M27 49C27 18 74 18 74 49C74 80 27 80 27 49',q:'M73 28V89M73 49C73 18 26 18 26 49C26 80 73 80 73 49',
+  r:'M33 35V83M33 61Q33 34 67 34',s:'M68 40C48 27 14 47 48 57C91 68 55 95 29 77',
+  t:'M44 18V67Q44 89 68 81M26 38H66',u:'M27 35V62C27 93 73 90 73 61M73 35V83',
+  v:'M25 35L50 83L75 35',w:'M13 35L31 83L50 42L69 83L87 35',x:'M28 35L72 83M72 35L28 83',
+  y:'M26 28L50 69M75 28L49 74Q42 89 29 86',z:'M29 35H71L29 83H71'
+};
+const pastryBag=`<g class="pastry-bag" transform="rotate(39)">
+ <path d="M-4 -12L-1 0H1L4 -12Z" fill="#badae4" stroke="#526e83" stroke-width="1.2"/>
+ <path d="M-5 -10Q-23 -34 -10 -40L-4 -43L-9 -52Q-6 -56 0 -53Q5 -56 10 -52L5 -43Q26 -39 5 -10Z" fill="#f17999" stroke="#a34652" stroke-width="1.5"/>
+ <path d="M-12 -36Q0 -31 12 -36L13 -29Q0 -24 -13 -29ZM-10 -23Q-2 -20 10 -23L7 -17Q0 -13 -7 -17Z" fill="#fff6de"/>
+ <path d="M-5 -44H5M-4 -10H4" stroke="#e09935" stroke-width="4" stroke-linecap="round"/>
+ <path d="M-6 -38Q-15 -33 -4 -16" fill="none" stroke="#fff9" stroke-width="3" stroke-linecap="round"/></g>`;
+function finishedIcing(glyph){
+  return `<svg class="icing-art icing-done" viewBox="0 0 100 100" aria-hidden="true">
+    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="${ICING_PATHS[glyph]}" stroke="#692704" opacity=".3" stroke-width="20" transform="translate(0 3)"/>
+      <path d="${ICING_PATHS[glyph]}" stroke="var(--jam)" stroke-width="18"/>
+      <path d="${ICING_PATHS[glyph]}" stroke="#fff9e0" stroke-width="12"/>
+      <path d="${ICING_PATHS[glyph]}" stroke="#ffffff" stroke-width="5" transform="translate(0 -2)"/>
+    </g>
+  </svg>`;
+}
+function icingTray(){
+  const c=game.cafe,glyph=F.glyph(game.target,game.targetCase),d=ICING_PATHS[glyph];
+  const [x,y]=d.slice(1).match(/^\d+ \d+/)[0].split(' ');
+  return `<div class="icing-board">
+    <button class="ca-plate icing-plate" data-action="ca-ice" aria-label="Ice the letter ${glyph}">
+      <span class="ca-cookie color-${c.selected}">${cafeArt(ICING[c.selected])}
+        <svg class="icing-art" viewBox="0 0 100 100" aria-hidden="true">
+          <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+            <path d="${d}" stroke="#673117" opacity=".24" stroke-width="17" transform="translate(0 2)"/>
+            <path d="${d}" stroke="var(--jam)" stroke-width="16"/>
+            <path d="${d}" stroke="#fffbe2" opacity=".8" stroke-width="4.4" stroke-dasharray=".6 9"/>
+            <path class="icing-line" d="${d}" stroke="#fffdee" stroke-width="12.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-c.icing}"/>
+          </g>
+          <g class="icing-tip" transform="translate(${x} ${y})">${pastryBag}</g>
+        </svg>
+      </span>
+      <span class="icing-hand">${icon('hand')}</span>
+    </button>
+  </div>`;
+}
+function paintIcing(){
+  const line=document.querySelector('.icing-line');
+  if(!line)return;
+  const progress=game.cafe.icing;
+  line.setAttribute('stroke-dashoffset',1-progress);
+  const pt=line.getPointAtLength(progress*line.getTotalLength());
+  document.querySelector('.icing-tip').setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+  if(progress>0)document.querySelector('.icing-hand')?.classList.add('hide-hand');
+}
+function pipeIcing(amount){
+  const c=game.cafe;
+  if(c.phase!=='icing')return;
+  if(!F.iceCookie(game,amount)){paintIcing();return;}
+  c.question=state.settings.story&&state.settings.pictures;
+  render();cafeAnimate(document.querySelector('.ca-cookie'),'ca-bounce');
+  // Never cut off the chosen letter just because a little hand swiped fast.
+  if(player?.forestKey!=='link-'+game.target)cafeSpeak(true);
+}
+function pourIcing(){
+  if(game.cafe.phase!=='icing')return;
+  if(state.settings.lowMotion||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)pipeIcing(1);
+  else game.cafe.pouring=true;
+}
+function bakeryPick(direct){
+  const c=game.cafe;
+  if(direct){F.iceCookie(game,1);cafeFeed(true);return;}
+  if(state.settings.story&&state.settings.pictures)loadStory('play-ask-'+game.target);
+  render();
+  playAudio('link-'+game.target,{after:()=>{
+    if(game?.cafe!==c||game.status!=='playing'||modal)return;
+    if(c.phase==='icing')playAudio('play-icing');
+    else if(c.phase==='decorate'&&!c.toppings.length)cafeSpeak(true);
+  }});
+}
+function playBubble(sound){
+  const c=game.cafe;
+  const calling=storyQuestion()&&branch()&&chatTopic()==='sound';
+  const content=calling?(c.answer===0?'Cheep!':'Quack!'):c.phase==='order'?`<span class="mini-cookie">${cafeArt('pink')}</span>Please!`:
+    c.phase==='icing'||storyQuestion()?pictureWord(game.target,game.targetCase):'';
+  return content?`<button class="ca-bubble ca-wish ca-please play-wish" data-action="ca-hear" aria-label="${c.phase==='order'?'Hear the cookie request':storyQuestion()?'Hear my friend again':'Hear the letter and word'}">${content}${sound}</button>`:'';
+}
+function playCounter(){
+  const c=game.cafe;
+  if(!game.freePlay||!['decorate','bite'].includes(c.phase)||!state.settings.pictures)return '';
+  const l=game.target,i=c.friend;
+  let item=pictureArt(l),extra='';
+  if(i!==null){
+    if(l==='E'){
+      item=i<2?hatchling(i===1):i===3?questArt('dino'):answerIcon('E',i);
+      if(c.joined)extra=`<span class="play-pal">${hatchling(i===0)}</span>`;
+    }else if(l==='B'&&i===1)item=questArt('smoothie');
+    else if(l==='J')extra='<span class="play-pal">'+pictureArt('J')+'</span>';
+    else if(l==='A'&&i===0)extra=`<svg class="apple-pal" viewBox="0 0 52 58" aria-hidden="true">
+      <path d="M12 50Q44 38 29 25" fill="none" stroke="#587833" stroke-width="18" stroke-linecap="round"/>
+      <path d="M12 50Q44 38 29 25" fill="none" stroke="#b9d94a" stroke-width="14" stroke-linecap="round"/>
+      <circle cx="26" cy="18" r="16" fill="#cce957" stroke="#668938" stroke-width="2"/>
+      <g fill="#563d20"><circle cx="20" cy="15" r="2.4"/><circle cx="32" cy="15" r="2.4"/></g>
+      <path d="M22 22Q26 27 31 22" fill="none" stroke="#563d20" stroke-width="2" stroke-linecap="round"/></svg>`;
+    else if(l==='C'&&i!==2||l==='N'&&i===0)extra='<i class="cozy-quilt"></i>';
+    else if(l==='D'&&i===0)extra='<i class="suds"></i>';
+    else extra=`<span class="play-pal">${answerIcon(l,i)}</span>`;
+  }
+  const action=i===null?PLAY_SCENES[l][1]:'Play with '+PICTURE_ORDERS[l][0];
+  return `<button data-action="ca-surprise" class="ca-btn play-prop prop-${l} ${i===null?'waiting':'awake'}" aria-label="${action}" ${c.phase==='bite'?'disabled':''}>
+    <span class="prop-toy">${item}${extra}</span></button>`;
+}
+const playMarks={A:'✿',B:'✦',C:'z',D:'○',E:'♥',F:'○',G:'●',H:'≈',I:'✧',J:'●',K:'✦',L:'✧',M:'○',N:'z',O:'●',P:'♥',Q:'✦',R:'✿',S:'★',T:'♥',U:'☂',V:'♫',W:'●',X:'♪',Y:'✦',Z:'♥'};
+function playSurprise(action){
+  const prop=document.querySelector('.play-prop');
+  if(!prop)return;
+  const row=['mix','blend','squeeze','roll','pull'].includes(action)?'spin':
+    ['sleep','quiet','still','hug'].includes(action)?'soft':'jump';
+  cafeAnimate(prop.querySelector('.prop-toy'),'toy-'+row);
+  const bits=document.createElement('span');
+  bits.className='play-bits';bits.setAttribute('aria-hidden','true');
+  bits.innerHTML=[-1,0,1].map(n=>`<i style="--side:${n}">${playMarks[game.target]}</i>`).join('');
+  prop.appendChild(bits);setTimeout(()=>bits.remove(),1450);
+}
+function playWithProp(){
+  const c=game.cafe,l=game.target;
+  if(c.phase!=='decorate')return;
+  if(storyQuestion()){
+    if(branch())respondToStory('agree-0');
+    else respondToStory(l+'-'+(l==='E'?c.served.length%2:PLAY_SCENES[l][2]));
+    return;
+  }
+  if(c.friend===null){c.friend=PLAY_SCENES[l][2];render();}
+  const kind=BRANCHES[l][c.friend][2];
+  playSurprise(kind);
+  playAudio('play-end-'+kind);
+}
+function everydayPreview(preview){
+  const letters=[...state.task.letters,...ALPHABET.filter(l=>!state.task.letters.includes(l))];
+  return `<section class="field"><h3 class="field-title">Cookie play</h3>
+    <p class="note">Choose any cookie. Swipe or tap to pipe the letter. Play with the little picture on the counter or go straight to decorating and feeding. With Voice play on, a word or two is enough. Try “A duck!” then “Quack!” for E. No need to answer every time.</p>
+    <div class="option-row">${['mine','icing','more'].map(k=>preview('play-'+k,PLAY_LINES['play-'+k])).join('')}</div>
+    ${letters.map(l=>`<details class="story-set"><summary>${l} · ${PICTURE_ORDERS[l][0]}</summary>
+      ${preview('play-ask-'+l,PLAY_SCENES[l][0])}
+      ${BRANCHES[l].map((row,i)=>`<div class="story-line"><b>${esc(ANSWERS[l][i][0])}</b>${preview('play-say-'+l+'-'+i,PLAY_SCENES[l][i+3])}</div>`).join('')}</details>`).join('')}</section>`;
+}
+
+</script>
+<script>
+'use strict';
 function branch(){
   return BRANCHES[game.target]?.[game.cafe.answer];
 }
 function chatTopic(){
   const current=branch();
-  return current?(['chick','duck'].includes(current[2])?'sound':'agree'):game.target;
+  return current?(['chick','duck'].includes(current[2])?'sound':'agree'):game.freePlay?'play-'+game.target:game.target;
 }
 function chatPrompt(){
+  if(game.freePlay)return branch()?'play-say-'+game.target+'-'+game.cafe.answer:'play-ask-'+game.target;
   return branch()?'chat-'+game.target+'-'+game.cafe.answer:'wonder-'+game.target;
 }
 function hatchling(duck){
@@ -1539,6 +1930,13 @@ function finishConversation(key){
   c.answer=null;
   render();
   if(!key){cafeSpeak();return;}
+  if(game.freePlay){
+    c.joined=key==='duckChick'||key==='chickDuck';
+    if(c.joined)render();
+    if(!['no','quiet'].includes(key)){voiceHearts();playSurprise(key);}
+    playAudio('play-end-'+key);
+    return;
+  }
   const friend=document.querySelector('.ca-friend');
   if(friend&&Number.isInteger(choice)){
     const pop=document.createElement('span');
@@ -1551,8 +1949,21 @@ function finishConversation(key){
 }
 function respondToStory(id,spoken=false){
   if(!storyQuestion()||modal||game.status!=='playing')return;
-  if(id==='help-0'){playAudio('chat-end-help');return;}
+  if(id==='help-0'){
+    if(game.freePlay){cafeAnimate(document.querySelector('.play-prop'),'ca-bounce');playAudio('play-end-help');}
+    else playAudio('chat-end-help');
+    return;
+  }
   const c=game.cafe,topic=chatTopic();
+  if(game.freePlay&&!branch()){
+    if(id==='agree-1'){finishConversation('no');return;}
+    const i=id==='agree-0'?PLAY_SCENES[game.target][2]:BRANCHES[game.target].findIndex((_,j)=>id===game.target+'-'+j);
+    if(i<0)return;
+    c.friend=i;c.answer=i;c.elapsed=0;
+    render();playSurprise(branch()[2]);cafeAnimate(document.querySelector('.ca-pet'),'ca-dance');
+    promptConversation(true);
+    return;
+  }
   if(topic===game.target){
     const i=BRANCHES[topic].findIndex((_,j)=>id===topic+'-'+j);
     if(i<0)return;
@@ -1575,7 +1986,7 @@ function branchPreview(l){
 
 </script>
 <script>
-const STORY_PACKS={"scene-A":"story-af-v6.json","clue-A":"story-af-v6.json","wonder-A":"story-af-v6.json","reply-A":"story-af-v6.json","scene-B":"story-af-v6.json","clue-B":"story-af-v6.json","wonder-B":"story-af-v6.json","reply-B":"story-af-v6.json","scene-C":"story-af-v6.json","clue-C":"story-af-v6.json","wonder-C":"story-af-v6.json","reply-C":"story-af-v6.json","scene-D":"story-af-v6.json","clue-D":"story-af-v6.json","wonder-D":"story-af-v6.json","reply-D":"story-af-v6.json","scene-E":"story-af-v6.json","clue-E":"story-af-v6.json","wonder-E":"story-af-v6.json","reply-E":"story-af-v6.json","scene-F":"story-af-v6.json","clue-F":"story-af-v6.json","wonder-F":"story-af-v6.json","reply-F":"story-af-v6.json","scene-G":"story-gl-v6.json","clue-G":"story-gl-v6.json","wonder-G":"story-gl-v6.json","reply-G":"story-gl-v6.json","scene-H":"story-gl-v6.json","clue-H":"story-gl-v6.json","wonder-H":"story-gl-v6.json","reply-H":"story-gl-v6.json","scene-I":"story-gl-v6.json","clue-I":"story-gl-v6.json","wonder-I":"story-gl-v6.json","reply-I":"story-gl-v6.json","scene-J":"story-gl-v6.json","clue-J":"story-gl-v6.json","wonder-J":"story-gl-v6.json","reply-J":"story-gl-v6.json","scene-K":"story-gl-v6.json","clue-K":"story-gl-v6.json","wonder-K":"story-gl-v6.json","reply-K":"story-gl-v6.json","scene-L":"story-gl-v6.json","clue-L":"story-gl-v6.json","wonder-L":"story-gl-v6.json","reply-L":"story-gl-v6.json","scene-M":"story-mr-v6.json","clue-M":"story-mr-v6.json","wonder-M":"story-mr-v6.json","reply-M":"story-mr-v6.json","scene-N":"story-mr-v6.json","clue-N":"story-mr-v6.json","wonder-N":"story-mr-v6.json","reply-N":"story-mr-v6.json","scene-O":"story-mr-v6.json","clue-O":"story-mr-v6.json","wonder-O":"story-mr-v6.json","reply-O":"story-mr-v6.json","scene-P":"story-mr-v6.json","clue-P":"story-mr-v6.json","wonder-P":"story-mr-v6.json","reply-P":"story-mr-v6.json","scene-Q":"story-mr-v6.json","clue-Q":"story-mr-v6.json","wonder-Q":"story-mr-v6.json","reply-Q":"story-mr-v6.json","scene-R":"story-mr-v6.json","clue-R":"story-mr-v6.json","wonder-R":"story-mr-v6.json","reply-R":"story-mr-v6.json","scene-S":"story-sx-v6.json","clue-S":"story-sx-v6.json","wonder-S":"story-sx-v6.json","reply-S":"story-sx-v6.json","scene-T":"story-sx-v6.json","clue-T":"story-sx-v6.json","wonder-T":"story-sx-v6.json","reply-T":"story-sx-v6.json","scene-U":"story-sx-v6.json","clue-U":"story-sx-v6.json","wonder-U":"story-sx-v6.json","reply-U":"story-sx-v6.json","scene-V":"story-sx-v6.json","clue-V":"story-sx-v6.json","wonder-V":"story-sx-v6.json","reply-V":"story-sx-v6.json","scene-W":"story-sx-v6.json","clue-W":"story-sx-v6.json","wonder-W":"story-sx-v6.json","reply-W":"story-sx-v6.json","scene-X":"story-sx-v6.json","clue-X":"story-sx-v6.json","wonder-X":"story-sx-v6.json","reply-X":"story-sx-v6.json","scene-Y":"story-yz-chef-v6.json","clue-Y":"story-yz-chef-v6.json","wonder-Y":"story-yz-chef-v6.json","reply-Y":"story-yz-chef-v6.json","scene-Z":"story-yz-chef-v6.json","clue-Z":"story-yz-chef-v6.json","wonder-Z":"story-yz-chef-v6.json","reply-Z":"story-yz-chef-v6.json","story-kitchen-intro":"story-yz-chef-v6.json","story-cut-carrot":"story-yz-chef-v6.json","story-cut-mushroom":"story-yz-chef-v6.json","story-cut-corn":"story-yz-chef-v6.json","story-cut-berry":"story-yz-chef-v6.json","story-cut-banana":"story-yz-chef-v6.json","story-cut-apple":"story-yz-chef-v6.json","story-quest-cook":"story-yz-chef-v6.json","story-blend":"story-yz-chef-v6.json","story-quest-serve":"story-yz-chef-v6.json","story-soup-1":"story-yz-chef-v6.json","story-soup-2":"story-yz-chef-v6.json","story-smoothie-1":"story-yz-chef-v6.json","story-smoothie-2":"story-yz-chef-v6.json","story-full":"story-yz-chef-v6.json","story-hi-fox":"story-cafe-v6.json","story-hi-bunny":"story-cafe-v6.json","story-hi-bear":"story-cafe-v6.json","story-hungry":"story-cafe-v6.json","story-flowers":"story-cafe-v6.json","story-quest-pet":"story-cafe-v6.json","story-want-berry":"story-cafe-v6.json","story-want-star":"story-cafe-v6.json","story-want-rainbow":"story-cafe-v6.json","story-like-berry":"story-cafe-v6.json","story-like-star":"story-cafe-v6.json","story-like-rainbow":"story-cafe-v6.json","story-extra-berry":"story-cafe-v6.json","story-extra-star":"story-cafe-v6.json","story-extra-rainbow":"story-cafe-v6.json","story-berry-magic":"story-cafe-v6.json","story-star-magic":"story-cafe-v6.json","story-rainbow-magic":"story-cafe-v6.json","story-count-1":"story-cafe-v6.json","story-count-2":"story-cafe-v6.json","story-count-3":"story-cafe-v6.json","story-color-0":"story-cafe-v6.json","story-color-1":"story-cafe-v6.json","story-color-2":"story-cafe-v6.json","story-bye":"story-cafe-v6.json","story-bath-intro":"story-home-v6.json","story-wash-1":"story-home-v6.json","story-wash-2":"story-home-v6.json","story-wash-3":"story-home-v6.json","story-quest-pop":"story-home-v6.json","story-my-duck":"story-home-v6.json","story-hatch-intro":"story-home-v6.json","story-crack-1":"story-home-v6.json","story-crack-2":"story-home-v6.json","story-crack-3":"story-home-v6.json","story-quest-tap":"story-home-v6.json","story-hatch-win":"story-home-v6.json","story-dress-chef":"story-home-v6.json","story-dress-crown":"story-home-v6.json","story-dress-bow":"story-home-v6.json","story-undress":"story-home-v6.json","story-play-cake":"story-home-v6.json","story-play-bubbles":"story-home-v6.json","story-play-dino":"story-home-v6.json","story-play-balloon":"story-home-v6.json","story-play-carrot":"story-home-v6.json","chat-A-0":"chat-ag-v7.json","chat-A-1":"chat-ag-v7.json","chat-A-2":"chat-ag-v7.json","chat-B-0":"chat-ag-v7.json","chat-B-1":"chat-ag-v7.json","chat-B-2":"chat-ag-v7.json","chat-C-0":"chat-ag-v7.json","chat-C-1":"chat-ag-v7.json","chat-C-2":"chat-ag-v7.json","chat-D-0":"chat-ag-v7.json","chat-D-1":"chat-ag-v7.json","chat-D-2":"chat-ag-v7.json","chat-E-0":"chat-ag-v7.json","chat-E-1":"chat-ag-v7.json","chat-E-2":"chat-ag-v7.json","chat-E-3":"chat-ag-v7.json","chat-F-0":"chat-ag-v7.json","chat-F-1":"chat-ag-v7.json","chat-F-2":"chat-ag-v7.json","chat-G-0":"chat-ag-v7.json","chat-G-1":"chat-ag-v7.json","chat-G-2":"chat-ag-v7.json","chat-H-0":"chat-hn-v7.json","chat-H-1":"chat-hn-v7.json","chat-H-2":"chat-hn-v7.json","chat-I-0":"chat-hn-v7.json","chat-I-1":"chat-hn-v7.json","chat-I-2":"chat-hn-v7.json","chat-J-0":"chat-hn-v7.json","chat-J-1":"chat-hn-v7.json","chat-J-2":"chat-hn-v7.json","chat-K-0":"chat-hn-v7.json","chat-K-1":"chat-hn-v7.json","chat-K-2":"chat-hn-v7.json","chat-L-0":"chat-hn-v7.json","chat-L-1":"chat-hn-v7.json","chat-L-2":"chat-hn-v7.json","chat-M-0":"chat-hn-v7.json","chat-M-1":"chat-hn-v7.json","chat-M-2":"chat-hn-v7.json","chat-N-0":"chat-hn-v7.json","chat-N-1":"chat-hn-v7.json","chat-N-2":"chat-hn-v7.json","chat-O-0":"chat-ou-v7.json","chat-O-1":"chat-ou-v7.json","chat-O-2":"chat-ou-v7.json","chat-P-0":"chat-ou-v7.json","chat-P-1":"chat-ou-v7.json","chat-P-2":"chat-ou-v7.json","chat-Q-0":"chat-ou-v7.json","chat-Q-1":"chat-ou-v7.json","chat-Q-2":"chat-ou-v7.json","chat-R-0":"chat-ou-v7.json","chat-R-1":"chat-ou-v7.json","chat-R-2":"chat-ou-v7.json","chat-R-3":"chat-ou-v7.json","chat-S-0":"chat-ou-v7.json","chat-S-1":"chat-ou-v7.json","chat-S-2":"chat-ou-v7.json","chat-T-0":"chat-ou-v7.json","chat-T-1":"chat-ou-v7.json","chat-T-2":"chat-ou-v7.json","chat-U-0":"chat-ou-v7.json","chat-U-1":"chat-ou-v7.json","chat-U-2":"chat-ou-v7.json","chat-V-0":"chat-vz-v7.json","chat-V-1":"chat-vz-v7.json","chat-V-2":"chat-vz-v7.json","chat-W-0":"chat-vz-v7.json","chat-W-1":"chat-vz-v7.json","chat-W-2":"chat-vz-v7.json","chat-X-0":"chat-vz-v7.json","chat-X-1":"chat-vz-v7.json","chat-X-2":"chat-vz-v7.json","chat-Y-0":"chat-vz-v7.json","chat-Y-1":"chat-vz-v7.json","chat-Y-2":"chat-vz-v7.json","chat-Z-0":"chat-vz-v7.json","chat-Z-1":"chat-vz-v7.json","chat-Z-2":"chat-vz-v7.json","chat-end-chick":"chat-ending1-v7.json","chat-end-duck":"chat-ending1-v7.json","chat-end-chickDuck":"chat-ending1-v7.json","chat-end-duckChick":"chat-ending1-v7.json","chat-end-no":"chat-ending1-v7.json","chat-end-quiet":"chat-ending1-v7.json","chat-end-help":"chat-ending1-v7.json","chat-end-repeat":"chat-ending1-v7.json","chat-end-wiggle":"chat-ending1-v7.json","chat-end-look":"chat-ending1-v7.json","chat-end-walk":"chat-ending1-v7.json","chat-end-mix":"chat-ending1-v7.json","chat-end-blend":"chat-ending1-v7.json","chat-end-taste":"chat-ending1-v7.json","chat-end-sleep":"chat-ending1-v7.json","chat-end-sing":"chat-ending1-v7.json","chat-end-wash":"chat-ending1-v7.json","chat-end-wipe":"chat-ending1-v7.json","chat-end-nest":"chat-ending2-v7.json","chat-end-roar":"chat-ending2-v7.json","chat-end-still":"chat-ending2-v7.json","chat-end-swim":"chat-ending2-v7.json","chat-end-blow":"chat-ending2-v7.json","chat-end-invite":"chat-ending2-v7.json","chat-end-pour":"chat-ending2-v7.json","chat-end-squeeze":"chat-ending2-v7.json","chat-end-wave":"chat-ending2-v7.json","chat-end-wrap":"chat-ending2-v7.json","chat-end-float":"chat-ending2-v7.json","chat-end-hug":"chat-ending2-v7.json","chat-end-light":"chat-ending2-v7.json","chat-end-lift":"chat-ending2-v7.json","chat-end-roll":"chat-ending2-v7.json","chat-end-low":"chat-ending2-v7.json","chat-end-pull":"chat-ending2-v7.json"};
+const STORY_PACKS={"scene-A":"story-af-v6.json","clue-A":"story-af-v6.json","wonder-A":"story-af-v6.json","reply-A":"story-af-v6.json","scene-B":"story-af-v6.json","clue-B":"story-af-v6.json","wonder-B":"story-af-v6.json","reply-B":"story-af-v6.json","scene-C":"story-af-v6.json","clue-C":"story-af-v6.json","wonder-C":"story-af-v6.json","reply-C":"story-af-v6.json","scene-D":"story-af-v6.json","clue-D":"story-af-v6.json","wonder-D":"story-af-v6.json","reply-D":"story-af-v6.json","scene-E":"story-af-v6.json","clue-E":"story-af-v6.json","wonder-E":"story-af-v6.json","reply-E":"story-af-v6.json","scene-F":"story-af-v6.json","clue-F":"story-af-v6.json","wonder-F":"story-af-v6.json","reply-F":"story-af-v6.json","scene-G":"story-gl-v6.json","clue-G":"story-gl-v6.json","wonder-G":"story-gl-v6.json","reply-G":"story-gl-v6.json","scene-H":"story-gl-v6.json","clue-H":"story-gl-v6.json","wonder-H":"story-gl-v6.json","reply-H":"story-gl-v6.json","scene-I":"story-gl-v6.json","clue-I":"story-gl-v6.json","wonder-I":"story-gl-v6.json","reply-I":"story-gl-v6.json","scene-J":"story-gl-v6.json","clue-J":"story-gl-v6.json","wonder-J":"story-gl-v6.json","reply-J":"story-gl-v6.json","scene-K":"story-gl-v6.json","clue-K":"story-gl-v6.json","wonder-K":"story-gl-v6.json","reply-K":"story-gl-v6.json","scene-L":"story-gl-v6.json","clue-L":"story-gl-v6.json","wonder-L":"story-gl-v6.json","reply-L":"story-gl-v6.json","scene-M":"story-mr-v6.json","clue-M":"story-mr-v6.json","wonder-M":"story-mr-v6.json","reply-M":"story-mr-v6.json","scene-N":"story-mr-v6.json","clue-N":"story-mr-v6.json","wonder-N":"story-mr-v6.json","reply-N":"story-mr-v6.json","scene-O":"story-mr-v6.json","clue-O":"story-mr-v6.json","wonder-O":"story-mr-v6.json","reply-O":"story-mr-v6.json","scene-P":"story-mr-v6.json","clue-P":"story-mr-v6.json","wonder-P":"story-mr-v6.json","reply-P":"story-mr-v6.json","scene-Q":"story-mr-v6.json","clue-Q":"story-mr-v6.json","wonder-Q":"story-mr-v6.json","reply-Q":"story-mr-v6.json","scene-R":"story-mr-v6.json","clue-R":"story-mr-v6.json","wonder-R":"story-mr-v6.json","reply-R":"story-mr-v6.json","scene-S":"story-sx-v6.json","clue-S":"story-sx-v6.json","wonder-S":"story-sx-v6.json","reply-S":"story-sx-v6.json","scene-T":"story-sx-v6.json","clue-T":"story-sx-v6.json","wonder-T":"story-sx-v6.json","reply-T":"story-sx-v6.json","scene-U":"story-sx-v6.json","clue-U":"story-sx-v6.json","wonder-U":"story-sx-v6.json","reply-U":"story-sx-v6.json","scene-V":"story-sx-v6.json","clue-V":"story-sx-v6.json","wonder-V":"story-sx-v6.json","reply-V":"story-sx-v6.json","scene-W":"story-sx-v6.json","clue-W":"story-sx-v6.json","wonder-W":"story-sx-v6.json","reply-W":"story-sx-v6.json","scene-X":"story-sx-v6.json","clue-X":"story-sx-v6.json","wonder-X":"story-sx-v6.json","reply-X":"story-sx-v6.json","scene-Y":"story-yz-chef-v6.json","clue-Y":"story-yz-chef-v6.json","wonder-Y":"story-yz-chef-v6.json","reply-Y":"story-yz-chef-v6.json","scene-Z":"story-yz-chef-v6.json","clue-Z":"story-yz-chef-v6.json","wonder-Z":"story-yz-chef-v6.json","reply-Z":"story-yz-chef-v6.json","story-kitchen-intro":"story-yz-chef-v6.json","story-cut-carrot":"story-yz-chef-v6.json","story-cut-mushroom":"story-yz-chef-v6.json","story-cut-corn":"story-yz-chef-v6.json","story-cut-berry":"story-yz-chef-v6.json","story-cut-banana":"story-yz-chef-v6.json","story-cut-apple":"story-yz-chef-v6.json","story-quest-cook":"story-yz-chef-v6.json","story-blend":"story-yz-chef-v6.json","story-quest-serve":"story-yz-chef-v6.json","story-soup-1":"story-yz-chef-v6.json","story-soup-2":"story-yz-chef-v6.json","story-smoothie-1":"story-yz-chef-v6.json","story-smoothie-2":"story-yz-chef-v6.json","story-full":"story-yz-chef-v6.json","story-hi-fox":"story-cafe-v6.json","story-hi-bunny":"story-cafe-v6.json","story-hi-bear":"story-cafe-v6.json","story-hungry":"story-cafe-v6.json","story-flowers":"story-cafe-v6.json","story-quest-pet":"story-cafe-v6.json","story-want-berry":"story-cafe-v6.json","story-want-star":"story-cafe-v6.json","story-want-rainbow":"story-cafe-v6.json","story-like-berry":"story-cafe-v6.json","story-like-star":"story-cafe-v6.json","story-like-rainbow":"story-cafe-v6.json","story-extra-berry":"story-cafe-v6.json","story-extra-star":"story-cafe-v6.json","story-extra-rainbow":"story-cafe-v6.json","story-berry-magic":"story-cafe-v6.json","story-star-magic":"story-cafe-v6.json","story-rainbow-magic":"story-cafe-v6.json","story-count-1":"story-cafe-v6.json","story-count-2":"story-cafe-v6.json","story-count-3":"story-cafe-v6.json","story-color-0":"story-cafe-v6.json","story-color-1":"story-cafe-v6.json","story-color-2":"story-cafe-v6.json","story-bye":"story-cafe-v6.json","story-bath-intro":"story-home-v6.json","story-wash-1":"story-home-v6.json","story-wash-2":"story-home-v6.json","story-wash-3":"story-home-v6.json","story-quest-pop":"story-home-v6.json","story-my-duck":"story-home-v6.json","story-hatch-intro":"story-home-v6.json","story-crack-1":"story-home-v6.json","story-crack-2":"story-home-v6.json","story-crack-3":"story-home-v6.json","story-quest-tap":"story-home-v6.json","story-hatch-win":"story-home-v6.json","story-dress-chef":"story-home-v6.json","story-dress-crown":"story-home-v6.json","story-dress-bow":"story-home-v6.json","story-undress":"story-home-v6.json","story-play-cake":"story-home-v6.json","story-play-bubbles":"story-home-v6.json","story-play-dino":"story-home-v6.json","story-play-balloon":"story-home-v6.json","story-play-carrot":"story-home-v6.json","chat-A-0":"chat-ag-v7.json","chat-A-1":"chat-ag-v7.json","chat-A-2":"chat-ag-v7.json","chat-B-0":"chat-ag-v7.json","chat-B-1":"chat-ag-v7.json","chat-B-2":"chat-ag-v7.json","chat-C-0":"chat-ag-v7.json","chat-C-1":"chat-ag-v7.json","chat-C-2":"chat-ag-v7.json","chat-D-0":"chat-ag-v7.json","chat-D-1":"chat-ag-v7.json","chat-D-2":"chat-ag-v7.json","chat-E-0":"chat-ag-v7.json","chat-E-1":"chat-ag-v7.json","chat-E-2":"chat-ag-v7.json","chat-E-3":"chat-ag-v7.json","chat-F-0":"chat-ag-v7.json","chat-F-1":"chat-ag-v7.json","chat-F-2":"chat-ag-v7.json","chat-G-0":"chat-ag-v7.json","chat-G-1":"chat-ag-v7.json","chat-G-2":"chat-ag-v7.json","chat-H-0":"chat-hn-v7.json","chat-H-1":"chat-hn-v7.json","chat-H-2":"chat-hn-v7.json","chat-I-0":"chat-hn-v7.json","chat-I-1":"chat-hn-v7.json","chat-I-2":"chat-hn-v7.json","chat-J-0":"chat-hn-v7.json","chat-J-1":"chat-hn-v7.json","chat-J-2":"chat-hn-v7.json","chat-K-0":"chat-hn-v7.json","chat-K-1":"chat-hn-v7.json","chat-K-2":"chat-hn-v7.json","chat-L-0":"chat-hn-v7.json","chat-L-1":"chat-hn-v7.json","chat-L-2":"chat-hn-v7.json","chat-M-0":"chat-hn-v7.json","chat-M-1":"chat-hn-v7.json","chat-M-2":"chat-hn-v7.json","chat-N-0":"chat-hn-v7.json","chat-N-1":"chat-hn-v7.json","chat-N-2":"chat-hn-v7.json","chat-O-0":"chat-ou-v7.json","chat-O-1":"chat-ou-v7.json","chat-O-2":"chat-ou-v7.json","chat-P-0":"chat-ou-v7.json","chat-P-1":"chat-ou-v7.json","chat-P-2":"chat-ou-v7.json","chat-Q-0":"chat-ou-v7.json","chat-Q-1":"chat-ou-v7.json","chat-Q-2":"chat-ou-v7.json","chat-R-0":"chat-ou-v7.json","chat-R-1":"chat-ou-v7.json","chat-R-2":"chat-ou-v7.json","chat-R-3":"chat-ou-v7.json","chat-S-0":"chat-ou-v7.json","chat-S-1":"chat-ou-v7.json","chat-S-2":"chat-ou-v7.json","chat-T-0":"chat-ou-v7.json","chat-T-1":"chat-ou-v7.json","chat-T-2":"chat-ou-v7.json","chat-U-0":"chat-ou-v7.json","chat-U-1":"chat-ou-v7.json","chat-U-2":"chat-ou-v7.json","chat-V-0":"chat-vz-v7.json","chat-V-1":"chat-vz-v7.json","chat-V-2":"chat-vz-v7.json","chat-W-0":"chat-vz-v7.json","chat-W-1":"chat-vz-v7.json","chat-W-2":"chat-vz-v7.json","chat-X-0":"chat-vz-v7.json","chat-X-1":"chat-vz-v7.json","chat-X-2":"chat-vz-v7.json","chat-Y-0":"chat-vz-v7.json","chat-Y-1":"chat-vz-v7.json","chat-Y-2":"chat-vz-v7.json","chat-Z-0":"chat-vz-v7.json","chat-Z-1":"chat-vz-v7.json","chat-Z-2":"chat-vz-v7.json","chat-end-chick":"chat-ending1-v7.json","chat-end-duck":"chat-ending1-v7.json","chat-end-chickDuck":"chat-ending1-v7.json","chat-end-duckChick":"chat-ending1-v7.json","chat-end-no":"chat-ending1-v7.json","chat-end-quiet":"chat-ending1-v7.json","chat-end-help":"chat-ending1-v7.json","chat-end-repeat":"chat-ending1-v7.json","chat-end-wiggle":"chat-ending1-v7.json","chat-end-look":"chat-ending1-v7.json","chat-end-walk":"chat-ending1-v7.json","chat-end-mix":"chat-ending1-v7.json","chat-end-blend":"chat-ending1-v7.json","chat-end-taste":"chat-ending1-v7.json","chat-end-sleep":"chat-ending1-v7.json","chat-end-sing":"chat-ending1-v7.json","chat-end-wash":"chat-ending1-v7.json","chat-end-wipe":"chat-ending1-v7.json","chat-end-nest":"chat-ending2-v7.json","chat-end-roar":"chat-ending2-v7.json","chat-end-still":"chat-ending2-v7.json","chat-end-swim":"chat-ending2-v7.json","chat-end-blow":"chat-ending2-v7.json","chat-end-invite":"chat-ending2-v7.json","chat-end-pour":"chat-ending2-v7.json","chat-end-squeeze":"chat-ending2-v7.json","chat-end-wave":"chat-ending2-v7.json","chat-end-wrap":"chat-ending2-v7.json","chat-end-float":"chat-ending2-v7.json","chat-end-hug":"chat-ending2-v7.json","chat-end-light":"chat-ending2-v7.json","chat-end-lift":"chat-ending2-v7.json","chat-end-roll":"chat-ending2-v7.json","chat-end-low":"chat-ending2-v7.json","chat-end-pull":"chat-ending2-v7.json","play-ask-A":"play-ag-v8.json","play-say-A-0":"play-ag-v8.json","play-say-A-1":"play-ag-v8.json","play-say-A-2":"play-ag-v8.json","play-ask-B":"play-ag-v8.json","play-say-B-0":"play-ag-v8.json","play-say-B-1":"play-ag-v8.json","play-say-B-2":"play-ag-v8.json","play-ask-C":"play-ag-v8.json","play-say-C-0":"play-ag-v8.json","play-say-C-1":"play-ag-v8.json","play-say-C-2":"play-ag-v8.json","play-ask-D":"play-ag-v8.json","play-say-D-0":"play-ag-v8.json","play-say-D-1":"play-ag-v8.json","play-say-D-2":"play-ag-v8.json","play-ask-E":"play-ag-v8.json","play-say-E-0":"play-ag-v8.json","play-say-E-1":"play-ag-v8.json","play-say-E-2":"play-ag-v8.json","play-say-E-3":"play-ag-v8.json","play-ask-F":"play-ag-v8.json","play-say-F-0":"play-ag-v8.json","play-say-F-1":"play-ag-v8.json","play-say-F-2":"play-ag-v8.json","play-ask-G":"play-ag-v8.json","play-say-G-0":"play-ag-v8.json","play-say-G-1":"play-ag-v8.json","play-say-G-2":"play-ag-v8.json","play-ask-H":"play-hn-v8.json","play-say-H-0":"play-hn-v8.json","play-say-H-1":"play-hn-v8.json","play-say-H-2":"play-hn-v8.json","play-ask-I":"play-hn-v8.json","play-say-I-0":"play-hn-v8.json","play-say-I-1":"play-hn-v8.json","play-say-I-2":"play-hn-v8.json","play-ask-J":"play-hn-v8.json","play-say-J-0":"play-hn-v8.json","play-say-J-1":"play-hn-v8.json","play-say-J-2":"play-hn-v8.json","play-ask-K":"play-hn-v8.json","play-say-K-0":"play-hn-v8.json","play-say-K-1":"play-hn-v8.json","play-say-K-2":"play-hn-v8.json","play-ask-L":"play-hn-v8.json","play-say-L-0":"play-hn-v8.json","play-say-L-1":"play-hn-v8.json","play-say-L-2":"play-hn-v8.json","play-ask-M":"play-hn-v8.json","play-say-M-0":"play-hn-v8.json","play-say-M-1":"play-hn-v8.json","play-say-M-2":"play-hn-v8.json","play-ask-N":"play-hn-v8.json","play-say-N-0":"play-hn-v8.json","play-say-N-1":"play-hn-v8.json","play-say-N-2":"play-hn-v8.json","play-ask-O":"play-ot-v8.json","play-say-O-0":"play-ot-v8.json","play-say-O-1":"play-ot-v8.json","play-say-O-2":"play-ot-v8.json","play-ask-P":"play-ot-v8.json","play-say-P-0":"play-ot-v8.json","play-say-P-1":"play-ot-v8.json","play-say-P-2":"play-ot-v8.json","play-ask-Q":"play-ot-v8.json","play-say-Q-0":"play-ot-v8.json","play-say-Q-1":"play-ot-v8.json","play-say-Q-2":"play-ot-v8.json","play-ask-R":"play-ot-v8.json","play-say-R-0":"play-ot-v8.json","play-say-R-1":"play-ot-v8.json","play-say-R-2":"play-ot-v8.json","play-say-R-3":"play-ot-v8.json","play-ask-S":"play-ot-v8.json","play-say-S-0":"play-ot-v8.json","play-say-S-1":"play-ot-v8.json","play-say-S-2":"play-ot-v8.json","play-ask-T":"play-ot-v8.json","play-say-T-0":"play-ot-v8.json","play-say-T-1":"play-ot-v8.json","play-say-T-2":"play-ot-v8.json","play-ask-U":"play-uz-v8.json","play-say-U-0":"play-uz-v8.json","play-say-U-1":"play-uz-v8.json","play-say-U-2":"play-uz-v8.json","play-ask-V":"play-uz-v8.json","play-say-V-0":"play-uz-v8.json","play-say-V-1":"play-uz-v8.json","play-say-V-2":"play-uz-v8.json","play-ask-W":"play-uz-v8.json","play-say-W-0":"play-uz-v8.json","play-say-W-1":"play-uz-v8.json","play-say-W-2":"play-uz-v8.json","play-ask-X":"play-uz-v8.json","play-say-X-0":"play-uz-v8.json","play-say-X-1":"play-uz-v8.json","play-say-X-2":"play-uz-v8.json","play-ask-Y":"play-uz-v8.json","play-say-Y-0":"play-uz-v8.json","play-say-Y-1":"play-uz-v8.json","play-say-Y-2":"play-uz-v8.json","play-ask-Z":"play-uz-v8.json","play-say-Z-0":"play-uz-v8.json","play-say-Z-1":"play-uz-v8.json","play-say-Z-2":"play-uz-v8.json","play-end-chick":"play-toys-v8.json","play-end-duck":"play-toys-v8.json","play-end-chickDuck":"play-toys-v8.json","play-end-duckChick":"play-toys-v8.json","play-end-no":"play-toys-v8.json","play-end-quiet":"play-toys-v8.json","play-end-help":"play-toys-v8.json","play-end-repeat":"play-toys-v8.json","play-end-wiggle":"play-toys-v8.json","play-end-look":"play-toys-v8.json","play-end-walk":"play-toys-v8.json","play-end-mix":"play-toys-v8.json","play-end-blend":"play-toys-v8.json","play-end-taste":"play-toys-v8.json","play-end-sleep":"play-toys-v8.json","play-end-sing":"play-toys-v8.json","play-end-wash":"play-toys-v8.json","play-end-wipe":"play-toys-v8.json","play-end-nest":"play-toys-v8.json","play-end-roar":"play-toys-v8.json","play-end-still":"play-toys-v8.json","play-end-swim":"play-toys-v8.json","play-end-blow":"play-toys-v8.json","play-end-invite":"play-toys-v8.json","play-end-pour":"play-toys-v8.json","play-end-squeeze":"play-toys-v8.json","play-end-wave":"play-toys-v8.json","play-end-wrap":"play-toys-v8.json","play-end-float":"play-toys-v8.json","play-end-hug":"play-toys-v8.json","play-end-light":"play-toys-v8.json","play-end-lift":"play-toys-v8.json","play-end-roll":"play-toys-v8.json","play-end-low":"play-toys-v8.json","play-end-pull":"play-toys-v8.json","play-icing":"play-toys-v8.json","play-bath":"play-toys-v8.json","play-hatch":"play-toys-v8.json","play-chef":"play-toys-v8.json","play-mine":"play-toys-v8.json","play-more":"play-toys-v8.json"};
 'use strict';
 // Original spoken turns. A picture request or a clue leads to the same little
 // puzzle. The last line is one possible reply, never a pronunciation test.
@@ -1836,7 +2247,7 @@ function loadStory(key){
   }
   return loadingStories.get(file);
 }
-function storyOn(){return state.settings.story&&state.settings.sound;}
+function storyOn(){return state.settings.guided&&state.settings.story&&state.settings.sound;}
 function storyKey(key){
   return storyOn()&&Object.hasOwn(STORY_SCENES,'story-'+key)?'story-'+key:key;
 }
@@ -1847,6 +2258,10 @@ function shortLine(key){
     .replace(/^(soup|smoothie)-\d$/,'quest-yum').replace('hatch-win','quest-win');
 }
 function warmCafe(){
+  if(game.freePlay&&state.settings.sound){
+    loadStory('play-mine');
+    return;
+  }
   if(!storyOn())return;
   if(state.settings.pictures){loadStory('scene-'+game.target);loadStory('chat-'+game.target+'-0');}
   loadStory('story-want-berry');
@@ -1877,25 +2292,25 @@ const RECIPES={soup:{name:'Soup',art:'pot',meal:'bowl',food:['carrot','mushroom'
 const recipe=()=>RECIPES[game.quest.recipe]||RECIPES.soup;
 function questScenery(){return '<div class="q-scenery" aria-hidden="true"><div class="q-sun"></div><div class="q-cloud c-one"></div><div class="q-cloud c-two"></div><div class="q-hill h-one"></div><div class="q-hill h-two"></div><div class="q-hill h-three"></div><span class="q-flower flower-one">✿</span><span class="q-flower flower-two">✿</span><i class="q-grass grass-one"></i><i class="q-grass grass-two"></i></div>';}
 function questHome(){return `<div class="q-world q-home">${questScenery()}<header class="q-home-header"><div class="q-brand">${icon('leaf')}<span>Letter Forest</span></div><div class="q-home-tools"><button class="q-room-button" data-action="room" aria-label="Foxy's home, ${state.forest.toys.length} toys"><span aria-hidden="true">🧺</span>${state.forest.toys.length?`<b>${state.forest.toys.length}</b>`:''}</button>${soundButton()}</div></header><main class="q-home-main"><div class="q-greeting"><div class="q-greeting-copy"><span class="q-eyebrow">A little day with Foxy</span><h1><span>Hi, friend.</span><span>Let's play!</span></h1><p>Cook. Splash. Surprise!</p></div><button class="q-home-friend ${homePetMood?'pet-wiggle':''}" data-action="pet" aria-label="Tickle Foxy"><span class="q-friend-bubble">${homePetMood?'Hee hee!':'Feed me?'}</span>${questArt('fox',{wearing:state.forest.wearing,mood:homePetMood?'chew':'hungry'})}<span class="q-pet-hand" aria-hidden="true">${icon('hand')}</span></button></div><div class="q-places">${Object.entries(F.quests).map(([mode,q])=>`<button class="q-place place-${mode}" data-action="start" data-mode="${mode}" aria-label="Play ${q.name}"><div class="q-place-illustration"><span class="place-cloud"></span><span class="place-ground"></span>${mode==='kitchen'?`<span class="place-main">${questArt('pot')}</span><span class="place-accent carrot">${questArt('carrot')}</span><span class="place-accent spoon">${questArt('spoon')}</span>`:mode==='bath'?`<span class="place-main">${questArt('tub')}</span><span class="place-accent duck">${questArt('duck')}</span><i class="place-bubble b-one"></i><i class="place-bubble b-two"></i><i class="place-bubble b-three"></i>`:`<span class="place-main">${questArt('egg',{step:1})}</span><span class="place-accent little-star">${questArt('star')}</span><span class="place-leaf">🌿</span>`}</div><div class="q-place-label"><h2>${q.name}</h2><span class="q-go">${icon('play')}</span></div></button>`).join('')}</div></main><footer class="q-home-footer"><button class="parent-entry" data-action="parent-gate">${icon('lock')}Parents</button>${!storageOK?'<span class="storage-warning">Progress cannot be saved</span>':''}<button class="q-classics" data-action="classics"><span aria-hidden="true">🎡</span>Playground</button></footer></div>`;}
-function questHUD(){const q=game.quest;return `<header class="q-hud"><button class="round-button" data-action="pause" aria-label="Pause game">${icon('pause')}</button><div class="q-step-stars" aria-label="${q.step} of ${q.goal} letters found">${Array.from({length:q.goal},(_,i)=>`<span class="${i<q.step?'earned':''}" aria-hidden="true">★</span>`).join('')}</div><div class="q-hud-right"><div class="q-clock" aria-label="Time left to find letters"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" class="clock-track"/><circle id="quest-clock" cx="18" cy="18" r="14" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-game.remaining/(game.duration*1000)*100}"/></svg><span id="time-value" class="sr-only">${Math.ceil(game.remaining/1000)}</span>${icon('clock')}</div>${soundButton()}</div></header>`;}
-function questOptions(){const q=game.quest,food=recipe().food[Math.min(q.step,2)];return `<div class="q-options ${game.mode==='bath'?'bubble-options':''}">${q.choices.map((c,i)=>`<button class="q-token token-${game.mode} ${(q.misses>=2||q.idleMs>=7000)&&c.l===game.target?'gentle-hint':''}" data-action="quest-choice" data-id="${c.id}" data-drag-kind="${game.mode==='bath'?'wash':'carry'}" aria-label="${game.mode==='bath'?'Bubble':game.mode==='kitchen'?'Ingredient':'Star'} ${F.glyph(c.l,game.targetCase)}" style="--bob-delay:${i*.7}s">${game.mode==='kitchen'?`<span class="token-food">${questArt(food)}</span>`:game.mode==='hatch'?`<span class="token-star">${questArt('star')}</span>`:'<span class="bubble-shine"></span>'}<strong>${F.glyph(c.l,game.targetCase)}</strong>${game.mode==='bath'?'<svg class="wash-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/></svg>':''}</button>`).join('')}</div>`;}
+function questHUD(){const q=game.quest;const progress=game.freePlay&&game.mode==='kitchen'&&q.phase==='prep'?q.step-1:q.step;return `<header class="q-hud"><button class="round-button" data-action="pause" aria-label="Pause game">${icon('pause')}</button><div class="q-step-stars" aria-label="${progress} of ${q.goal} ${game.freePlay?'steps done':'letters found'}">${Array.from({length:q.goal},(_,i)=>`<span class="${i<progress?'earned':''}" aria-hidden="true">★</span>`).join('')}</div><div class="q-hud-right"><div class="q-clock" aria-label="Time left to find letters"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" class="clock-track"/><circle id="quest-clock" cx="18" cy="18" r="14" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-game.remaining/(game.duration*1000)*100}"/></svg><span id="time-value" class="sr-only">${Math.ceil(game.remaining/1000)}</span>${icon('clock')}</div>${soundButton()}</div></header>`;}
+function questOptions(){const q=game.quest,food=recipe().food[Math.min(q.step,2)];return `<div class="q-options ${game.mode==='bath'?'bubble-options':''}">${q.choices.map((c,i)=>`<button class="q-token token-${game.mode} ${(q.misses>=2||q.idleMs>=7000)&&c.l===game.target?'gentle-hint':''}" data-action="quest-choice" data-id="${c.id}" data-drag-kind="${game.mode==='bath'?'wash':'carry'}" aria-label="${game.mode==='bath'?'Bubble':game.mode==='kitchen'?'Ingredient':'Star'} ${F.glyph(c.l,c.form||game.targetCase)}" style="--bob-delay:${i*.7}s" data-piece="${c.slot??i}">${game.mode==='kitchen'?`<span class="token-food">${questArt(food)}</span>`:game.mode==='hatch'?`<span class="token-star">${questArt('star')}</span>`:'<span class="bubble-shine"></span>'}<strong>${F.glyph(c.l,c.form||game.targetCase)}</strong>${game.mode==='bath'?'<svg class="wash-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/></svg>':''}</button>`).join('')}</div>`;}
 function questFriend(mood='happy'){return `<button class="q-stage-friend ${game.mode==='bath'?'bathing':''}" data-action="boop" aria-label="Boop Foxy's nose" ${game.quest.phase==='serve'?'id="quest-drop"':''}>${questArt('fox',{mood,wearing:game.mode==='bath'?'':state.forest.wearing})}${game.mode==='bath'?Array.from({length:Math.max(0,3-game.quest.step)},(_,i)=>`<i class="mud-mark mud-${[0,2,1][i]}" aria-hidden="true"></i>`).join(''):''}<span class="q-friend-reply" aria-hidden="true"></span></button>`;}
 function choppedFood(food,chops){return `<span class="q-cut-food cuts-${chops}">${[0,1,2,3].map(i=>`<span class="food-piece piece-${i}">${questArt(food)}</span>`).join('')}</span>`;}
 function kitchenScene(){const q=game.quest,p=q.phase,r=recipe(),meal=r.meal;
-  if(p==='prep')return `${questFriend('excited')}<div class="q-cutting-board"></div><button class="q-chop-target" data-action="quest-play" data-drag-kind="chop" aria-label="Chop the ${r.food[q.step-1]}">${choppedFood(r.food[q.step-1],q.chops)}<span class="q-toy-cutter cut-${q.chops}">${questArt('cutter')}</span><span class="q-action-hand">${icon('hand')}</span></button><div class="q-play-pips" aria-label="${q.chops} of 3 chops">${[0,1,2].map(i=>`<i class="${i<q.chops?'filled':''}"></i>`).join('')}</div>`;
+  if(p==='prep')return `${questFriend('excited')}<div class="q-cutting-board"></div><button class="q-chop-target" data-action="quest-play" data-drag-kind="chop" aria-label="Chop the ${r.food[q.step-1]}">${choppedFood(r.food[q.step-1],q.chops)}${game.freePlay?`<b class="ingredient-letter">${F.glyph(game.target,game.targetCase)}</b>`:""}<span class="q-toy-cutter cut-${q.chops}">${questArt('cutter')}</span><span class="q-action-hand">${icon('hand')}</span></button><div class="q-play-pips" aria-label="${q.chops} of 3 chops">${[0,1,2].map(i=>`<i class="${i<q.chops?'filled':''}"></i>`).join('')}</div>`;
   return `${questFriend(p==='serve'?'open':p==='feast'?'chew':'hungry')}<div class="q-kitchen-counter"></div>${p==='serve'||p==='feast'?`<div class="q-meal-dish bites-${q.feedCount}">${questArt(meal)}</div>${p==='serve'?`<button class="q-feed-spoon ${q.recipe==='smoothie'?'drink-spoon':''}" data-action="quest-play" data-drag-kind="serve" aria-label="Feed Foxy">${questArt(q.recipe==='smoothie'?'smoothie':'spoonful')}<span class="q-action-hand">${icon('hand')}</span></button>`:`<div class="q-tasty-bite">${questArt(q.recipe==='smoothie'?'berry':r.food[(q.feedCount-1)%3])}</div><span class="q-hearts" aria-hidden="true">♥ ♥ ♥</span>`}<div class="q-bite-hearts" aria-label="${q.feedCount} of 3 bites">${[0,1,2].map(i=>`<span class="${i<q.feedCount?'filled':''}">♥</span>`).join('')}</div>`:`<div class="q-cooking-pot ${q.recipe==='smoothie'?'q-blender':''} ${p==='finale'?'mix-'+q.playCount:''}" ${p==='choose'?'id="quest-drop"':''}>${questArt(r.art)}${p==='finale'?`<button class="${q.recipe==='smoothie'?'q-blend-button':'q-stir-spoon'} stir-${q.playCount}" data-action="quest-play" data-drag-kind="stir" aria-label="${q.recipe==='smoothie'?'Blend the smoothie':'Stir the soup'}">${q.recipe==='smoothie'?icon('play'):questArt('spoon')}<span class="q-action-hand">${icon('hand')}</span></button>`:''}${q.step?`<div class="q-pot-food" aria-hidden="true">${r.food.slice(0,q.step).map((food,i)=>`<span style="--i:${i}">${questArt(food)}</span>`).join('')}</div>`:''}</div>`}${p==='reaction'?`<span class="q-flying-food">${choppedFood(r.food[q.step-1],3)}</span>`:''}${p==='choose'?'<div class="q-drop-guide" aria-hidden="true">⋯</div>':''}`;
 }
 function questMainScene(){const q=game.quest,p=q.phase;
   if(game.mode==='kitchen')return kitchenScene();
   if(game.mode==='bath')return `${questFriend(q.step===3?'happy':'dirty')}<div class="q-bathtub">${questArt('tub')}</div>${p==='reaction'?'<div class="q-water-sprinkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>':''}${p==='finale'?`<div class="q-pop-bubbles">${[0,1,2].filter(i=>!q.popped.includes(i)).map(i=>`<button class="q-pop-bubble pop-${i}" data-action="quest-play" data-bubble="${i}" aria-label="Pop bubble ${i+1}"><span></span></button>`).join('')}</div>`:''}<button class="q-bath-duck" data-action="splash" aria-label="Splash with the duck">${questArt('duck')}</button>`;
-  return `<div class="q-egg-glow ${q.step===3?'full':''}"></div>${p==='finale'?`<button class="q-hatching-egg hatch-${q.playCount}" data-action="quest-play" aria-label="Knock on the egg">${questArt('egg',{step:q.playCount+1})}<span class="q-action-hand">${icon('hand')}</span></button>`:`<div class="q-hatching-egg ${p==='reaction'?'egg-wiggle':''}" ${p==='choose'?'id="quest-drop"':''}>${questArt('egg',{step:Math.max(0,q.step-1)})}</div>`}<div class="q-warm-stars">${[0,1,2].map(i=>`<span class="warm-star ws-${i} ${i<q.step?'lit':''}">${questArt('star')}</span>`).join('')}</div>`;
+  return `<div class="q-egg-glow ${q.step===3?'full':''}"></div>${p==='finale'?`<button class="q-hatching-egg hatch-${q.playCount}" data-action="quest-play" aria-label="Knock on the egg">${questArt('egg',{step:q.playCount+1})}<span class="q-action-hand">${icon('hand')}</span></button>`:`<div class="q-hatching-egg ${p==='reaction'?'egg-wiggle':''}" ${p==='choose'||game.freePlay&&p==='reaction'?'id="quest-drop"':''}>${questArt('egg',{step:Math.max(0,q.step-1)})}</div>`}<div class="q-warm-stars">${[0,1,2].map(i=>`<span class="warm-star ws-${i} ${i<q.step?'lit':''}">${questArt('star')}</span>`).join('')}</div>`;
 }
-function questIntro(){if(game.mode==='kitchen')return `<div class="q-intro" role="group" aria-label="Choose a recipe"><div class="q-intro-card q-recipe-card"><span class="q-intro-picture">${questArt('fox',{mood:'hungry'})}</span><h1>I'm hungry!</h1><p>What shall we make?</p><div class="q-recipe-picks">${Object.entries(RECIPES).map(([id,r])=>`<button data-action="recipe" data-recipe="${id}" aria-label="Make ${r.name}"><span>${questArt(r.art)}</span><b>${r.name}</b>${icon('play')}</button>`).join('')}</div></div></div>`;
+function questIntro(){if(game.mode==='kitchen')return `<div class="q-intro" role="group" aria-label="Choose a recipe"><div class="q-intro-card q-recipe-card"><span class="q-intro-picture">${questArt('fox',{mood:'hungry'})}</span><h1>I'm hungry!</h1><p>Soup or smoothie?</p><div class="q-recipe-picks">${Object.entries(RECIPES).map(([id,r])=>`<button data-action="recipe" data-recipe="${id}" aria-label="Make ${r.name}"><span>${questArt(r.art)}</span><b>${r.name}</b>${icon('play')}</button>`).join('')}</div></div></div>`;
   return `<div class="q-intro" role="group" aria-label="How to play ${F.quests[game.mode].name}"><div class="q-intro-card"><span class="q-intro-picture">${questArt(game.mode==='bath'?'duck':'egg')}</span><h1>${game.mode==='bath'?'Splish, splash!':"Who's inside?"}</h1><p>${game.mode==='bath'?'Rub, pop, splash!':'Warm it. Tap it. Surprise!'}</p><button class="big-play" data-action="begin" aria-label="Start playing">${icon('play')}</button></div></div>`;
 }
 function kitchenLine(){return 'cut-'+recipe().food[game.quest.step-1];}
-function questPage(){const q=game.quest,p=q.phase,showTarget=p==='choose';const caption=p==='prep'?TALK_LINES[kitchenLine()]:p==='reaction'?(game.mode==='bath'?TALK_LINES['wash-'+q.step]:F.quests[game.mode].reaction):p==='serve'?'Open wide!':p==='feast'?(q.feedCount===3?'Mmm… thank you!':'Yummy! More, please!'):game.mode==='kitchen'?(q.recipe==='smoothie'?'Brrrrr! Blend it!':'Stir, stir, stir!'):F.quests[game.mode].finale;
-return `<div class="q-world q-adventure quest-${game.mode}">${questScenery()}<main class="q-adventure-main">${questHUD()}<div class="q-mission">${showTarget?prompt():`<div class="q-reaction-caption" role="status">${caption}</div>`}</div><section class="q-stage ${p} recipe-${q.recipe}" id="play-board" aria-label="${F.quests[game.mode].name} scene">${questMainScene()}${showTarget?questOptions():''}${p==='finale'?`<div class="q-play-pips" aria-label="${q.playCount} of 3 actions">${[0,1,2].map(i=>`<i class="${i<q.playCount?'filled':''}"></i>`).join('')}</div>`:''}</section><p class="q-instruction">${showTarget?`${icon('hand')}${F.quests[game.mode].verb}`:p==='prep'?`${icon('hand')}Swipe or tap to chop`:p==='finale'?`${icon('hand')}${game.mode==='kitchen'?'Mix it up!':game.mode==='bath'?'Pop the bubbles!':'Knock, knock!'}`:p==='serve'?`${icon('hand')}Bring it to Foxy!`:''}</p>${game.status==='ready'?questIntro():''}</main></div>`;
+function questPage(){const q=game.quest,p=q.phase,showTarget=p==='choose'&&!game.freePlay;const caption=p==='prep'?TALK_LINES[kitchenLine()]:p==='reaction'?(game.mode==='bath'?TALK_LINES['wash-'+q.step]:F.quests[game.mode].reaction):p==='serve'?'Open wide!':p==='feast'?(q.feedCount===3?'Mmm… thank you!':'Yummy! More, please!'):game.mode==='kitchen'?(q.recipe==='smoothie'?'Brrrrr! Blend it!':'Stir, stir, stir!'):F.quests[game.mode].finale;
+return `<div class="q-world q-adventure quest-${game.mode} ${game.freePlay?'q-play':''}">${questScenery()}<main class="q-adventure-main">${questHUD()}<div class="q-mission">${game.freePlay&&game.mode!=='kitchen'&&['choose','reaction'].includes(p)?'':showTarget?prompt():`<div class="q-reaction-caption" role="status">${caption}</div>`}</div><section class="q-stage ${p} recipe-${q.recipe}" id="play-board" aria-label="${F.quests[game.mode].name} scene">${questMainScene()}${p==='choose'||game.freePlay&&p==='reaction'&&game.mode!=='kitchen'&&q.pieces.length?questOptions():''}${game.freePlay&&p==='reaction'?`<span class="q-letter-pop from-${q.lastSlot}">${F.glyph(game.target,game.targetCase)}</span>`:''}${p==='finale'?`<div class="q-play-pips" aria-label="${q.playCount} of 3 actions">${[0,1,2].map(i=>`<i class="${i<q.playCount?'filled':''}"></i>`).join('')}</div>`:''}</section><p class="q-instruction">${showTarget?`${icon('hand')}${F.quests[game.mode].verb}`:p==='prep'?`${icon('hand')}Swipe or tap to chop`:p==='finale'?`${icon('hand')}${game.mode==='kitchen'?'Mix it up!':game.mode==='bath'?'Pop the bubbles!':'Knock, knock!'}`:p==='serve'?`${icon('hand')}Bring it to Foxy!`:''}</p>${game.status==='ready'?questIntro():''}</main></div>`;
 }
 function questResult(){const complete=game.quest.complete,gift=F.treasures.find(t=>t.id===game.treasure);return `<div class="q-world q-result">${questScenery()}<header class="q-home-header"><button class="round-button" data-action="home" aria-label="Back to the forest">${icon('home')}</button>${soundButton()}</header><main class="q-result-main">${complete?confetti():''}<button class="q-result-friend" data-action="pet" aria-label="Tickle your friend">${questArt(game.mode==='hatch'&&complete?'dino':'fox',{wearing:state.forest.wearing,mood:'happy'})}</button><h1>${complete?game.mode==='kitchen'?'One happy tummy!':game.mode==='bath'?'Squeaky clean!':'Hello, little Dino!':'See you soon!'}</h1><div class="q-result-score"><span>★</span> ${game.score}<small>stars</small></div>${gift?`<div class="q-reward-gift">${game.giftOpened?`<div class="q-opened-gift">${questArt(gift.id)}</div><p>${game.isNewTreasure?'You found:':'Play with:'} ${gift.name}</p>`:`<button class="q-gift-button" data-action="open-gift" aria-label="Open your present">${questArt('gift')}<span>For you!</span></button>`}</div>`:'<p class="q-end-note">Thanks for playing with me!</p>'}<div class="q-result-actions"><button class="round-button" data-action="again" aria-label="Play again">${icon('refresh')}</button><button class="q-primary" data-action="${complete?'room':'home'}">${complete?'My little home':'Forest'}<span aria-hidden="true">${complete?'🧺':'🌳'}</span></button></div></main></div>`;}
 function questRoom(){const toy=F.treasures.find(t=>t.id===roomToy&&state.forest.toys.includes(t.id)),wear=state.forest.wearing;return `<div class="q-world q-room">${questScenery()}<header class="q-home-header"><button class="round-button" data-action="home" aria-label="Back to the forest">${icon('home')}</button><h1>Foxy's home</h1>${soundButton()}</header><main class="q-room-main"><div class="q-room-scene"><div class="q-room-window"><i></i></div><div class="q-room-rug"></div><button class="q-room-friend ${homePetMood?'pet-wiggle':''}" data-action="pet" aria-label="Tickle Foxy">${questArt('fox',{wearing:wear})}</button>${toy?`<button class="q-room-toy toy-${toy.id}" data-action="toy-play" aria-label="Play with ${toy.name}">${questArt(toy.id)}</button>`:'<div class="q-room-welcome">Help Foxy.<br>Bring a present home!</div>'}<span class="q-room-sparkle" id="room-sparkle" aria-hidden="true"></span></div><p class="q-room-tip">${state.forest.toys.length?'Tap a toy. Try a hat!':"Let's make Foxy some lunch!"}</p><div class="q-toy-shelf">${F.treasures.map(t=>{const owned=state.forest.toys.includes(t.id);return `<button class="q-shelf-item ${owned?'owned':'locked'} ${wear===t.id||toy?.id===t.id?'chosen':''}" data-action="use-toy" data-toy="${t.id}" aria-label="${owned?'Use':'Not collected:'} ${t.name}" ${owned?'':'disabled'}><span class="q-shelf-art">${questArt(t.id)}</span>${owned?'':`<i>${icon('lock')}</i>`}<span class="q-toy-name">${t.name}</span></button>`;}).join('')}</div><button class="q-primary" data-action="home">Let's play! <span aria-hidden="true">🌳</span></button></main></div>`;}
@@ -1903,6 +2318,15 @@ function chooseRecipe(id){if(!RECIPES[id]||game?.mode!=='kitchen'||game.status!=
 function chooseQuestItem(id,el){if(Date.now()<wrongUntil)return;const result=F.chooseQuest(game,id);if(result==='ignored')return;
  if(result==='wrong'){wrongUntil=Date.now()+650;el?.classList.add('nope');setTimeout(()=>el?.classList.remove('nope'),650);const current=game,target=game.target;boopFriend(false);playAudio('oops',{after:()=>{if(game===current&&game.status==='playing'&&game.quest.phase==='choose'&&game.target===target)targetAudio();}});refreshQuestHints();return;}
  stopAudio();render();const current=game;
+ if(game.freePlay){
+   const q=game.quest;
+   playAudio(game.target,{after:()=>{
+     if(game!==current||game.status!=='playing'||modal||q.phase!=='reaction')return;
+     if(game.mode==='bath'&&q.step===3)playAudio('wash-3',{after:()=>{q.voiceDone=true;}});
+     else{q.voiceDone=true;toySound(game.mode==='bath'?'pop':'tap');}
+   }});
+   return;
+ }
  if(game.mode==='kitchen'){
    playAudio(storyKey(kitchenLine()),{after:()=>{if(game===current)game.quest.voiceDone=true;}});
  }else{
@@ -1917,14 +2341,26 @@ function questFinaleAudio(){
   playAudio(storyKey(questPhaseAudio()),{after:()=>{if(prep&&game===current)game.quest.voiceDone=true;}});
 }
 function tickQuest(dt){const q=game.quest;if(!q)return;
+ if(q.phase==='choose'&&game.freePlay)return;
  if(q.phase==='choose'){const before=q.idleMs;q.idleMs+=dt;if(before<7000&&q.idleMs>=7000)refreshQuestHints();return;}
- if(!['reaction','feast'].includes(q.phase))return;
- q.reactionMs+=dt;if(q.reactionMs<1300||(!q.voiceDone&&q.reactionMs<8500))return;
+ if(!['reaction','feast'].includes(q.phase)||questDrag)return;
+ q.reactionMs+=dt;if(q.reactionMs<(game.freePlay&&q.phase==='reaction'&&game.mode!=='kitchen'?820:1300)||(!q.voiceDone&&q.reactionMs<8500))return;
  if(q.phase==='feast'){if(q.feedCount<3){q.phase='serve';render();return;}q.complete=true;endGame();return;}
- if(q.step<q.goal){F.nextQuestLetter(game);render();targetAudio();}
+ if(q.step<q.goal){
+   F.nextQuestLetter(game);render();
+   if(game.freePlay&&q.phase==='prep')questFinaleAudio();
+   else if(!game.freePlay)targetAudio();
+ }
  else{q.phase='finale';q.playCount=0;render();questFinaleAudio();}
 }
 function playQuestFinale(bubble){const outcome=F.questPlay(game,bubble);if(outcome==='ignored')return;
+ if(game.freePlay&&['ingredient','chop'].includes(outcome)){
+   const q=game.quest;
+   render();
+   if(q.chops===1)targetAudio();
+   else if(player?.forestKey!==game.target)toySound('chop');
+   return;
+ }
  // Chopping can begin before the whole instruction has played.
  if(storyOn()&&player?.forestKey?.startsWith('story-cut-')&&['ingredient','chop'].includes(outcome)){
    if(outcome==='ingredient')game.quest.voiceDone=false;
@@ -1976,7 +2412,7 @@ function voicePhrase(){
   const c=game?.cafe;
   if(!c||!state.settings.sound||game.status!=='playing'||game.ended)return '';
   if(storyQuestion())return 'answer:'+chatTopic();
-  if(c.phase==='decorate'&&c.toppings.length)return 'give';
+  if(c.phase==='decorate'&&(game.freePlay||c.toppings.length))return 'give';
   if(c.phase==='magic'&&!c.replied)return 'welcome';
   return '';
 }
@@ -1986,6 +2422,7 @@ function voiceAvailable(){
 function voiceLabel(phrase){
   if(phrase==='answer:sound')return 'Cheep or quack';
   if(phrase==='answer:agree')return 'Say yes or no';
+  if(phrase.startsWith('answer:play-'))return 'Talk to your friend';
   return voiceLabels[phrase]?'Say: '+voiceLabels[phrase]:'Answer the story question';
 }
 function voiceButton(){
@@ -1998,10 +2435,10 @@ function voiceButton(){
 function voiceOptions(setup=false){
   const supported=voiceAvailable();
   if(!supported)return '<p class="note">Voice play needs a browser with microphone and audio processing support. Open the HTTPS game link in a full browser, or just tap or drag the cookie.</p>';
-  return `<p class="voice-note">After a picture stamp, try a short answer like <b>“A chick!”</b> or <b>“A duckling!”</b> Listen for the next question. Say yes or no, copy a sound, or tap a picture.</p>
+  return `<p class="voice-note">While decorating, try a word or two like <b>“A chick!”</b> or <b>“A duckling!”</b> Say yes or no, copy a sound or just play. You can add toppings at any time.</p>
     <p class="voice-note">Say <b>“Here you go!”</b> to serve a cookie. After “Thank you!” say <b>“You're welcome!”</b> for hearts.</p>
     <p class="voice-note">Speak when the mic turns green. Each turn lasts up to 6 seconds. Tap to stop. Answers are processed on this device only. The game never saves or sends your voice or words.</p>
-    <div class="voice-modes">${[['auto','Auto turns','Listen after questions, toppings and a spoken handoff.'],['tap','Tap to talk','Tap the mic to hear the prompt, then speak.'],['off','Off','Keep playing by touch.']].map(([mode,title,detail])=>
+    <div class="voice-modes">${[['auto','Auto turns','Listen during play, after toppings and after a spoken handoff.'],['tap','Tap to talk','Tap the mic to hear the prompt, then speak.'],['off','Off','Keep playing by touch.']].map(([mode,title,detail])=>
       `<button class="${voiceMode===mode?'chosen':''}" data-action="voice-mode" data-value="${mode}" aria-label="${title}" aria-pressed="${voiceMode===mode}"><b>${title}</b><small>${detail}</small></button>`).join('')}</div>
     <p class="note">${setup?'Choose a mode, then allow microphone access if asked. ':''}This choice lasts until you reload. You can always tap or drag.</p>`;
 }
@@ -2051,6 +2488,7 @@ function voiceHearts(){
   setTimeout(()=>hearts.remove(),1800);
 }
 function voiceSuccess(phrase,id){
+  if(phrase.startsWith('answer:play-')&&id==='give'){cafeFeed(false,true);return;}
   if(phrase.startsWith('answer:')){respondToStory(id,true);return;}
   if(phrase==='give'){
     cafeFeed(false,true);
@@ -2080,9 +2518,13 @@ function startVoice(demo=false){
         if(!valid())return;
         cancelVoice();
         if(reason==='match'){voiceSuccess(phrase,id);return;}
-        if(topic&&reason==='unclear'){micFeedback('retry');playAudio('chat-end-repeat');return;}
+        if(topic&&reason==='unclear'){
+          if(game.freePlay){micFeedback('idle');cafeAnimate(document.querySelector('.play-prop'),'ca-bounce');playAudio('play-end-repeat');}
+          else{micFeedback('retry');playAudio('chat-end-repeat');}
+          return;
+        }
         if(phrase==='welcome')game.cafe.elapsed=3200;
-        if(reason==='timeout'){micFeedback('retry');return;}
+        if(reason==='timeout'){micFeedback(game.freePlay?'idle':'retry');return;}
         voiceMode='ask';micFeedback('blocked');
         toast(reason==='denied'?'Microphone access is off. Tap to play!':'Mic unavailable. Tap to play!');
       }
@@ -2157,7 +2599,7 @@ function cafeWish(){
 }
 function storyQuestion(){
   const c=game.cafe;
-  return storyOn()&&c.question&&!c.toppings.length&&c.phase==='decorate'&&!game.audioFailed;
+  return (game.freePlay?state.settings.story&&state.settings.sound&&state.settings.pictures:storyOn())&&c.question&&!c.toppings.length&&c.phase==='decorate'&&!game.audioFailed;
 }
 function pictureRequest(){
   if(!storyOn()||game.cafe.pictureTries||game.audioFailed)return 'ask-'+game.target;
@@ -2167,6 +2609,10 @@ function pictureHintTime(){return storyOn()?7900:3500;}
 function cafeBubble(){
   const c=game.cafe;
   const sound=`<span class="ca-listen">${icon(state.settings.sound?'sound':'mute')}</span>`;
+  if(game.freePlay){
+    const bubble=playBubble(sound);
+    if(bubble)return bubble;
+  }
   if(c.phase==='order')return `<button class="ca-bubble" id="target-button" data-action="ca-hear" aria-label="Hear the letter again">${cafeLetter()}</button>`;
   if(c.phase==='picture'){
     const hint=showStampHint();
@@ -2200,7 +2646,9 @@ function pictureTray(){
   </div>`;
 }
 function cafeCookie(i,toppings=[]){
-  return `<span class="ca-cookie color-${i} ${game.cafe.stamped?'ca-ink':''}">${cafeArt(ICING[i])}<b>${F.glyph(game.cafe.items[i],game.targetCase)}</b>
+  const glyph=F.glyph(game.cafe.items[i],game.targetCase);
+  const icing=game.freePlay&&game.cafe.icing===1?finishedIcing(glyph):`<b>${glyph}</b>`;
+  return `<span class="ca-cookie color-${i} ${game.cafe.stamped?'ca-ink':''}">${cafeArt(ICING[i])}${icing}
     ${game.cafe.stamped?pictureArt(game.target):''}
     ${toppings.map((t,j)=>`<span class="ca-chip chip-${j}">${cafeArt(CANDY[t])}</span>`).join('')}</span>`;
 }
@@ -2220,10 +2668,11 @@ function cafeBonus(kind,c){
 }
 function cafeTray(){
   const c=game.cafe;
+  if(c.phase==='icing')return icingTray();
   if(c.phase==='order')return `<section class="ca-choices" aria-label="Choose a cookie">${c.items.map((l,i)=>
-    `<button class="ca-plate ${(c.idle>=6500||c.misses>=2)&&l===game.target?'ca-hint':''}" data-action="ca-pick" data-slot="${i}" aria-label="Cookie ${F.glyph(l,game.targetCase)}">${cafeCookie(i)}</button>`).join('')}</section>`;
+    `<button class="ca-plate ${(c.idle>=6500||c.misses>=2)&&l===game.target?'ca-hint':''}" data-action="ca-pick" data-slot="${i}" aria-label="Cookie ${F.glyph(l,game.targetCase)}">${cafeCookie(i)}${game.freePlay&&state.settings.pictures?`<span class="cookie-pal">${pictureArt(l)}</span>`:''}</button>`).join('')}</section>`;
   if(c.phase==='picture')return pictureTray();
-  if(storyQuestion())return chatTray();
+  if(!game.freePlay&&storyQuestion())return chatTray();
   if(c.phase==='decorate'||c.phase==='bite')return `<div class="ca-kitchen">
     <button data-action="ca-feed" class="ca-plate ca-finished" aria-label="Feed the ${GUESTS[c.guest]}" ${c.phase==='bite'?'disabled':''}>${cafeCookie(c.selected,c.toppings)}${c.toppings.length?'<span class="ca-up">'+rightArrow+'</span><span class="ca-here">Here you go!</span>':''}</button>
     <section class="ca-toppings" aria-label="Magic toppings">${CANDY.map((t,i)=>`<button data-action="ca-top" data-slot="${i}" class="ca-plate ca-dish" aria-label="Add ${FOOD_NAMES[i]}" ${c.phase==='bite'?'disabled':''}>${cafeArt(t)}</button>`).join('')}</section></div>`;
@@ -2234,10 +2683,10 @@ function cafeTray(){
 function cafePage(){
   const c=game.cafe,magic=c.phase==='magic'?c.served.at(-1)%3:-1;
   const face=magic>=0?'laugh':c.phase==='bite'||c.toppings.length?'open':'smile';
-  return `<main class="cafe ca-${c.phase} magic-${magic}" aria-label="Cookie Café">
+  return `<main class="cafe ${game.freePlay?'play-cafe':''} ca-${c.phase} magic-${magic}" aria-label="Cookie Café">
     ${cafeHeader()}<div class="ca-cloth" aria-hidden="true"></div>
     <div class="ca-counter">
-    ${caButton('bell','Ring for another friend',cafeArt('bell'),'ca-bell')}
+    ${playCounter()||caButton('bell','Ring for another friend',cafeArt('bell'),'ca-bell')}
     ${voiceButton()}
     <div class="ca-friend">
       ${caButton('pet','Tickle the '+GUESTS[c.guest],cafeGuest(c.guest,face,magic),'ca-pet')}
@@ -2245,7 +2694,7 @@ function cafePage(){
     </div></div>
     ${cafeTray()}
     ${magic<0?'':`<div class="ca-burst" aria-hidden="true">${Array.from({length:12},(_,i)=>`<i style="--i:${i};--rot:${i*30}deg">${cafeArt(CANDY[magic])}</i>`).join('')}</div>`}
-    <div class="ca-meter ${game.status==='ready'?'untouched':''}" role="timer" aria-label="Time left to find letters"><i id="time-fill" style="width:${100*game.remaining/(game.duration*1000)}%"></i></div>
+    ${game.freePlay?'':`<div class="ca-meter ${game.status==='ready'?'untouched':''}" role="timer" aria-label="Time left to find letters"><i id="time-fill" style="width:${100*game.remaining/(game.duration*1000)}%"></i></div>`}
   </main>`;
 }
 function cafeSticker(id,owned=true){
@@ -2278,7 +2727,7 @@ function cafePanel(){
 // The first user gesture unlocks audio. No timer runs while the shelf is unattended.
 function startCafe(){
   stopAudio();cancelAnimationFrame(frame);clearInterval(restTimer);closeModal();liveToken++;
-  game=F.openCafe(state);warmCafe();screen='game';blockTap=0;render();window.scrollTo(0,0);
+  game=F.openCafe(state,!state.settings.guided);warmCafe();screen='game';blockTap=0;render();window.scrollTo(0,0);
 }
 function cafeStart(){
   if(game.status==='ready'){
@@ -2299,7 +2748,9 @@ function pictureOrder(){
 }
 function cafeSpeak(offer=false){
   const c=game.cafe;
-  if(c.phase==='order')targetAudio();
+  if(c.phase==='order'&&game.freePlay)playAudio(c.served.length?'play-more':'play-mine');
+  else if(c.phase==='icing')playAudio('link-'+game.target);
+  else if(c.phase==='order')targetAudio();
   else if(c.phase==='picture')playAudio(pictureRequest());
   else if(storyQuestion())promptConversation(offer);
   else if(c.phase==='decorate'){
@@ -2323,7 +2774,7 @@ function cafePanelOpen(name){
 function cafePanelClose(){
   stopAudio();closeModal();
   if(!game?.cafe||game.ended){render();return;}
-  if(game.case!==state.task.case||game.letters.join()!==state.task.letters.join()||game.duration!==state.settings.duration){
+  if(game.freePlay===state.settings.guided||game.case!==state.task.case||game.letters.join()!==state.task.letters.join()||game.duration!==state.settings.duration){
     startCafe();return;
   }
   render();
@@ -2344,10 +2795,11 @@ function cafePet(){
   cafeAnimate(pet,'ca-dance');
   faceTimer=setTimeout(()=>{if(pet.isConnected)pet.innerHTML=cafeGuest(c.guest,c.phase==='magic'?'laugh':c.toppings.length?'open':'smile',c.phase==='magic'?c.served.at(-1)%3:-1);},850);
   if(storyQuestion()){cafeSpeak();return;}
-  playAudio(storyKey(c.phase==='order'&&petCount%2===1?'hungry':'quest-pet'),{after:()=>{if(c.phase==='order')targetAudio();}});
+  playAudio(storyKey(c.phase==='order'&&petCount%2===1?'hungry':'quest-pet'),{after:()=>{if(c.phase==='order')cafeSpeak();}});
 }
 function cafePick(i,el,direct){
   const result=F.pickCookie(game,i,state.settings.pictures&&!direct);
+  if(result==='icing'){bakeryPick(direct);return;}
   if(result==='wrong'){
     cafeAnimate(el,'ca-wobble');
     if(game.cafe.misses>=2)cafeHint();
@@ -2410,7 +2862,9 @@ function cafeNext(){
 function tickCafe(dt){
   const c=game.cafe;
   c.elapsed+=dt;
-  if(c.phase==='order'){
+  if(c.phase==='icing'){
+    if(c.pouring)pipeIcing(dt/1000);
+  }else if(c.phase==='order'&&!game.freePlay){
     const before=c.idle;c.idle+=dt;
     if(before<6500&&c.idle>=6500)cafeHint();
   }else if(c.phase==='picture'&&c.elapsed>=pictureHintTime()&&c.elapsed-dt<pictureHintTime())revealStamp();
@@ -2444,6 +2898,8 @@ function cafeAction(el,direct=false){
   if(a==='voice'){voiceTap();return;}
   if(voiceTurn)stopAudio();
   if(a==='hear'){cafeAnimate(el,'ca-bounce');cafeSpeak();}
+  if(a==='ice'){pourIcing();return;}
+  if(a==='surprise'){playWithProp();return;}
   if(a==='word'&&c.phase==='picture')pictureOrder();
   if(a==='chat'){respondToStory(el.dataset.value);return;}
   if(a==='skip-chat'&&storyQuestion()){finishConversation();return;}
@@ -2460,7 +2916,7 @@ function cafeAction(el,direct=false){
   }
   if(a==='pet')cafePet();
   if(a==='flowers'){
-    cafeAnimate(el,'ca-wobble');if(!player)playAudio(storyKey('flowers'),{after:()=>{if(c.phase==='order')targetAudio();}});
+    cafeAnimate(el,'ca-wobble');if(!player)playAudio(storyKey('flowers'),{after:()=>{if(c.phase==='order')cafeSpeak();}});
     const petals=document.createElement('span');petals.className='ca-petals';petals.setAttribute('aria-hidden','true');
     petals.innerHTML='<i>✿</i><i>✿</i><i>✿</i>';el.appendChild(petals);setTimeout(()=>petals.remove(),1300);
   }
@@ -2510,7 +2966,7 @@ function cancelCafeDrag(){
   cafeDrag=null;
 }
 document.addEventListener('pointerdown',event=>{
-  const el=event.target.closest('[data-action="ca-pick"],[data-action="ca-feed"],[data-action="ca-top"],[data-action="ca-stamp"]');
+  const el=event.target.closest('[data-action="ca-ice"],[data-action="ca-pick"],[data-action="ca-feed"],[data-action="ca-top"],[data-action="ca-stamp"]');
   if(!el||el.disabled||modal||event.button>0||cafeDrag||!game?.cafe)return;
   if(voiceTurn)stopAudio();
   el.setPointerCapture?.(event.pointerId);
@@ -2518,6 +2974,14 @@ document.addEventListener('pointerdown',event=>{
 });
 document.addEventListener('pointermove',event=>{
   const d=cafeDrag;if(!d||d.pointer!==event.pointerId)return;
+  if(d.el.dataset.action==='ca-ice'){
+    const delta=Math.hypot(event.clientX-d.x,event.clientY-d.y);
+    if(delta<2)return;
+    d.x=event.clientX;d.y=event.clientY;
+    const width=d.el.getBoundingClientRect().width;
+    if(width>0)pipeIcing(Math.min(.45,delta/width));
+    return;
+  }
   if(!d.ghost){
     if(Math.hypot(event.clientX-d.x,event.clientY-d.y)<9)return;
     const source=d.el.querySelector('.ca-cookie')||d.el.querySelector('img');
@@ -2534,6 +2998,9 @@ document.addEventListener('pointermove',event=>{
 });
 document.addEventListener('pointerup',event=>{
   const d=cafeDrag;if(!d||d.pointer!==event.pointerId)return;
+  if(d.el.dataset.action==='ca-ice'){
+    cancelCafeDrag();pourIcing();return;
+  }
   const topping=['ca-top','ca-stamp'].includes(d.el.dataset.action);
   const box=document.querySelector(topping?'.ca-finished':'.ca-pet')?.getBoundingClientRect();
   const inside=box&&event.clientX>box.left-35&&event.clientX<box.right+35&&event.clientY>box.top-35&&event.clientY<box.bottom+35;
@@ -2572,6 +3039,7 @@ const effectNodes=new Set();
 function stopEffects(){for(const node of effectNodes){node.o.onended=null;try{node.o.stop();}catch{}node.o.disconnect();node.g.disconnect();}effectNodes.clear();}
 function stopAudio(){cancelVoice();audioToken++;if(player){player.onended=null;player.onerror=null;player.pause();player=null;}stopEffects();if('speechSynthesis'in window)window.speechSynthesis.cancel();}
 function audioSource(key){
+  if(Object.hasOwn(PLAY_LINES,key))return './audio/play-v8/'+key+'.mp3';
   if(Object.hasOwn(CHAT_LINES,key))return './audio/chat-v7/'+key+'.mp3';
   if(Object.hasOwn(STORY_LINES,key)||Object.hasOwn(STORY_SCENES,key))return './audio/story-v6/'+key+'.mp3';
   if(Object.hasOwn(TALK_LINES,key)||Object.hasOwn(PICTURE_LINES,key))return './audio/talk-v4/'+key+'.mp3';
@@ -2586,6 +3054,13 @@ function playAudio(key,{after,interrupt=true}={}){
       if(token!==audioToken)return;
       const ready=!!LETTER_FOREST_AUDIO[key];
       if(!ready&&modal==='parent'){toast('Story unavailable. Tap to retry.');return;}
+      if(!ready&&Object.hasOwn(PLAY_LINES,key)){
+        cancelVoice();
+        const fallback={'play-bath':'bath-intro','play-hatch':'hatch-intro','play-chef':'kitchen-intro','play-mine':'hungry','play-more':'hungry'}[key];
+        if(fallback)playAudio(fallback,{after,interrupt:false});
+        else if(game?.cafe)chime('tap');
+        return;
+      }
       if(!ready&&key.startsWith('chat-')){
         cancelVoice();
         toast('Voice unavailable. Tap a picture to play.');
@@ -2671,12 +3146,12 @@ function refreshSnake(){const el=document.getElementById('snake-foods');if(el)el
 function startGame(mode){
   if(mode==='cafe'){startCafe();return;}
   stopAudio();cancelAnimationFrame(frame);clearInterval(restTimer);closeModal();liveToken++;
-  game=F.createGame(mode,state);if(mode==='beans')prepareBeans();if(mode==='words')nextWordData();if(mode==='snake')prepareSnake();if(F.isQuest(mode))F.prepareQuest(game);
+  game=F.createGame(mode,state);if(mode==='beans')prepareBeans();if(mode==='words')nextWordData();if(mode==='snake')prepareSnake();if(F.isQuest(mode))F.prepareQuest(game,!state.settings.guided);
   screen='game';render();window.scrollTo(0,0);
   if(playSinceRest>=state.settings.restMinutes*60000){showRest();return;}
-  playAudio(storyKey(mode+'-intro'));
+  playAudio(game.freePlay?'play-'+(mode==='kitchen'?'chef':mode):storyKey(mode+'-intro'));
 }
-function begin(){if(!game||game.status!=='ready')return;cancelAnimationFrame(frame);game.status='playing';render();targetAudio();lastFrame=performance.now();frame=requestAnimationFrame(loop);}
+function begin(){if(!game||game.status!=='ready')return;cancelAnimationFrame(frame);game.status='playing';render();if(game.freePlay&&game.quest?.phase==='prep')questFinaleAudio();else if(!game.freePlay)targetAudio();else stopAudio();lastFrame=performance.now();frame=requestAnimationFrame(loop);}
 function loop(now){
   if(!game||screen!=='game'||game.ended)return;
   const dt=Math.max(0,Math.min(now-lastFrame,1000));lastFrame=now;
@@ -2743,7 +3218,7 @@ function drawSnake(){for(const id of ['snake-line','snake-highlight'])document.g
 function pause(){if(!game||game.ended||!['playing','ready','reward'].includes(game.status))return;game.beforePause=game.status;game.status='paused';cancelAnimationFrame(frame);stopAudio();openModal('pause');}
 function resume(){if(!game||game.status!=='paused')return;const previous=game.beforePause||'playing';closeModal();game.status=previous;render();lastFrame=performance.now();if(previous==='playing'){if(game.cafe)cafeSpeak();else if(!game.quest||game.quest.phase==='choose')targetAudio();else if(['prep','finale','serve'].includes(game.quest.phase))questFinaleAudio();else game.quest.voiceDone=true;}if(previous!=='ready')frame=requestAnimationFrame(loop);}
 function showRest(){restPrevious=game.status;game.status='rest';cancelAnimationFrame(frame);stopAudio();restUntil=Date.now()+20000;openModal('rest');playAudio('rest');clearInterval(restTimer);restTimer=setInterval(()=>{const left=Math.max(0,Math.ceil((restUntil-Date.now())/1000));const el=document.getElementById('rest-seconds');if(el)el.textContent=left||'✓';const btn=document.querySelector('[data-action="rest-resume"]');if(btn)btn.disabled=left>0;},250);}
-function resumeRest(){if(Date.now()<restUntil)return;clearInterval(restTimer);playSinceRest=0;game.status=restPrevious;closeModal();render();lastFrame=performance.now();if(game.status==='playing'){if(game.cafe)cafeSpeak();else if(!game.quest||game.quest.phase==='choose')targetAudio();else if(['prep','finale','serve'].includes(game.quest.phase))questFinaleAudio();else game.quest.voiceDone=true;frame=requestAnimationFrame(loop);}else if(game.status==='ready'&&!game.cafe)playAudio(storyKey(game.mode+'-intro'));}
+function resumeRest(){if(Date.now()<restUntil)return;clearInterval(restTimer);playSinceRest=0;game.status=restPrevious;closeModal();render();lastFrame=performance.now();if(game.status==='playing'){if(game.cafe)cafeSpeak();else if(!game.quest||game.quest.phase==='choose')targetAudio();else if(['prep','finale','serve'].includes(game.quest.phase))questFinaleAudio();else game.quest.voiceDone=true;frame=requestAnimationFrame(loop);}else if(game.status==='ready'&&!game.cafe)playAudio(game.freePlay?'play-'+(game.mode==='kitchen'?'chef':game.mode):storyKey(game.mode+'-intro'));}
 function endGame(){if(!game||game.ended)return;stopAudio();cancelAnimationFrame(frame);clearInterval(restTimer);closeModal();liveToken++;F.finish(game,state);persist();screen='result';render();if(game.quest?.complete)playAudio(game.mode==='hatch'&&storyOn()?'story-hatch-win':'quest-win',{after:()=>chime('win')});else if(game.cafe)playAudio(storyKey('bye'),{after:()=>chime('win')});else if(game.score)playAudio('done',{after:()=>chime('win')});else chime('win');window.scrollTo(0,0);}
 function goHome(){startCafe();}
 
@@ -2754,8 +3229,8 @@ function enterParent(){parentTab='task';draft=structuredClone(state.task);select
 function modalShell(title,desc,content,small=false){return `<div class="modal-backdrop"><section class="parent-modal ${small?'small':''}" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-header"><div><h2 id="modal-title">${title}</h2>${desc?`<p>${desc}</p>`:''}</div><button class="round-button" data-action="close-modal" aria-label="Close dialog">${icon('close')}</button></div>${content}</section></div>`;}
 function taskForm(){return `<div class="field"><label class="field-title">Which letters today?</label><div class="option-row">${['upper','lower','mixed'].map(c=>`<button class="option ${draft.case===c?'active':''}" data-action="task-case" data-value="${c}">${caseName(c)}${c!=='upper'&&!state.settings.lower?' 🔒':''}</button>`).join('')}</div></div><div class="field"><label class="field-title">Letters for Cookie Café, adventures, Letter Catch and Hungry Snake</label><div class="option-row">${state.groups.map(g=>`<button class="option" data-action="task-group" data-value="${esc(g.id)}"><i class="dot" style="--color:${g.color}"></i>${esc(g.name)}</button>`).join('')}</div><div class="letter-picker">${ALPHABET.map(l=>`<button data-action="task-letter" data-letter="${l}" class="${draft.letters.includes(l)?'selected':''}" aria-pressed="${draft.letters.includes(l)}">${shown(l,draft.case)}</button>`).join('')}</div><div class="select-bar"><span>Selected: ${draft.letters.length} </span><div><button data-action="task-all">All</button><button data-action="task-clear">Clear</button></div></div></div><div class="field"><label class="field-title">Words for Word Friends</label><div class="word-picker">${WORDS.map(w=>`<button data-action="task-word" data-word="${w.id}" class="${draft.words.includes(w.id)?'selected':''}" aria-pressed="${draft.words.includes(w.id)}"><span>${w.emoji}</span><b>${w.id}</b></button>`).join('')}</div><p class="note">Word games use letters from these words. This word list is separate from the letter range above. Connect each repeated letter separately.</p></div><div class="modal-footer"><button class="secondary" data-action="close-modal">Cancel</button><button class="primary" data-action="save-task">Save and play</button></div>`;}
 function groupForm(){return `<div class="option-row">${['upper','lower'].map(c=>`<button class="option ${parentCase===c?'active':''}" data-action="group-case" data-value="${c}">${c==='upper'?'ABC uppercase':'abc lowercase'}</button>`).join('')}</div><p class="note">Select letters, then choose a group. Uppercase and lowercase are tracked separately. Scores never change mastery automatically.</p><div class="letter-picker">${ALPHABET.map(l=>`<button data-action="group-letter" data-letter="${l}" class="${selected.has(l)?'selected':''}" aria-pressed="${selected.has(l)}" aria-label="${F.glyph(l,parentCase)}, ${esc(groupFor(l,parentCase).name)}">${F.glyph(l,parentCase)}<i class="dot" style="--color:${groupFor(l,parentCase).color}"></i></button>`).join('')}</div><div class="select-bar"><span>Selected: ${selected.size} </span><div><button data-action="group-all">All</button><button data-action="group-clear">Clear</button></div></div><div class="group-assignment"><p>Move to group (saves now)</p><div class="option-row">${state.groups.map(g=>`<button class="option" data-action="assign-group" data-value="${esc(g.id)}" ${selected.size?'':'disabled'}><i class="dot" style="--color:${g.color}"></i>${esc(g.name)}</button>`).join('')}</div></div><form class="add-group" id="add-group"><input name="name" maxlength="24" placeholder="New group, e.g. Needs practice" aria-label="New group name" required><button class="secondary" ${state.groups.length>=10?'disabled':''}>Add</button></form>`;}
-const SETTINGS={story:['Story talk','Hear longer stories, riddles and everyday conversations. After a stamp, speak or tap an answer. Tap the question bubble for an example. Turn off for short phrases.'],pictures:['Picture orders','After finding a letter, listen and stamp a matching picture. Applies to the next cookie. Drag a letter straight to a friend for a quick bite.'],lower:['Enable lowercase','Enable lowercase when ready, or alternate cases between rounds.'],sound:['Voice and sound','Recorded letter names and words. Muting always reveals the target letter.'],hints:['Show the target letter','On by default. Turn off to find letters by listening alone.'],lowMotion:['Reduce motion','Reduce decorative motion. Essential game movement remains.']};
-function settingsForm(){return `${voiceSettings()}<div class="field"><label class="field-title">Letter-finding time</label><div class="option-row">${[30,60,90].map(n=>`<button class="option ${state.settings.duration===n?'active':''}" data-action="duration" data-value="${n}">${n} seconds</button>`).join('')}</div><p class="note">Only letter-finding uses the timer. Picture orders, decorating, cooking, feeding, pauses and rewards do not. Wrong choices never lose points.</p></div><div class="field"><label class="field-title">Letter falling speed</label><div class="option-row">${[['slow','Slow'],['normal','Faster']].map(([k,v])=>`<button class="option ${state.settings.speed===k?'active':''}" data-action="speed" data-value="${k}">${v}</button>`).join('')}</div></div>${Object.entries(SETTINGS).map(([key,[title,desc]])=>`<div class="setting-row"><div><h3>${title}</h3><p>${desc}</p></div><button class="switch ${state.settings[key]?'on':''}" data-action="setting" data-value="${key}" role="switch" aria-label="${title}" aria-checked="${state.settings[key]}"><span></span></button></div>`).join('')}<div class="field"><label class="field-title">Take a break after</label><div class="option-row">${[3,5,8].map(n=>`<button class="option ${state.settings.restMinutes===n?'active':''}" data-action="rest-setting" data-value="${n}">${n} minutes</button>`).join('')}</div><p class="note">Play time adds up across rounds. Breaks last at least 20 seconds. Gentle colors do not replace breaks.</p></div><p class="note">Settings save automatically in this browser. Progress does not sync across devices.</p>`;}
+const SETTINGS={guided:['Guided rounds','Turn on for timed letter matching and picture stamps. Leave off for free play with short English, icing and toys. Changing modes starts a fresh round.'],story:['Story talk','Chat with the little friend on the counter while decorating. Guided rounds use longer stories and picture questions.'],pictures:['Picture orders','Put pictures on the cookie tray and toys on the counter. In guided rounds, stamp a matching picture.'],lower:['Enable lowercase','Enable lowercase when ready, or alternate cases between rounds.'],sound:['Voice and sound','Recorded letter names and words. Muting always reveals the target letter.'],hints:['Show the target letter','Turn off to find letters by listening in guided rounds and classic games.'],lowMotion:['Reduce motion','Reduce decorative motion. Essential game movement remains.']};
+function settingsForm(){return `${voiceSettings()}<div class="field"><label class="field-title">Letter-finding time</label><div class="option-row">${[30,60,90].map(n=>`<button class="option ${state.settings.duration===n?'active':''}" data-action="duration" data-value="${n}">${n} seconds</button>`).join('')}</div><p class="note">Free play has no timer. This applies to guided rounds and classic games.</p></div><div class="field"><label class="field-title">Letter falling speed</label><div class="option-row">${[['slow','Slow'],['normal','Faster']].map(([k,v])=>`<button class="option ${state.settings.speed===k?'active':''}" data-action="speed" data-value="${k}">${v}</button>`).join('')}</div></div>${Object.entries(SETTINGS).map(([key,[title,desc]])=>`<div class="setting-row"><div><h3>${title}</h3><p>${desc}</p></div><button class="switch ${state.settings[key]?'on':''}" data-action="setting" data-value="${key}" role="switch" aria-label="${title}" aria-checked="${state.settings[key]}"><span></span></button></div>`).join('')}<div class="field"><label class="field-title">Take a break after</label><div class="option-row">${[3,5,8].map(n=>`<button class="option ${state.settings.restMinutes===n?'active':''}" data-action="rest-setting" data-value="${n}">${n} minutes</button>`).join('')}</div><p class="note">Play time adds up across rounds. Breaks last at least 20 seconds. Gentle colors do not replace breaks.</p></div><p class="note">Settings save automatically in this browser. Progress does not sync across devices.</p>`;}
 function recordsForm(){return `<div class="parent-summary"><div><b>${state.history.length}</b><span>games played</span></div><div><b>${state.badges.length}</b><span>badges</span></div></div><div class="parent-summary">${Object.entries(GAME_NAMES).map(([k,v])=>`<div><b>${state.scores[k]}</b><span>${v} best</span></div>`).join('')}</div>${state.history.slice(0,15).map(h=>`<div class="history-item"><div>${esc(GAME_NAMES[h.mode]||'Letter practice')}<small>${new Date(h.at).toLocaleString('en-US',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small></div><b>${Number.isFinite(h.score)?h.score+' points':h.total+' rounds'}</b></div>`).join('')||'<p class="note">Play a round to see your history here.</p>'}`;}
 const PROMPT_AUDIO=[["beans-intro", "Catch the letter!"], ["words-intro", "Let's make a word!"], ["snake-intro", "Feed the little snake!"], ["done", "Great playing!"], ["rest", "Time for a little break. Look far away and stretch!"], ["again", "Listen again!"], ["badge", "A new friend!"], ["kitchen-intro", "I'm hungry! What shall we make?"], ["bath-intro", "I'm all muddy! Pop the letter bubbles!"], ["hatch-intro", "Who's in the egg? Bring me a star!"], ["quest-yum", "Yummy! More, please!"], ["quest-clean", "Splash!"], ["quest-crack", "Wiggle, wiggle!"], ["quest-cook", "Stir, stir, stir!"], ["quest-serve", "Open wide! Feed me!"], ["quest-pop", "Pop, pop, pop!"], ["quest-tap", "Knock, knock! Who's there?"], ["quest-win", "A present for you!"], ["quest-pet", "Hee hee! That tickles!"], ["chop", "Chop, chop, chop!"], ["blend", "Let's blend it!"], ["soup", "Let's make soup!"], ["smoothie", "Let's make a smoothie!"], ["oops", "Oops! Try again!"], ["full", "Mmm! Thank you!"], ["burp", "Oops! Excuse me!"], ["boop", "Boop!"], ["splash", "Splish, splash!"], ["hello", "Hello, little friend!"]];
 PROMPT_AUDIO.push(...CAFE_LINES);
@@ -2764,7 +3239,7 @@ function pictureAudioForm(){
   return `<div class="field"><h3 class="field-title">English to use together</h3>
     <p class="note">Take turns at snack time. Ask “Can I have an apple?” Wait for your child to hand it over or say “Here you go!” Say “Thank you!” and swap roles. Optional Voice play is available in Settings. There is no pronunciation score.</p>
     <div class="option-row">${['give','thanks','welcome'].map(k=>preview(k,TALK_LINES[k])).join('')}</div>
-    </div>${storyPreview(preview)}<div class="field"><h3 class="field-title">Picture orders</h3>
+    </div>${state.settings.guided?storyPreview(preview):everydayPreview(preview)}<div class="field"><h3 class="field-title">Picture orders</h3>
     <p class="note">The letters in your task come first. Tap either phrase to hear it.</p>
     ${[...state.task.letters,...ALPHABET.filter(l=>!state.task.letters.includes(l))].map(l=>`<div class="talk-preview">${pictureArt(l)}${preview('link-'+l,PICTURE_LINES['link-'+l])}${preview('ask-'+l,PICTURE_LINES['ask-'+l])}</div>`).join('')}
     <h3 class="field-title">Everyday English</h3>
