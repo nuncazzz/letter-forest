@@ -1,6 +1,6 @@
 # Letter Forest 🦊
 
-[Play Letter Forest](https://nuncazzz.github.io/letter-forest/?v=voice-play-5)
+[Play Letter Forest](https://nuncazzz.github.io/letter-forest/?v=story-talk-6)
 
 An English-only alphabet playground for little hands. Cook for Foxy, splash in the bath and hatch a new friend. Works in a phone, tablet or desktop browser without an account or installation.
 
@@ -8,11 +8,24 @@ An English-only alphabet playground for little hands. Cook for Foxy, splash in t
 
 Tap the speech bubble to hear a letter. Choose the matching cookie, or drag it straight to a hungry friend for a quick bite. The bell invites a fox, bunny or bear. Tap an animal or the flowers for a little surprise.
 
-### Picture orders
+### Story talk
 
-Tap a cookie to hear a letter and its word, followed by a request. For example, “E is for egg.” Then, “An egg, please!” Choose a picture or drag it onto the cookie to stamp it. Tap the letter cookie to repeat both lines or the speech bubble to repeat the request. A picture hint appears after a few seconds, on a second try or immediately if sound is unavailable. Picture choices stay within your letter selection.
+With sound and picture orders on, choose a matching letter cookie to hear its word and a short story. “E is for egg.” Something is tapping inside the shell! Find the egg and stamp it onto the cookie. Tap the animal to hear its question again.
 
-The guest asks for a topping. Try their suggestion or invent a different cookie. Tap the cookie or drag it to your guest. Listen for “Here you go!” and “Thank you!” Tap the heart to reply “You're welcome!” Count strawberries, play notes or listen to color names as you paint. Tap a picture at the end of the round to hear the word and letter again.
+> **Foxy** — Look! A tiny beak is poking through. What's about to hatch?
+> **One possible answer** — I think it's a duckling. I can hear it quacking!
+
+Leave space for your child to answer in their own words. Tap the picture bubble marked **?** to hear a possible reply, or just choose a topping. The story questions are for conversation with a grown-up. They do not switch on the microphone or require a spoken answer.
+
+Each letter has two openings. After a successful stamp, the next visit swaps a direct request for a descriptive clue or vice versa. A missed guess brings back the short request and a picture hint. Tapping the letter cookie repeats the word and request. The picture choices stay within your selected letters. The game remembers which opening comes next in this browser, separately from mastery.
+
+Try the longer dialogue at the café, in the kitchen and bath, while hatching an egg or in the toy room. For instance, the chef explains why smaller carrot pieces cook faster. Turn **Story talk** off in **Parents → Settings** for the original short lines. In **Parents → Audio → Story talk**, choose any picture to preview both openings, the question and a sample answer. Expand a scene for the other lines.
+
+The original stories invite children to predict, compare, explain and imagine. Vocabulary and sentence variety take inspiration from Oxford Levels 7 and above and a reading target near 500L. These are writing references. This spoken game has no official reading level or Lexile measure.
+
+### Decorating
+
+Try the suggested topping or invent a different cookie. Tap the cookie or drag it to your guest. Listen for “Here you go!” and “Thank you!” Tap the heart to reply “You're welcome!” Count strawberries, play notes or listen to color comparisons as you paint. Tap a picture at the end of the round to hear the word and letter again.
 
 ### Voice play
 
@@ -61,7 +74,7 @@ Progress stays in the current browser. Existing letter selections, groups, badge
 
 ## Voice
 
-All game guidance is English, using the Ana synthetic child voice. The game includes 164 bundled MP3 clips covering 26 letter names, 10 word-game words, 26 illustrated word pairs, 26 everyday requests and 76 other prompts. The original alphabet and word recordings are unchanged. The game plays static audio and never calls a speech-generation service while playing. Speech takes priority over sound effects. Muting or an audio failure reveals the target letter.
+All game guidance is English, using the Ana synthetic child voice. The game includes 329 MP3 clips. There are 164 original recordings, 104 new lines across the 26 picture stories and 61 new lines for everyday play. The original alphabet and word recordings are unchanged. The game plays static audio and never calls a speech-generation service while playing. Speech takes priority over sound effects. Muting or an audio failure reveals the target letter.
 
 The on-device phrase model was trained on synthetic examples generated locally with the [Piper en_US-libritts_r-medium voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/libritts_r/medium/MODEL_CARD), based on [LibriTTS-R by Koizumi et al.](https://www.openslr.org/141/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Only the compact classifier runs in the game.
 
@@ -69,6 +82,6 @@ The on-device phrase model was trained on synthetic examples generated locally w
 
 ## Run and publish
 
-To play locally, run `python3 -m http.server 4173` in this directory and open http://localhost:4173. GitHub Pages serves the root of the main branch. Keep `index.html`, `cafe-art-v3.js`, `english-audio-v2.js`, `picture-words-v4.js` and `daily-english-v4.js` together. The old `quest-audio.js` is retained for cached pages only.
+To play locally, run `python3 -m http.server 4173` in this directory and open http://localhost:4173. GitHub Pages serves the root of the main branch. Keep `index.html`, `cafe-audio-v6.js`, `cafe-art-v3.js`, `english-audio-v2.js`, `picture-words-v4.js` `daily-english-v4.js` and all seven `story-*-v6.json` packs together. The old `quest-audio.js` is retained for cached pages only.
 
 Fredoka is used under the SIL Open Font License. The license is included with the embedded font in index.html.
