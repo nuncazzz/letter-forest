@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f0">
-  <meta name="description" content="Pick a letter cookie, add a magic topping and feed a hungry forest friend.">
+  <meta name="description" content="Listen for a letter, stamp a picture cookie and speak English with your forest friends.">
   <title>Cookie Café · Letter Forest</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMjAiIGZpbGw9IiM1NDc0NWIiLz48cGF0aCBkPSJNMTggNDNDOSAyMCAzNyAxMyA0OCAxNWMyIDI2LTE2IDM4LTMwIDI4WiIgZmlsbD0iI2RmZTlhZCIvPjxwYXRoIGQ9Im0xNiA1MCAyMi0yNSIgc3Ryb2tlPSIjNTQ3NDViIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=">
   <style>
@@ -404,6 +404,75 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(prefers-reduced-motion:reduce){.magic-0 .ca-played img{opacity:0}}
 
 
+/* Picture stamps and the two sides of a café conversation. */
+.cafe .ca-ask,.cafe .ca-please,.cafe .ca-reply{
+  font-size:calc(var(--size)*.092);min-height:2.9em;height:auto;gap:.35em;
+  padding:.34em .45em .4em;border-radius:1.12em;left:92%;max-width:46vw;
+  box-shadow:0 .12em 0 #efc489,0 .22em .26em #7d451d30,inset 0 -.08em .05em #fff1c9
+}
+.cafe .ca-ask{font-size:calc(var(--size)*.096)}
+.ca-ask .ca-listen,.ca-please .ca-listen,.ca-reply .ca-listen{height:1.44em;width:1.44em}
+.ca-ask .ca-clue,.ca-wanted{height:1.9em;width:1.9em;position:relative;display:grid;place-items:center}
+.ca-clue i{display:grid;place-items:center;position:absolute;inset:0;border-radius:50%;font-size:1.25em;font-style:normal;background:#ffe8b1;color:#9d520d}
+.ca-ask:not(.ca-reveal) .ca-clue img,.ca-reveal .ca-clue i{visibility:hidden}
+.ca-spell{position:relative;font-weight:550;white-space:nowrap}
+.ca-spell b{color:#ad3054;font-size:1.29em;font-weight:680}
+.cafe .ca-dish.ca-stamp{--plate:min(21vw,24svh);background:radial-gradient(ellipse closest-side,#fffcf5 61%,#ffedc3 80%,#fffcf1 90%,#ffe8b7)}
+.ca-pictures .ca-stamp>img{width:74%;height:auto}
+.ca-print .ca-finished{touch-action:manipulation}
+.ca-picture .ca-meter,.ca-bite .ca-meter,.ca-decorate .ca-meter,.ca-magic .ca-meter{visibility:hidden}
+.ca-print .ca-toppings{gap:min(4.2vw,5svh)}
+.ca-dish.ca-hint{outline:4px solid #389c79;outline-offset:3px}
+.ca-dish.ca-hint>img{animation:caHint 1.9s ease-in-out infinite}
+.ca-cookie.ca-ink>img:nth-of-type(2){position:absolute;width:53%;height:53%;top:20%;left:28%;filter:drop-shadow(0 2px 0 #fff9e5) drop-shadow(0 2px 2px #86380680)}
+.ca-cookie.ca-ink>b{inset:3% auto auto 2%;font-size:27cqw;z-index:1;width:35%;height:35%;padding-bottom:3%;border-radius:50%;background:#fff9ee;-webkit-text-stroke:0;text-shadow:none;box-shadow:0 .065em 0 #d1a06d}
+.ca-ink .chip-0{left:63%;top:5%}
+.ca-ink .chip-4{left:12%;top:68%}
+.ca-here{white-space:nowrap;position:absolute;top:79%;background:#117d80;color:#fff;box-shadow:0 3px 0 #0c5b62;padding:.19em .65em .28em;border-radius:40px;border:2px solid #fffdf0;font-size:min(2.85svh,3.35vw);font-weight:590}
+.ca-bite .ca-here{display:none}
+.cafe .ca-reply{left:99%;top:20%}
+.ca-reply>span:first-child{font-family:system-ui,sans-serif;color:#ea4765;font-size:1.9em;line-height:1}
+.ca-souvenirs{display:flex;align-items:center;justify-content:center;gap:2%;margin:0 0 2svh}
+.ca-souvenirs button{width:30%;gap:.18em;background:white;border-radius:1em;box-shadow:0 3px 0 #ecc68c;padding:.22em .12em .35em;font-size:min(2.8svh,2.7vw,19px);line-height:1}
+.ca-souvenirs img{width:auto;height:6.4svh;max-height:64px}
+.ca-result .ca-friends{margin:3svh 0 .85svh}
+.ca-result .ca-sticker{--portrait:min(15svh,24vw);width:30%;aspect-ratio:auto;height:var(--portrait)}
+.ca-result .ca-sticker .ca-model{width:var(--portrait);height:var(--portrait);aspect-ratio:1}
+.ca-endcard:has(.ca-souvenirs){padding-top:2.9svh;padding-bottom:3svh}
+.talk-preview{display:grid;grid-template-columns:50px 1fr 1.45fr;align-items:center;gap:8px;margin:9px 0}
+.talk-preview img{width:48px;height:48px}
+.talk-preview .option,.parent-modal .option:has(.icon){display:flex;align-items:center;gap:6px;justify-content:flex-start;line-height:1.3;text-align:left;white-space:normal}
+.parent-modal .option .icon{color:#327369;width:17px;height:17px;flex:none}
+@media(max-width:560px){
+ .talk-preview{grid-template-columns:47px 1fr;gap:5px}
+ .talk-preview img{grid-row:span 2}
+}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){
+ .cafe .ca-ask,.cafe .ca-please{font-size:calc(var(--size)*.077)}
+}
+@media(max-aspect-ratio:1/1){
+ .cafe .ca-ask,.cafe .ca-please{top:-29%;left:35%;font-size:calc(var(--size)*.09);max-width:65vw}
+ .cafe .ca-reply{top:-15%;left:87%;max-width:34vw}
+ .ca-ask:before,.ca-please:before{left:30%}
+ .ca-reply:before{bottom:4%;left:-5%}
+ .cafe .ca-dish.ca-stamp{--plate:24vw}
+}
+@media(max-aspect-ratio:3/4){
+ .cafe .ca-ask,.cafe .ca-please{left:18%;top:-31%;font-size:calc(var(--size)*.096);max-width:65vw}
+ .cafe .ca-reply{left:80%;top:-17%;font-size:calc(var(--size)*.088)}
+ .cafe .ca-dish.ca-stamp{--plate:min(31vw,14.5svh)}
+ .ca-print .ca-toppings{gap:11vw}
+ .ca-here{font-size:min(4.35vw,2.1svh)}
+ .ca-souvenirs button{font-size:min(3.48vw,2.4svh)}
+ .ca-result .ca-sticker{--portrait:min(24vw,14svh)}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .ca-result .ca-friends{margin:1svh 0}.ca-result .ca-sticker{--portrait:12svh}
+ .ca-result .ca-points{margin:.2svh auto 1svh;font-size:7svh}
+ .ca-result .ca-again .ca-go{font-size:4.4svh;padding:.42em 1em}
+ .ca-result .ca-again .ca-round{--button:11svh}
+}
+
 </style>
 </head>
 <body>
@@ -443,7 +512,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     {id:'cup',emoji:'☕',cn:'Cup',color:'#b1c6ce'},
     {id:'fish',emoji:'🐠',cn:'Fish',color:'#e8b087'}
   ];
-  const defaults=()=>({version:2,groups:[{id:'new',name:'New',color:'#c7cebc'},{id:'learning',name:'Learning',color:'#d9be82'},{id:'familiar',name:'Familiar',color:'#b6a3c8'},{id:'mastered',name:'Mastered',color:'#8eab7c'}],progress:{upper:{},lower:{}},settings:{sound:true,lower:false,lowMotion:false,restMinutes:5,hints:true,duration:60,speed:'slow'},task:{letters:['A','B','C','D','E','F'],case:'upper',words:['cat','dog']},badges:[],stickers:[],forest:{toys:[],wearing:'',completed:0},scores:{cafe:0,beans:0,words:0,snake:0,kitchen:0,bath:0,hatch:0},history:[]});
+  const defaults=()=>({version:2,groups:[{id:'new',name:'New',color:'#c7cebc'},{id:'learning',name:'Learning',color:'#d9be82'},{id:'familiar',name:'Familiar',color:'#b6a3c8'},{id:'mastered',name:'Mastered',color:'#8eab7c'}],progress:{upper:{},lower:{}},settings:{sound:true,pictures:true,lower:false,lowMotion:false,restMinutes:5,hints:true,duration:60,speed:'slow'},task:{letters:['A','B','C','D','E','F'],case:'upper',words:['cat','dog']},badges:[],stickers:[],forest:{toys:[],wearing:'',completed:0},scores:{cafe:0,beans:0,words:0,snake:0,kitchen:0,bath:0,hatch:0},history:[]});
   function restore(input){
     const d=defaults();if(!input||![1,2].includes(input.version))return d;
     const s=input;
@@ -454,7 +523,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     }
     for(const c of ['upper','lower'])for(const l of alphabet)if(d.groups.some(g=>g.id===s.progress?.[c]?.[l]))d.progress[c][l]=s.progress[c][l];
-    for(const k of ['sound','lower','hints'])if(typeof s.settings?.[k]==='boolean')d.settings[k]=s.settings[k];
+    for(const k of ['sound','lower','hints','pictures'])if(typeof s.settings?.[k]==='boolean')d.settings[k]=s.settings[k];
     if(s.version===2&&typeof s.settings?.lowMotion==='boolean')d.settings.lowMotion=s.settings.lowMotion;
     if([3,5,8].includes(s.settings?.restMinutes))d.settings.restMinutes=s.settings.restMinutes;
     if([30,60,90].includes(s.settings?.duration))d.settings.duration=s.settings.duration;
@@ -484,7 +553,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   // A cafe round is three orders. Only the order phase spends letter time.
   function openCafe(state){
     const game=createGame('cafe',state);
-    game.cafe={guest:0,phase:'order',served:[],queue:[],items:[],toppings:[],popped:[],idle:0,elapsed:0};
+    game.cafe={guest:0,phase:'order',served:[],servedWords:[],queue:[],items:[],toppings:[],popped:[],idle:0,elapsed:0};
     cafeOrder(game);
     return game;
   }
@@ -500,13 +569,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const options=game.round===1&&game.letters.join('')==='ABCDEF'
       ? (game.target<'D'?['A','B','C']:['D','E','F'])
       : shuffle([game.target,...shuffle(game.letters.filter(l=>l!==game.target)).slice(0,2)]);
-    Object.assign(c,{phase:'order',items:options,toppings:[],popped:[],elapsed:0,idle:0,misses:0,selected:-1});
+    Object.assign(c,{phase:'order',items:options,stamps:[],stamped:false,pictureTries:0,thanked:false,toppings:[],popped:[],elapsed:0,idle:0,misses:0,selected:-1});
   }
-  function pickCookie(game,index){
+  function pickCookie(game,index,pictures=false){
     const c=game.cafe;
     if(game.status!=='playing'||c.phase!=='order'||!c.items[index])return 'ignored';
     if(c.items[index]!==game.target){game.misses++;c.misses++;return 'wrong';}
-    c.selected=index;c.phase='decorate';c.elapsed=0;award(game,10);return 'decorate';
+    c.selected=index;c.elapsed=0;award(game,10);
+    if(pictures){
+      const other=shuffle(c.items.filter(l=>l!==game.target)).slice(0,1);
+      c.stamps=shuffle([game.target,...other]);c.phase='picture';
+    }else c.phase='decorate';
+    return c.phase;
+  }
+  function pickStamp(game,index){
+    const c=game.cafe;
+    if(game.status!=='playing'||c.phase!=='picture'||!c.stamps[index])return 'ignored';
+    if(c.stamps[index]!==game.target){c.pictureTries++;return 'retry';}
+    c.stamped=true;c.phase='decorate';c.elapsed=0;
+    return 'stamped';
   }
   function addCandy(game,kind){
     const c=game.cafe;
@@ -520,6 +601,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const magic=c.toppings.at(-1)??c.selected,id=c.guest*3+magic;
     c.isNew=!state.stickers.includes(id);
     if(c.isNew)state.stickers.push(id);
+    c.servedWords.push({letter:game.target,case:game.targetCase});
     c.served.push(id);c.phase='bite';c.elapsed=0;game.score+=10;
     return true;
   }
@@ -588,7 +670,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     state.scores[game.mode]=Math.max(state.scores[game.mode]||0,game.score);
     state.history.unshift({at,mode:game.mode,score:game.score,total:game.hits,activeSeconds:Math.round(game.playedMs/1000),case:game.case,letters:[...game.letters]});state.history=state.history.slice(0,100);return true;
   }
-  const api={openCafe,pickCookie,addCandy,serveCookie,catchCandy,nextGuest,alphabet,words,quests,treasures,isQuest,prepareQuest,nextQuestLetter,chooseQuest,questPlay,defaults,restore,shuffle,glyph,chooseCase,targets,wordNodes,createGame,award,connect,advance,finish};
+  const api={openCafe,pickCookie,pickStamp,addCandy,serveCookie,catchCandy,nextGuest,alphabet,words,quests,treasures,isQuest,prepareQuest,nextQuestLetter,chooseQuest,questPlay,defaults,restore,shuffle,glyph,chooseCase,targets,wordNodes,createGame,award,connect,advance,finish};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Forest=api;
 })(typeof window!=='undefined'?window:globalThis);
 
@@ -695,6 +777,86 @@ const LETTER_FOREST_AUDIO = {
 </script>
 <script src="./english-audio-v2.js?v=english-play-2"></script>
 <script src="./cafe-art-v3.js"></script>
+<script src="./picture-words-v4.js"></script>
+<script src="./daily-english-v4.js"></script>
+<script>
+'use strict';
+// The same text drives the bundled voice recordings, the picture game and the parent previews.
+const PICTURE_ORDERS={
+  A:['apple','Can I have an apple?'],
+  B:['banana','A banana, please!'],
+  C:['cat','Where is the cat?'],
+  D:['dog','Can you find the dog?'],
+  E:['egg','An egg, please!'],
+  F:['fish','Show me the fish!'],
+  G:['grapes','Can I have some grapes?'],
+  H:['hat','Where is my hat?'],
+  I:['ice cream','I would like some ice cream!'],
+  J:['juice','Some juice, please!'],
+  K:['kite',"Let's fly a kite!"],
+  L:['lemon','Can you find the lemon?'],
+  M:['milk','Can I have some milk?'],
+  N:['nest','Where is the nest?'],
+  O:['orange','An orange, please!'],
+  P:['pear','Can I have a pear?'],
+  Q:['queen','Wave to the queen!'],
+  R:['rainbow','Can you find the rainbow?'],
+  S:['star','Show me a star!'],
+  T:['teddy bear','Where is my teddy bear?'],
+  U:['umbrella',"It's raining! I need my umbrella!"],
+  V:['violin',"Let's play the violin!"],
+  W:['watermelon','Some watermelon, please!'],
+  X:['xylophone',"Let's play the xylophone!"],
+  Y:['yo-yo','Where is my yo-yo?'],
+  Z:['zebra','Can you find the zebra?']
+};
+const TALK_LINES={
+  'hi-fox':"Hi! I'm Foxy!",
+  'hi-bunny':"Hello! I'm Bunny!",
+  'hi-bear':"Hi! I'm Bear!",
+  'hungry':"I'm hungry! A cookie, please!",
+  'want-berry':'A strawberry, please!',
+  'want-star':'A star, please!',
+  'want-rainbow':'A rainbow, please!',
+  'like-berry':'I love strawberries!',
+  'like-star':'I love stars!',
+  'like-rainbow':'I love rainbows!',
+  'give':'Here you go!',
+  'thanks':'Thank you!',
+  'welcome':"You're welcome!",
+  'bye':"Bye-bye! See you soon!",
+  'flowers':'Smell the flowers!',
+  'count-1':'One!',
+  'count-2':'Two!',
+  'count-3':'Three!',
+  'color-0':'Pink!',
+  'color-1':'Yellow!',
+  'color-2':'Blue!',
+  'cut-carrot':'Chop the carrot!',
+  'cut-corn':'Cut the corn!',
+  'cut-mushroom':'Slice the mushroom!',
+  'cut-berry':'Cut the strawberry!',
+  'cut-banana':'Slice the banana!',
+  'cut-apple':'Chop the apple!',
+  'wash-1':'Wash my face!',
+  'wash-2':'Wash my paws!',
+  'wash-3':"I'm all clean!",
+  'my-duck':'My little duck! Quack, quack!',
+  'dress-chef':'Put on my hat!',
+  'dress-crown':'Put on my crown!',
+  'dress-bow':'Put on my bow!',
+  'undress':'Take it off!',
+  'play-cake':"Let's share the cake!",
+  'play-bubbles':'Blow some bubbles!',
+  'play-dino':'Can you roar like a dinosaur?',
+  'play-balloon':'Up goes the balloon!',
+  'play-carrot':'Hug the pillow!'
+};
+const PICTURE_LINES=Object.fromEntries(Object.entries(PICTURE_ORDERS).flatMap(([letter,[word,request]])=>
+  [['link-'+letter,letter+' is for '+word+'.'],['ask-'+letter,request]]));
+if(typeof module!=='undefined'&&module.exports)module.exports={PICTURE_ORDERS,TALK_LINES,PICTURE_LINES};
+
+</script>
 <script>
 'use strict';
 let questDrag=null,questClickBlock=0,homePetMood=false,roomToy='',petTimer=0,petTurn=0;
@@ -704,7 +866,7 @@ function questScenery(){return '<div class="q-scenery" aria-hidden="true"><div c
 function questHome(){return `<div class="q-world q-home">${questScenery()}<header class="q-home-header"><div class="q-brand">${icon('leaf')}<span>Letter Forest</span></div><div class="q-home-tools"><button class="q-room-button" data-action="room" aria-label="Foxy's home, ${state.forest.toys.length} toys"><span aria-hidden="true">🧺</span>${state.forest.toys.length?`<b>${state.forest.toys.length}</b>`:''}</button>${soundButton()}</div></header><main class="q-home-main"><div class="q-greeting"><div class="q-greeting-copy"><span class="q-eyebrow">A little day with Foxy</span><h1><span>Hi, friend.</span><span>Let's play!</span></h1><p>Cook. Splash. Surprise!</p></div><button class="q-home-friend ${homePetMood?'pet-wiggle':''}" data-action="pet" aria-label="Tickle Foxy"><span class="q-friend-bubble">${homePetMood?'Hee hee!':'Feed me?'}</span>${questArt('fox',{wearing:state.forest.wearing,mood:homePetMood?'chew':'hungry'})}<span class="q-pet-hand" aria-hidden="true">${icon('hand')}</span></button></div><div class="q-places">${Object.entries(F.quests).map(([mode,q])=>`<button class="q-place place-${mode}" data-action="start" data-mode="${mode}" aria-label="Play ${q.name}"><div class="q-place-illustration"><span class="place-cloud"></span><span class="place-ground"></span>${mode==='kitchen'?`<span class="place-main">${questArt('pot')}</span><span class="place-accent carrot">${questArt('carrot')}</span><span class="place-accent spoon">${questArt('spoon')}</span>`:mode==='bath'?`<span class="place-main">${questArt('tub')}</span><span class="place-accent duck">${questArt('duck')}</span><i class="place-bubble b-one"></i><i class="place-bubble b-two"></i><i class="place-bubble b-three"></i>`:`<span class="place-main">${questArt('egg',{step:1})}</span><span class="place-accent little-star">${questArt('star')}</span><span class="place-leaf">🌿</span>`}</div><div class="q-place-label"><h2>${q.name}</h2><span class="q-go">${icon('play')}</span></div></button>`).join('')}</div></main><footer class="q-home-footer"><button class="parent-entry" data-action="parent-gate">${icon('lock')}Parents</button>${!storageOK?'<span class="storage-warning">Progress cannot be saved</span>':''}<button class="q-classics" data-action="classics"><span aria-hidden="true">🎡</span>Playground</button></footer></div>`;}
 function questHUD(){const q=game.quest;return `<header class="q-hud"><button class="round-button" data-action="pause" aria-label="Pause game">${icon('pause')}</button><div class="q-step-stars" aria-label="${q.step} of ${q.goal} letters found">${Array.from({length:q.goal},(_,i)=>`<span class="${i<q.step?'earned':''}" aria-hidden="true">★</span>`).join('')}</div><div class="q-hud-right"><div class="q-clock" aria-label="Time left to find letters"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" class="clock-track"/><circle id="quest-clock" cx="18" cy="18" r="14" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100-game.remaining/(game.duration*1000)*100}"/></svg><span id="time-value" class="sr-only">${Math.ceil(game.remaining/1000)}</span>${icon('clock')}</div>${soundButton()}</div></header>`;}
 function questOptions(){const q=game.quest,food=recipe().food[Math.min(q.step,2)];return `<div class="q-options ${game.mode==='bath'?'bubble-options':''}">${q.choices.map((c,i)=>`<button class="q-token token-${game.mode} ${(q.misses>=2||q.idleMs>=7000)&&c.l===game.target?'gentle-hint':''}" data-action="quest-choice" data-id="${c.id}" data-drag-kind="${game.mode==='bath'?'wash':'carry'}" aria-label="${game.mode==='bath'?'Bubble':game.mode==='kitchen'?'Ingredient':'Star'} ${F.glyph(c.l,game.targetCase)}" style="--bob-delay:${i*.7}s">${game.mode==='kitchen'?`<span class="token-food">${questArt(food)}</span>`:game.mode==='hatch'?`<span class="token-star">${questArt('star')}</span>`:'<span class="bubble-shine"></span>'}<strong>${F.glyph(c.l,game.targetCase)}</strong>${game.mode==='bath'?'<svg class="wash-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/></svg>':''}</button>`).join('')}</div>`;}
-function questFriend(mood='happy'){return `<button class="q-stage-friend ${game.mode==='bath'?'bathing':''}" data-action="boop" aria-label="Boop Foxy's nose" ${game.quest.phase==='serve'?'id="quest-drop"':''}>${questArt('fox',{mood,wearing:game.mode==='bath'?'':state.forest.wearing})}${game.mode==='bath'?Array.from({length:Math.max(0,3-game.quest.step)},(_,i)=>`<i class="mud-mark mud-${i}" aria-hidden="true"></i>`).join(''):''}<span class="q-friend-reply" aria-hidden="true"></span></button>`;}
+function questFriend(mood='happy'){return `<button class="q-stage-friend ${game.mode==='bath'?'bathing':''}" data-action="boop" aria-label="Boop Foxy's nose" ${game.quest.phase==='serve'?'id="quest-drop"':''}>${questArt('fox',{mood,wearing:game.mode==='bath'?'':state.forest.wearing})}${game.mode==='bath'?Array.from({length:Math.max(0,3-game.quest.step)},(_,i)=>`<i class="mud-mark mud-${[0,2,1][i]}" aria-hidden="true"></i>`).join(''):''}<span class="q-friend-reply" aria-hidden="true"></span></button>`;}
 function choppedFood(food,chops){return `<span class="q-cut-food cuts-${chops}">${[0,1,2,3].map(i=>`<span class="food-piece piece-${i}">${questArt(food)}</span>`).join('')}</span>`;}
 function kitchenScene(){const q=game.quest,p=q.phase,r=recipe(),meal=r.meal;
   if(p==='prep')return `${questFriend('excited')}<div class="q-cutting-board"></div><button class="q-chop-target" data-action="quest-play" data-drag-kind="chop" aria-label="Chop the ${r.food[q.step-1]}">${choppedFood(r.food[q.step-1],q.chops)}<span class="q-toy-cutter cut-${q.chops}">${questArt('cutter')}</span><span class="q-action-hand">${icon('hand')}</span></button><div class="q-play-pips" aria-label="${q.chops} of 3 chops">${[0,1,2].map(i=>`<i class="${i<q.chops?'filled':''}"></i>`).join('')}</div>`;
@@ -718,7 +880,8 @@ function questMainScene(){const q=game.quest,p=q.phase;
 function questIntro(){if(game.mode==='kitchen')return `<div class="q-intro" role="group" aria-label="Choose a recipe"><div class="q-intro-card q-recipe-card"><span class="q-intro-picture">${questArt('fox',{mood:'hungry'})}</span><h1>I'm hungry!</h1><p>What shall we make?</p><div class="q-recipe-picks">${Object.entries(RECIPES).map(([id,r])=>`<button data-action="recipe" data-recipe="${id}" aria-label="Make ${r.name}"><span>${questArt(r.art)}</span><b>${r.name}</b>${icon('play')}</button>`).join('')}</div></div></div>`;
   return `<div class="q-intro" role="group" aria-label="How to play ${F.quests[game.mode].name}"><div class="q-intro-card"><span class="q-intro-picture">${questArt(game.mode==='bath'?'duck':'egg')}</span><h1>${game.mode==='bath'?'Splish, splash!':"Who's inside?"}</h1><p>${game.mode==='bath'?'Rub, pop, splash!':'Warm it. Tap it. Surprise!'}</p><button class="big-play" data-action="begin" aria-label="Start playing">${icon('play')}</button></div></div>`;
 }
-function questPage(){const q=game.quest,p=q.phase,showTarget=p==='choose';const caption=p==='prep'?'Chop, chop!':p==='reaction'?F.quests[game.mode].reaction:p==='serve'?'Open wide!':p==='feast'?(q.feedCount===3?'Mmm… thank you!':'Yummy! More!'):game.mode==='kitchen'?(q.recipe==='smoothie'?'Brrrrr! Blend it!':'Stir, stir, stir!'):F.quests[game.mode].finale;
+function kitchenLine(){return 'cut-'+recipe().food[game.quest.step-1];}
+function questPage(){const q=game.quest,p=q.phase,showTarget=p==='choose';const caption=p==='prep'?TALK_LINES[kitchenLine()]:p==='reaction'?(game.mode==='bath'?TALK_LINES['wash-'+q.step]:F.quests[game.mode].reaction):p==='serve'?'Open wide!':p==='feast'?(q.feedCount===3?'Mmm… thank you!':'Yummy! More, please!'):game.mode==='kitchen'?(q.recipe==='smoothie'?'Brrrrr! Blend it!':'Stir, stir, stir!'):F.quests[game.mode].finale;
 return `<div class="q-world q-adventure quest-${game.mode}">${questScenery()}<main class="q-adventure-main">${questHUD()}<div class="q-mission">${showTarget?prompt():`<div class="q-reaction-caption" role="status">${caption}</div>`}</div><section class="q-stage ${p} recipe-${q.recipe}" id="play-board" aria-label="${F.quests[game.mode].name} scene">${questMainScene()}${showTarget?questOptions():''}${p==='finale'?`<div class="q-play-pips" aria-label="${q.playCount} of 3 actions">${[0,1,2].map(i=>`<i class="${i<q.playCount?'filled':''}"></i>`).join('')}</div>`:''}</section><p class="q-instruction">${showTarget?`${icon('hand')}${F.quests[game.mode].verb}`:p==='prep'?`${icon('hand')}Swipe or tap to chop`:p==='finale'?`${icon('hand')}${game.mode==='kitchen'?'Mix it up!':game.mode==='bath'?'Pop the bubbles!':'Knock, knock!'}`:p==='serve'?`${icon('hand')}Bring it to Foxy!`:''}</p>${game.status==='ready'?questIntro():''}</main></div>`;
 }
 function questResult(){const complete=game.quest.complete,gift=F.treasures.find(t=>t.id===game.treasure);return `<div class="q-world q-result">${questScenery()}<header class="q-home-header"><button class="round-button" data-action="home" aria-label="Back to the forest">${icon('home')}</button>${soundButton()}</header><main class="q-result-main">${complete?confetti():''}<button class="q-result-friend" data-action="pet" aria-label="Tickle your friend">${questArt(game.mode==='hatch'&&complete?'dino':'fox',{wearing:state.forest.wearing,mood:'happy'})}</button><h1>${complete?game.mode==='kitchen'?'One happy tummy!':game.mode==='bath'?'Squeaky clean!':'Hello, little Dino!':'See you soon!'}</h1><div class="q-result-score"><span>★</span> ${game.score}<small>stars</small></div>${gift?`<div class="q-reward-gift">${game.giftOpened?`<div class="q-opened-gift">${questArt(gift.id)}</div><p>${game.isNewTreasure?'You found:':'Play with:'} ${gift.name}</p>`:`<button class="q-gift-button" data-action="open-gift" aria-label="Open your present">${questArt('gift')}<span>For you!</span></button>`}</div>`:'<p class="q-end-note">Thanks for playing with me!</p>'}<div class="q-result-actions"><button class="round-button" data-action="again" aria-label="Play again">${icon('refresh')}</button><button class="q-primary" data-action="${complete?'room':'home'}">${complete?'My little home':'Forest'}<span aria-hidden="true">${complete?'🧺':'🌳'}</span></button></div></main></div>`;}
@@ -727,11 +890,11 @@ function chooseRecipe(id){if(!RECIPES[id]||game?.mode!=='kitchen'||game.status!=
 function chooseQuestItem(id,el){if(Date.now()<wrongUntil)return;const result=F.chooseQuest(game,id);if(result==='ignored')return;
  if(result==='wrong'){wrongUntil=Date.now()+650;el?.classList.add('nope');setTimeout(()=>el?.classList.remove('nope'),650);const current=game,target=game.target;boopFriend(false);playAudio('oops',{after:()=>{if(game===current&&game.status==='playing'&&game.quest.phase==='choose'&&game.target===target)targetAudio();}});refreshQuestHints();return;}
  stopAudio();render();const current=game;
- if(game.mode==='kitchen')playAudio('chop');
- else playAudio(game.mode==='bath'?'quest-clean':'quest-crack',{after:()=>{if(game===current)game.quest.voiceDone=true;}});
+ if(game.mode==='kitchen')playAudio(kitchenLine());
+ else playAudio(game.mode==='bath'?'wash-'+game.quest.step:'quest-crack',{after:()=>{if(game===current)game.quest.voiceDone=true;}});
 }
 function refreshQuestHints(){if(!game?.quest||game.quest.phase!=='choose')return;for(const el of document.querySelectorAll('[data-action="quest-choice"]')){const c=game.quest.choices.find(c=>c.id===el.dataset.id);el.classList.toggle('gentle-hint',c?.l===game.target&&(game.quest.misses>=2||game.quest.idleMs>=7000));}}
-function questPhaseAudio(){const q=game.quest;return q.phase==='prep'?'chop':q.phase==='serve'?'quest-serve':game.mode==='kitchen'?(q.recipe==='smoothie'?'blend':'quest-cook'):game.mode==='bath'?'quest-pop':'quest-tap';}
+function questPhaseAudio(){const q=game.quest;return q.phase==='prep'?kitchenLine():q.phase==='serve'?'quest-serve':game.mode==='kitchen'?(q.recipe==='smoothie'?'blend':'quest-cook'):game.mode==='bath'?'quest-pop':'quest-tap';}
 function questFinaleAudio(){playAudio(questPhaseAudio());}
 function tickQuest(dt){const q=game.quest;if(!q)return;
  if(q.phase==='choose'){const before=q.idleMs;q.idleMs+=dt;if(before<7000&&q.idleMs>=7000)refreshQuestHints();return;}
@@ -744,7 +907,7 @@ function tickQuest(dt){const q=game.quest;if(!q)return;
 function playQuestFinale(bubble){const outcome=F.questPlay(game,bubble);if(outcome==='ignored')return;
  stopAudio();if(outcome==='complete'){endGame();return;}render();
  if(outcome==='serve')playAudio('quest-serve');
- else if(outcome==='feast'){const current=game;playAudio(game.quest.feedCount===3?'burp':'quest-yum',{after:()=>{if(game===current)game.quest.voiceDone=true;}});}
+ else if(outcome==='feast'){const current=game;playAudio(game.quest.feedCount===3?'full':'quest-yum',{after:()=>{if(game===current)game.quest.voiceDone=true;}});}
  else if(outcome==='chop'||outcome==='ingredient')toySound('chop');
  else if(game.mode==='bath')toySound('pop');
  else if(game.mode==='kitchen'&&game.quest.recipe==='smoothie')toySound('blend');
@@ -752,10 +915,14 @@ function playQuestFinale(bubble){const outcome=F.questPlay(game,bubble);if(outco
 }
 function petFriend(){homePetMood=!homePetMood;render();playAudio('quest-pet');}
 function boopFriend(speak=true){const el=document.querySelector('.q-stage-friend');if(!el||game?.status!=='playing')return;el.classList.remove('q-booped');void el.offsetWidth;el.classList.add('q-booped');const reply=el.querySelector('.q-friend-reply');if(reply)reply.textContent=['Boop!','Hee hee!','♥'][petTurn++%3];clearTimeout(petTimer);petTimer=setTimeout(()=>{el.classList.remove('q-booped');if(reply)reply.textContent='';},1200);if(speak){const current=game,target=game.target;playAudio('boop',{after:()=>{if(game===current&&game.status==='playing'&&game.quest.phase==='choose'&&game.target===target)targetAudio();}});}}
-function splashDuck(){if(game?.status!=='playing')return;const el=document.querySelector('.q-bath-duck');if(el){el.classList.remove('toy-playing');void el.offsetWidth;el.classList.add('toy-playing');}toySound('pop');}
+function splashDuck(){if(game?.status!=='playing')return;const el=document.querySelector('.q-bath-duck');if(el){el.classList.remove('toy-playing');void el.offsetWidth;el.classList.add('toy-playing');}if(!player)playAudio('my-duck');}
 function openRoom(){stopAudio();cancelAnimationFrame(frame);clearInterval(restTimer);closeModal();screen='room';homePetMood=false;roomToy=state.forest.toys.find(id=>F.treasures.find(t=>t.id===id)?.kind==='toy')||'';render();}
-function useForestToy(id){if(!state.forest.toys.includes(id))return;const t=F.treasures.find(t=>t.id===id);if(!t)return;stopAudio();if(t.kind==='wear'){state.forest.wearing=state.forest.wearing===id?'':id;persist();}else roomToy=id;render();toySound('tap');}
-function playForestToy(){const el=document.querySelector('.q-room-toy');if(!el)return;el.classList.remove('toy-playing');void el.offsetWidth;el.classList.add('toy-playing');toySound(roomToy==='bubbles'?'pop':'tap');const sparkle=document.getElementById('room-sparkle');if(sparkle)sparkle.textContent=roomToy==='bubbles'?'○ ◯ ○':roomToy==='cake'?'♥ ♥ ♥':'✦ ✧ ✦';}
+function useForestToy(id){if(!state.forest.toys.includes(id))return;const t=F.treasures.find(t=>t.id===id);if(!t)return;stopAudio();if(t.kind==='wear'){state.forest.wearing=state.forest.wearing===id?'':id;persist();}else roomToy=id;render();speakToy(t);}
+function speakToy(t){
+  const key=t.kind==='wear'?(state.forest.wearing?'dress-'+t.id:'undress'):(t.id==='duck'?'my-duck':'play-'+t.id);
+  playAudio(key);
+}
+function playForestToy(){const el=document.querySelector('.q-room-toy');if(!el)return;el.classList.remove('toy-playing');void el.offsetWidth;el.classList.add('toy-playing');speakToy(F.treasures.find(t=>t.id===roomToy));const sparkle=document.getElementById('room-sparkle');if(sparkle)sparkle.textContent=roomToy==='bubbles'?'○ ◯ ○':roomToy==='cake'?'♥ ♥ ♥':'✦ ✧ ✦';}
 function toySound(kind){if(!state.settings.sound||player)return;stopEffects();try{audioCtx ||= new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume().catch(()=>{});const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime,node={o,g},duration=kind==='blend'?.45:.16;effectNodes.add(node);o.type=kind==='blend'?'triangle':'sine';o.frequency.setValueAtTime(kind==='pop'?650:kind==='chop'?190:kind==='blend'?95:440,t);o.frequency.exponentialRampToValueAtTime(kind==='pop'?140:kind==='blend'?160:80,t+duration);g.gain.setValueAtTime(.065,t);g.gain.exponentialRampToValueAtTime(.001,t+duration);o.connect(g);g.connect(audioCtx.destination);o.onended=()=>{effectNodes.delete(node);o.disconnect();g.disconnect();};o.start(t);o.stop(t+duration);}catch{}}
 function cancelQuestDrag(){if(!questDrag)return;questDrag.ghost?.remove();questDrag.el?.classList.remove('being-carried','scrubbing');document.querySelector('.q-stage-friend')?.classList.remove('q-expectant');questDrag=null;}
 document.addEventListener('pointerdown',event=>{const el=event.target.closest('[data-drag-kind]');if(!el||modal||screen!=='game'||game?.status!=='playing'||!game.quest||event.button>0)return;cancelQuestDrag();questDrag={el,id:el.dataset.id,kind:el.dataset.dragKind,pointer:event.pointerId,lastX:event.clientX,lastY:event.clientY,distance:0,moved:false,ghost:null};el.setPointerCapture?.(event.pointerId);});
@@ -801,20 +968,62 @@ function cafeLetter(){
   const show=state.settings.hints||!state.settings.sound||game.audioFailed;
   return `<strong>${show?F.glyph(game.target,game.targetCase):'?'}</strong><span class="ca-listen">${icon(state.settings.sound?'sound':'mute')}</span>`;
 }
+const stampSource=letter=>CAFE_IMAGES[letter];
+function pictureArt(letter){
+  if(letter==='R'||letter==='S')return cafeArt(letter==='R'?'rainbow':'star');
+  return `<img alt="" draggable="false" class="ca-art" src="${stampSource(letter)}">`;
+}
+function pictureWord(letter,form){
+  const word=PICTURE_ORDERS[letter][0];
+  return `<span class="ca-spell"><b>${F.glyph(letter,form)}</b>${word.slice(1)}</span>`;
+}
+function cafeWish(){
+  const c=game.cafe;
+  const options=[0,1,2].map(i=>(c.served.length+i)%3);
+  return options.find(kind=>!state.stickers.includes(3*c.guest+kind))??options[0];
+}
 function cafeBubble(){
   const c=game.cafe;
+  const sound=`<span class="ca-listen">${icon(state.settings.sound?'sound':'mute')}</span>`;
   if(c.phase==='order')return `<button class="ca-bubble" id="target-button" data-action="ca-hear" aria-label="Hear the letter again">${cafeLetter()}</button>`;
-  if(c.phase==='decorate')return `<button class="ca-bubble ca-wish" data-action="ca-hear" aria-label="Hear what to do">${c.toppings.length?"Feed me!":'Pick one!'}<span class="ca-listen">${icon(state.settings.sound?'sound':'mute')}</span></button>`;
-  if(c.phase==='bite')return '<div class="ca-bubble ca-wish">Yum!</div>';
+  if(c.phase==='picture'){
+    const hint=showStampHint();
+    return `<button class="ca-bubble ca-ask ${hint?'ca-reveal':''}" data-action="ca-hear" aria-label="Hear the picture order again">
+      <span class="ca-clue">${pictureArt(game.target)}<i>?</i></span>${pictureWord(game.target,game.targetCase)}${sound}</button>`;
+  }
+  if(c.phase==='decorate'){
+    const kind=c.toppings.at(-1)??cafeWish();
+    return `<button class="ca-bubble ca-wish ca-please" data-action="ca-hear" aria-label="${c.toppings.length?'Hear what your friend likes':'Hear the topping request'}"><span class="ca-wanted">${cafeArt(CANDY[kind])}</span>${c.toppings.length?'Yum!':'Please!'}${sound}</button>`;
+  }
+  if(c.phase==='bite')return `<div class="ca-bubble ca-wish" role="status">${c.thanked?'Thank you!':'♥'}</div>`;
+  if(c.phase==='magic')return caButton('welcome',"Say you're welcome",'<span>♥</span>'+sound,'ca-bubble ca-reply');
   return '';
 }
+function showStampHint(){
+  const c=game.cafe;
+  return !state.settings.sound||game.audioFailed||c.pictureTries>0||c.elapsed>=3500;
+}
+function revealStamp(){
+  document.querySelector('.ca-ask')?.classList.add('ca-reveal');
+  const index=game.cafe.stamps.indexOf(game.target);
+  document.querySelector(`[data-action="ca-stamp"][data-slot="${index}"]`)?.classList.add('ca-hint');
+}
+function pictureTray(){
+  const c=game.cafe;
+  return `<div class="ca-kitchen ca-print">
+    <button class="ca-plate ca-finished" data-action="ca-word" aria-label="Hear ${PICTURE_LINES['link-'+game.target]}">${cafeCookie(c.selected)}</button>
+    <section class="ca-toppings ca-pictures" aria-label="Pick a picture stamp">${c.stamps.map((l,i)=>`
+      <button data-action="ca-stamp" data-slot="${i}" class="ca-plate ca-dish ca-stamp ${l===game.target&&showStampHint()?'ca-hint':''}" aria-label="Stamp ${PICTURE_ORDERS[l][0]}">${pictureArt(l)}</button>`).join('')}</section>
+  </div>`;
+}
 function cafeCookie(i,toppings=[]){
-  return `<span class="ca-cookie color-${i}">${cafeArt(ICING[i])}<b>${F.glyph(game.cafe.items[i],game.targetCase)}</b>
+  return `<span class="ca-cookie color-${i} ${game.cafe.stamped?'ca-ink':''}">${cafeArt(ICING[i])}<b>${F.glyph(game.cafe.items[i],game.targetCase)}</b>
+    ${game.cafe.stamped?pictureArt(game.target):''}
     ${toppings.map((t,j)=>`<span class="ca-chip chip-${j}">${cafeArt(CANDY[t])}</span>`).join('')}</span>`;
 }
 function cafeBonus(kind,c){
   const names=['Pick a strawberry','Play a note','Paint the rainbow'];
-  const labels=[['left','middle','right'],['Do','Mi','Sol'],['Pink','Gold','Blue']];
+  const labels=[['left','middle','right'],['Do','Mi','Sol'],['Pink','Yellow','Blue']];
   let arch='';
   if(kind===2)arch=`<svg class="ca-arch" viewBox="0 0 400 220" aria-hidden="true">
     ${['#ff647c','#ffc632','#39c7d7'].map((color,i)=>`<path class="${c.popped.includes(i)?'painted':''}" stroke="${color}" d="M${30+i*29} 200a${170-i*29} ${170-i*29} 0 0 1 ${340-i*58} 0"/>`).join('')}
@@ -830,8 +1039,9 @@ function cafeTray(){
   const c=game.cafe;
   if(c.phase==='order')return `<section class="ca-choices" aria-label="Choose a cookie">${c.items.map((l,i)=>
     `<button class="ca-plate ${(c.idle>=6500||c.misses>=2)&&l===game.target?'ca-hint':''}" data-action="ca-pick" data-slot="${i}" aria-label="Cookie ${F.glyph(l,game.targetCase)}">${cafeCookie(i)}</button>`).join('')}</section>`;
+  if(c.phase==='picture')return pictureTray();
   if(c.phase==='decorate'||c.phase==='bite')return `<div class="ca-kitchen">
-    <button data-action="ca-feed" class="ca-plate ca-finished" aria-label="Feed the ${GUESTS[c.guest]}" ${c.phase==='bite'?'disabled':''}>${cafeCookie(c.selected,c.toppings)}${c.toppings.length?'<span class="ca-up">'+rightArrow+'</span>':''}</button>
+    <button data-action="ca-feed" class="ca-plate ca-finished" aria-label="Feed the ${GUESTS[c.guest]}" ${c.phase==='bite'?'disabled':''}>${cafeCookie(c.selected,c.toppings)}${c.toppings.length?'<span class="ca-up">'+rightArrow+'</span><span class="ca-here">Here you go!</span>':''}</button>
     <section class="ca-toppings" aria-label="Magic toppings">${CANDY.map((t,i)=>`<button data-action="ca-top" data-slot="${i}" class="ca-plate ca-dish" aria-label="Add ${FOOD_NAMES[i]}" ${c.phase==='bite'?'disabled':''}>${cafeArt(t)}</button>`).join('')}</section></div>`;
   const magic=c.served.at(-1)%3;
   return `${cafeBonus(magic,c)}
@@ -862,6 +1072,8 @@ function cafeResult(){
   const c=game.cafe;
   return `<main class="cafe ca-result">${cafeHeader()}<div class="ca-endcard"><h2>${c.served.length===3?'Happy tummies!':'See you soon!'}</h2>
     <div class="ca-friends">${c.served.length?c.served.map(id=>cafeSticker(id)).join(''):cafeGuest(c.guest,'smile')}</div>
+    ${c.servedWords.length?`<div class="ca-souvenirs">${c.servedWords.map(({letter,case:form},i)=>`
+      <button data-action="ca-review" data-slot="${i}" aria-label="Hear ${PICTURE_LINES['link-'+letter]}">${pictureArt(letter)}${pictureWord(letter,form)}</button>`).join('')}</div>`:''}
     <div class="ca-points">${cafeArt('star')} ${game.score} <small>points</small></div>
     <div class="ca-again">${caButton('again','Play again',icon('refresh')+'Play again','ca-go')}${caButton('album','See stickers',cafeArt('book'),'ca-round')}</div></div>${confetti()}</main>`;
 }
@@ -892,11 +1104,28 @@ function cafeStart(){
   }
   return game.status==='playing';
 }
+// Every new action stops the previous line and invalidates its callbacks.
+function pictureOrder(){
+  const current=game,letter=game.target;
+  playAudio('link-'+letter,{after:()=>{
+    if(current!==game||game.status!=='playing'||modal||game.target!==letter||game.audioFailed)return;
+    if(game.cafe.phase==='picture')playAudio('ask-'+letter);
+    else if(game.cafe.phase==='decorate'&&!game.cafe.toppings.length)cafeSpeak();
+  }});
+}
 function cafeSpeak(){
   const c=game.cafe;
   if(c.phase==='order')targetAudio();
-  else if(c.phase==='decorate')playAudio(c.toppings.length?'quest-serve':'decorate');
+  else if(c.phase==='picture')playAudio('ask-'+game.target);
+  else if(c.phase==='decorate')playAudio(c.toppings.length?'like-'+CANDY[c.toppings.at(-1)]:'want-'+CANDY[cafeWish()]);
+  else if(c.phase==='bite')cafeThanks();
   else if(c.phase==='magic')playAudio(CANDY[c.served.at(-1)%3]+'-magic');
+}
+function cafeHello(){
+  const current=game;
+  playAudio('hi-'+GUESTS[game.cafe.guest],{after:()=>{
+    if(game===current&&!modal&&game.status==='playing')cafeSpeak();
+  }});
 }
 function cafePanelOpen(name){
   stopAudio();cancelAnimationFrame(frame);cancelCafeDrag();openModal(name);
@@ -925,22 +1154,30 @@ function cafePet(){
   pet.innerHTML=cafeGuest(c.guest,petCount%2?'laugh':'open',c.phase==='magic'?c.served.at(-1)%3:-1);
   cafeAnimate(pet,'ca-dance');
   faceTimer=setTimeout(()=>{if(pet.isConnected)pet.innerHTML=cafeGuest(c.guest,c.phase==='magic'?'laugh':c.toppings.length?'open':'smile',c.phase==='magic'?c.served.at(-1)%3:-1);},850);
-  playAudio(petCount%2?'quest-pet':'boop',{after:()=>{if(c.phase==='order')targetAudio();}});
+  playAudio(c.phase==='order'&&petCount%2===1?'hungry':'quest-pet',{after:()=>{if(c.phase==='order')targetAudio();}});
 }
 function cafePick(i,el,direct){
-  const result=F.pickCookie(game,i);
+  const result=F.pickCookie(game,i,state.settings.pictures&&!direct);
   if(result==='wrong'){
     cafeAnimate(el,'ca-wobble');
     if(game.cafe.misses>=2)cafeHint();
     cafeAnimate(document.querySelector('.ca-bubble'),'ca-bounce');
     targetAudio();return;
   }
+  if(result==='picture'){render();pictureOrder();return;}
   if(result!=='decorate')return;
-  const order=game;
   if(direct){cafeFeed(true);return;}
-  render();playAudio(game.target,{after:()=>{
-    if(game===order&&game.status==='playing'&&game.cafe.phase==='decorate'&&!game.cafe.toppings.length)playAudio('decorate');
-  }});
+  render();playAudio('link-'+game.target,{after:cafeSpeak});
+}
+function cafeStamp(i,el){
+  const outcome=F.pickStamp(game,i);
+  if(outcome==='retry'){
+    cafeAnimate(el,'ca-wobble');revealStamp();cafeSpeak();
+  }else if(outcome==='stamped'){
+    render();cafeAnimate(document.querySelector('.ca-cookie'),'ca-bounce');
+    // A quick stamp can land in the middle of “E is for egg.” Let that line finish.
+    if(player?.forestKey!=='link-'+game.target)cafeSpeak();
+  }
 }
 function aimAtMouth(el){
   const pet=document.querySelector('.ca-pet');
@@ -949,10 +1186,18 @@ function aimAtMouth(el){
   el.style.setProperty('--fly-x',dest.left+dest.width*.5-src.left-src.width*.5+'px');
   el.style.setProperty('--fly-y',dest.top+dest.height*.64-src.top-src.height*.5+'px');
 }
+function cafeThanks(){
+  const c=game.cafe;
+  if(c.phase!=='bite'||game.status!=='playing'||modal)return;
+  c.thanked=true;
+  const bubble=document.querySelector('.ca-bite .ca-wish');
+  if(bubble){bubble.textContent='Thank you!';cafeAnimate(bubble,'ca-bounce');}
+  playAudio('thanks');
+}
 function cafeFeed(direct=false){
   if(!F.serveCookie(game,state))return;
   persist();render();aimAtMouth(document.querySelector('.ca-finished'));
-  if(direct)targetAudio();else playAudio('yum');
+  playAudio(direct?'link-'+game.target:'give',{after:cafeThanks});
 }
 function cafeHint(){
   const index=game.cafe.items.indexOf(game.target);
@@ -961,7 +1206,7 @@ function cafeHint(){
 function cafeNext(){
   const outcome=F.nextGuest(game);
   if(outcome==='finish'){endGame();return;}
-  if(outcome==='order'){render();targetAudio();}
+  if(outcome==='order'){render();cafeHello();}
 }
 function tickCafe(dt){
   const c=game.cafe;
@@ -969,7 +1214,10 @@ function tickCafe(dt){
   if(c.phase==='order'){
     const before=c.idle;c.idle+=dt;
     if(before<6500&&c.idle>=6500)cafeHint();
-  }else if(c.phase==='bite'&&c.elapsed>=1150&&(!player||c.elapsed>=2600)){
+  }else if(c.phase==='picture'&&c.elapsed>=3500&&c.elapsed-dt<3500)revealStamp();
+  else if(c.phase==='decorate'&&!c.toppings.length&&c.elapsed>=4200&&c.elapsed-dt<4200){
+    document.querySelector(`[data-action="ca-top"][data-slot="${cafeWish()}"]`)?.classList.add('ca-hint');
+  }else if(c.phase==='bite'&&c.elapsed>=1150&&(!player||c.elapsed>=5200)){
     c.phase='magic';c.elapsed=0;render();cafeSpeak();
   }else if(c.phase==='magic'&&c.elapsed>=9800&&!cafeDrag)cafeNext();
 }
@@ -977,22 +1225,31 @@ function cafeAction(el,direct=false){
   const a=el.dataset.action.slice(3),i=Number(el.dataset.slot),c=game?.cafe;
   if(!c||el.disabled)return;
   if(a==='close'){cafePanelClose();return;}
+  if(a==='review'&&!modal&&game.ended&&c.servedWords[i]){
+    cafeAnimate(el,'ca-bounce');playAudio('link-'+c.servedWords[i].letter);return;
+  }
   if(a==='sticker'){
     if(!state.stickers.includes(i))return;
     cafeAnimate(el,'ca-dance');playAudio(CANDY[i%3]+'-magic');return;
   }
   if(modal)return;
   if(a==='menu'||a==='album'){cafePanelOpen(a);return;}
-  if(a==='again'){startCafe();if(cafeStart())targetAudio();return;}
+  if(a==='again'){startCafe();if(cafeStart())cafeHello();return;}
   if(a==='sound'){
     state.settings.sound=!state.settings.sound;stopAudio();persist();render();
     if(state.settings.sound&&!game.ended)cafeSpeak();return;
   }
   if(!cafeStart())return;
   if(a==='hear'){cafeAnimate(el,'ca-bounce');cafeSpeak();}
+  if(a==='word'&&c.phase==='picture')pictureOrder();
+  if(a==='stamp')cafeStamp(i,el);
+  if(a==='welcome'&&c.phase==='magic'){
+    c.elapsed=Math.min(c.elapsed,5600);cafeAnimate(el,'ca-bounce');
+    cafeAnimate(document.querySelector('.ca-pet'),'ca-dance');playAudio('welcome');
+  }
   if(a==='pet')cafePet();
   if(a==='flowers'){
-    cafeAnimate(el,'ca-wobble');toySound('pop');
+    cafeAnimate(el,'ca-wobble');if(!player)playAudio('flowers',{after:()=>{if(c.phase==='order')targetAudio();}});
     const petals=document.createElement('span');petals.className='ca-petals';petals.setAttribute('aria-hidden','true');
     petals.innerHTML='<i>✿</i><i>✿</i><i>✿</i>';el.appendChild(petals);setTimeout(()=>petals.remove(),1300);
   }
@@ -1002,13 +1259,11 @@ function cafeAction(el,direct=false){
     c.guest=(c.guest+1)%3;render();cafeAnimate(document.querySelector('.ca-pet'),'ca-arrive');
     cafeAnimate(document.querySelector('.ca-bell'),'ca-wobble');stopAudio();chime('tap');
     const current=game,token=audioToken;
-    setTimeout(()=>{if(game===current&&token===audioToken&&game.status==='playing'&&!modal)cafeSpeak();},380);
+    setTimeout(()=>{if(game===current&&token===audioToken&&game.status==='playing'&&!modal)cafeHello();},380);
   }
   if(a==='pick')cafePick(i,el,direct);
   if(a==='top'&&F.addCandy(game,i)){
-    stopAudio();render();toySound('pop');
-    const token=audioToken;
-    setTimeout(()=>{if(audioToken===token&&!modal&&game.cafe===c&&game.status==='playing'&&c.phase==='decorate')playAudio('quest-serve');},320);
+    render();cafeSpeak();
   }
   if(a==='feed')cafeFeed();
   if(a==='pop'&&c.phase==='magic'){
@@ -1020,7 +1275,7 @@ function cafeAction(el,direct=false){
       document.querySelector('.ca-stars')?.setAttribute('aria-label',game.score+' points, '+c.served.length+' of 3 orders');
     }
     if(kind===0){
-      aimAtMouth(el);el.disabled=true;stopAudio();toySound('pop');
+      aimAtMouth(el);el.disabled=true;playAudio('count-'+c.popped.length);
       const pet=document.querySelector('.ca-pet');
       pet.innerHTML=cafeGuest(c.guest,'open',kind);
       clearTimeout(faceTimer);
@@ -1030,7 +1285,7 @@ function cafeAction(el,direct=false){
       cafeAnimate(document.querySelector('.ca-pet'),'ca-dance');
     }else{
       el.disabled=true;document.querySelectorAll('.ca-arch path')[i].classList.add('painted');
-      stopAudio();chime(c.popped.length===3?'win':'tap');
+      playAudio('color-'+i,{after:()=>{if(c.popped.length===3)chime('win');}});
     }
   }
   if(a==='next')cafeNext();
@@ -1044,7 +1299,7 @@ function cancelCafeDrag(){
   cafeDrag=null;
 }
 document.addEventListener('pointerdown',event=>{
-  const el=event.target.closest('[data-action="ca-pick"],[data-action="ca-feed"],[data-action="ca-top"]');
+  const el=event.target.closest('[data-action="ca-pick"],[data-action="ca-feed"],[data-action="ca-top"],[data-action="ca-stamp"]');
   if(!el||el.disabled||modal||event.button>0||cafeDrag||!game?.cafe)return;
   el.setPointerCapture?.(event.pointerId);
   cafeDrag={el,pointer:event.pointerId,x:event.clientX,y:event.clientY};
@@ -1057,7 +1312,7 @@ document.addEventListener('pointermove',event=>{
     d.ghost=source.cloneNode(true);d.ghost.classList.add('ca-ghost');d.ghost.setAttribute('aria-hidden','true');
     d.ghost.style.width=source.getBoundingClientRect().width+'px';document.body.appendChild(d.ghost);
     d.el.classList.add('ca-held');
-    if(d.el.dataset.action!=='ca-top'){
+    if(!['ca-top','ca-stamp'].includes(d.el.dataset.action)){
       const face=document.querySelector('.ca-pet .ca-model > img');
       d.oldFace=face.src;face.src=cafeSource(GUESTS[game.cafe.guest]+'-open');
       document.querySelector('.ca-pet').classList.add('ca-wait');
@@ -1067,7 +1322,7 @@ document.addEventListener('pointermove',event=>{
 });
 document.addEventListener('pointerup',event=>{
   const d=cafeDrag;if(!d||d.pointer!==event.pointerId)return;
-  const topping=d.el.dataset.action==='ca-top';
+  const topping=['ca-top','ca-stamp'].includes(d.el.dataset.action);
   const box=document.querySelector(topping?'.ca-finished':'.ca-pet')?.getBoundingClientRect();
   const inside=box&&event.clientX>box.left-35&&event.clientX<box.right+35&&event.clientY>box.top-35&&event.clientY<box.bottom+35;
   cancelCafeDrag();if(!d.ghost)return;
@@ -1104,17 +1359,20 @@ let player=null,audioToken=0,audioCtx=null;
 const effectNodes=new Set();
 function stopEffects(){for(const node of effectNodes){node.o.onended=null;try{node.o.stop();}catch{}node.o.disconnect();node.g.disconnect();}effectNodes.clear();}
 function stopAudio(){audioToken++;if(player){player.onended=null;player.onerror=null;player.pause();player=null;}stopEffects();if('speechSynthesis'in window)window.speechSynthesis.cancel();}
-function audioSource(key){return /^[A-Z]$/.test(key)||WORDS.some(w=>w.id===key)?`./audio/child-v1/${encodeURIComponent(key)}.mp3`:`./audio/play-v2/${encodeURIComponent(key)}.mp3`;}
+function audioSource(key){
+  if(Object.hasOwn(TALK_LINES,key)||Object.hasOwn(PICTURE_LINES,key))return './audio/talk-v4/'+key+'.mp3';
+  return /^[A-Z]$/.test(key)||WORDS.some(w=>w.id===key)?`./audio/child-v1/${encodeURIComponent(key)}.mp3`:`./audio/play-v2/${encodeURIComponent(key)}.mp3`;}
 function playAudio(key,{after,interrupt=true}={}){
   if(interrupt)stopAudio();const token=audioToken;
   if(!state.settings.sound){after?.();return;}
-  const audio=new Audio(LETTER_FOREST_AUDIO[key]);player=audio;audio.volume=.8;
+  const audio=new Audio(LETTER_FOREST_AUDIO[key]);player=audio;audio.forestKey=key;audio.volume=.8;
   let handled=false;
   const done=()=>{if(handled)return;handled=true;if(audioToken===token){if(player===audio)player=null;after?.();}};
   const fallback=()=>{
     if(handled||audioToken!==token)return;handled=true;
     if(player===audio)player=null;
-    if(game&&game.status!=='result'){game.audioFailed=true;updateTarget();}
+    if(game&&game.status!=='result'){game.audioFailed=true;updateTarget();
+      if(game.cafe?.phase==='picture')revealStamp();}
     toast('Audio is unavailable. The target letter is shown.');after?.();
   };
   audio.onended=done;audio.onerror=fallback;audio.play().catch(fallback);
@@ -1250,7 +1508,7 @@ function pause(){if(!game||game.ended||!['playing','ready','reward'].includes(ga
 function resume(){if(!game||game.status!=='paused')return;const previous=game.beforePause||'playing';closeModal();game.status=previous;render();lastFrame=performance.now();if(previous==='playing'){if(game.cafe)cafeSpeak();else if(!game.quest||game.quest.phase==='choose')targetAudio();else if(['prep','finale','serve'].includes(game.quest.phase))questFinaleAudio();else game.quest.voiceDone=true;}if(previous!=='ready')frame=requestAnimationFrame(loop);}
 function showRest(){restPrevious=game.status;game.status='rest';cancelAnimationFrame(frame);stopAudio();restUntil=Date.now()+20000;openModal('rest');playAudio('rest');clearInterval(restTimer);restTimer=setInterval(()=>{const left=Math.max(0,Math.ceil((restUntil-Date.now())/1000));const el=document.getElementById('rest-seconds');if(el)el.textContent=left||'✓';const btn=document.querySelector('[data-action="rest-resume"]');if(btn)btn.disabled=left>0;},250);}
 function resumeRest(){if(Date.now()<restUntil)return;clearInterval(restTimer);playSinceRest=0;game.status=restPrevious;closeModal();render();lastFrame=performance.now();if(game.status==='playing'){if(game.cafe)cafeSpeak();else if(!game.quest||game.quest.phase==='choose')targetAudio();else if(['prep','finale','serve'].includes(game.quest.phase))questFinaleAudio();else game.quest.voiceDone=true;frame=requestAnimationFrame(loop);}else if(game.status==='ready'&&!game.cafe)playAudio(game.mode+'-intro');}
-function endGame(){if(!game||game.ended)return;stopAudio();cancelAnimationFrame(frame);clearInterval(restTimer);closeModal();liveToken++;F.finish(game,state);persist();screen='result';render();if(game.quest?.complete)playAudio('quest-win',{after:()=>chime('win')});else if(game.cafe?.isNew)playAudio('new-sticker',{after:()=>chime('win')});else if(game.score)playAudio('done',{after:()=>chime('win')});else chime('win');window.scrollTo(0,0);}
+function endGame(){if(!game||game.ended)return;stopAudio();cancelAnimationFrame(frame);clearInterval(restTimer);closeModal();liveToken++;F.finish(game,state);persist();screen='result';render();if(game.quest?.complete)playAudio('quest-win',{after:()=>chime('win')});else if(game.cafe)playAudio('bye',{after:()=>chime('win')});else if(game.score)playAudio('done',{after:()=>chime('win')});else chime('win');window.scrollTo(0,0);}
 function goHome(){startCafe();}
 
 function openModal(type){cancelCafeDrag();cancelQuestDrag();if(!modal)lastFocus=document.activeElement;modal=type;app.inert=true;document.body.classList.add('modal-open');renderModal();modalRoot.querySelector('button,input')?.focus();}
@@ -1260,12 +1518,23 @@ function enterParent(){parentTab='task';draft=structuredClone(state.task);select
 function modalShell(title,desc,content,small=false){return `<div class="modal-backdrop"><section class="parent-modal ${small?'small':''}" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-header"><div><h2 id="modal-title">${title}</h2>${desc?`<p>${desc}</p>`:''}</div><button class="round-button" data-action="close-modal" aria-label="Close dialog">${icon('close')}</button></div>${content}</section></div>`;}
 function taskForm(){return `<div class="field"><label class="field-title">Which letters today?</label><div class="option-row">${['upper','lower','mixed'].map(c=>`<button class="option ${draft.case===c?'active':''}" data-action="task-case" data-value="${c}">${caseName(c)}${c!=='upper'&&!state.settings.lower?' 🔒':''}</button>`).join('')}</div></div><div class="field"><label class="field-title">Letters for Cookie Café, adventures, Letter Catch and Hungry Snake</label><div class="option-row">${state.groups.map(g=>`<button class="option" data-action="task-group" data-value="${esc(g.id)}"><i class="dot" style="--color:${g.color}"></i>${esc(g.name)}</button>`).join('')}</div><div class="letter-picker">${ALPHABET.map(l=>`<button data-action="task-letter" data-letter="${l}" class="${draft.letters.includes(l)?'selected':''}" aria-pressed="${draft.letters.includes(l)}">${shown(l,draft.case)}</button>`).join('')}</div><div class="select-bar"><span>Selected: ${draft.letters.length} </span><div><button data-action="task-all">All</button><button data-action="task-clear">Clear</button></div></div></div><div class="field"><label class="field-title">Words for Word Friends</label><div class="word-picker">${WORDS.map(w=>`<button data-action="task-word" data-word="${w.id}" class="${draft.words.includes(w.id)?'selected':''}" aria-pressed="${draft.words.includes(w.id)}"><span>${w.emoji}</span><b>${w.id}</b></button>`).join('')}</div><p class="note">Word games use letters from these words. This word list is separate from the letter range above. Connect each repeated letter separately.</p></div><div class="modal-footer"><button class="secondary" data-action="close-modal">Cancel</button><button class="primary" data-action="save-task">Save and play</button></div>`;}
 function groupForm(){return `<div class="option-row">${['upper','lower'].map(c=>`<button class="option ${parentCase===c?'active':''}" data-action="group-case" data-value="${c}">${c==='upper'?'ABC uppercase':'abc lowercase'}</button>`).join('')}</div><p class="note">Select letters, then choose a group. Uppercase and lowercase are tracked separately. Scores never change mastery automatically.</p><div class="letter-picker">${ALPHABET.map(l=>`<button data-action="group-letter" data-letter="${l}" class="${selected.has(l)?'selected':''}" aria-pressed="${selected.has(l)}" aria-label="${F.glyph(l,parentCase)}, ${esc(groupFor(l,parentCase).name)}">${F.glyph(l,parentCase)}<i class="dot" style="--color:${groupFor(l,parentCase).color}"></i></button>`).join('')}</div><div class="select-bar"><span>Selected: ${selected.size} </span><div><button data-action="group-all">All</button><button data-action="group-clear">Clear</button></div></div><div class="group-assignment"><p>Move to group (saves now)</p><div class="option-row">${state.groups.map(g=>`<button class="option" data-action="assign-group" data-value="${esc(g.id)}" ${selected.size?'':'disabled'}><i class="dot" style="--color:${g.color}"></i>${esc(g.name)}</button>`).join('')}</div></div><form class="add-group" id="add-group"><input name="name" maxlength="24" placeholder="New group, e.g. Needs practice" aria-label="New group name" required><button class="secondary" ${state.groups.length>=10?'disabled':''}>Add</button></form>`;}
-const SETTINGS={lower:['Enable lowercase','Enable lowercase when ready, or alternate cases between rounds.'],sound:['Voice and sound','Recorded letter names and words. Muting always reveals the target letter.'],hints:['Show the target letter','On by default. Turn off to find letters by listening alone.'],lowMotion:['Reduce motion','Reduce decorative motion. Essential game movement remains.']};
-function settingsForm(){return `<div class="field"><label class="field-title">Letter-finding time</label><div class="option-row">${[30,60,90].map(n=>`<button class="option ${state.settings.duration===n?'active':''}" data-action="duration" data-value="${n}">${n} seconds</button>`).join('')}</div><p class="note">Only letter-finding uses the timer. Decorating, cooking, feeding, pauses and rewards do not. Wrong choices never lose points.</p></div><div class="field"><label class="field-title">Letter falling speed</label><div class="option-row">${[['slow','Slow'],['normal','Faster']].map(([k,v])=>`<button class="option ${state.settings.speed===k?'active':''}" data-action="speed" data-value="${k}">${v}</button>`).join('')}</div></div>${Object.entries(SETTINGS).map(([key,[title,desc]])=>`<div class="setting-row"><div><h3>${title}</h3><p>${desc}</p></div><button class="switch ${state.settings[key]?'on':''}" data-action="setting" data-value="${key}" role="switch" aria-label="${title}" aria-checked="${state.settings[key]}"><span></span></button></div>`).join('')}<div class="field"><label class="field-title">Take a break after</label><div class="option-row">${[3,5,8].map(n=>`<button class="option ${state.settings.restMinutes===n?'active':''}" data-action="rest-setting" data-value="${n}">${n} minutes</button>`).join('')}</div><p class="note">Play time adds up across rounds. Breaks last at least 20 seconds. Gentle colors do not replace breaks.</p></div><p class="note">Settings save automatically in this browser. Progress does not sync across devices.</p>`;}
+const SETTINGS={pictures:['Picture orders','After finding a letter, listen and stamp a matching picture. Applies to the next cookie. Drag a letter straight to a friend for a quick bite.'],lower:['Enable lowercase','Enable lowercase when ready, or alternate cases between rounds.'],sound:['Voice and sound','Recorded letter names and words. Muting always reveals the target letter.'],hints:['Show the target letter','On by default. Turn off to find letters by listening alone.'],lowMotion:['Reduce motion','Reduce decorative motion. Essential game movement remains.']};
+function settingsForm(){return `<div class="field"><label class="field-title">Letter-finding time</label><div class="option-row">${[30,60,90].map(n=>`<button class="option ${state.settings.duration===n?'active':''}" data-action="duration" data-value="${n}">${n} seconds</button>`).join('')}</div><p class="note">Only letter-finding uses the timer. Picture orders, decorating, cooking, feeding, pauses and rewards do not. Wrong choices never lose points.</p></div><div class="field"><label class="field-title">Letter falling speed</label><div class="option-row">${[['slow','Slow'],['normal','Faster']].map(([k,v])=>`<button class="option ${state.settings.speed===k?'active':''}" data-action="speed" data-value="${k}">${v}</button>`).join('')}</div></div>${Object.entries(SETTINGS).map(([key,[title,desc]])=>`<div class="setting-row"><div><h3>${title}</h3><p>${desc}</p></div><button class="switch ${state.settings[key]?'on':''}" data-action="setting" data-value="${key}" role="switch" aria-label="${title}" aria-checked="${state.settings[key]}"><span></span></button></div>`).join('')}<div class="field"><label class="field-title">Take a break after</label><div class="option-row">${[3,5,8].map(n=>`<button class="option ${state.settings.restMinutes===n?'active':''}" data-action="rest-setting" data-value="${n}">${n} minutes</button>`).join('')}</div><p class="note">Play time adds up across rounds. Breaks last at least 20 seconds. Gentle colors do not replace breaks.</p></div><p class="note">Settings save automatically in this browser. Progress does not sync across devices.</p>`;}
 function recordsForm(){return `<div class="parent-summary"><div><b>${state.history.length}</b><span>games played</span></div><div><b>${state.badges.length}</b><span>badges</span></div></div><div class="parent-summary">${Object.entries(GAME_NAMES).map(([k,v])=>`<div><b>${state.scores[k]}</b><span>${v} best</span></div>`).join('')}</div>${state.history.slice(0,15).map(h=>`<div class="history-item"><div>${esc(GAME_NAMES[h.mode]||'Letter practice')}<small>${new Date(h.at).toLocaleString('en-US',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small></div><b>${Number.isFinite(h.score)?h.score+' points':h.total+' rounds'}</b></div>`).join('')||'<p class="note">Play a round to see your history here.</p>'}`;}
 const PROMPT_AUDIO=[["beans-intro", "Catch the letter!"], ["words-intro", "Let's make a word!"], ["snake-intro", "Feed the little snake!"], ["done", "Great playing!"], ["rest", "Time for a little break. Look far away and stretch!"], ["again", "Listen again!"], ["badge", "A new friend!"], ["kitchen-intro", "I'm hungry! What shall we make?"], ["bath-intro", "I'm all muddy! Pop the letter bubbles!"], ["hatch-intro", "Who's in the egg? Bring me a star!"], ["quest-yum", "Yummy! More, please!"], ["quest-clean", "Splash!"], ["quest-crack", "Wiggle, wiggle!"], ["quest-cook", "Stir, stir, stir!"], ["quest-serve", "Open wide! Feed me!"], ["quest-pop", "Pop, pop, pop!"], ["quest-tap", "Knock, knock! Who's there?"], ["quest-win", "A present for you!"], ["quest-pet", "Hee hee! That tickles!"], ["chop", "Chop, chop, chop!"], ["blend", "Let's blend it!"], ["soup", "Let's make soup!"], ["smoothie", "Let's make a smoothie!"], ["oops", "Oops! Try again!"], ["full", "Mmm! Thank you!"], ["burp", "Oops! Excuse me!"], ["boop", "Boop!"], ["splash", "Splish, splash!"], ["hello", "Hello, little friend!"]];
 PROMPT_AUDIO.push(...CAFE_LINES);
-function audioForm(){return `<p class="note">Tap to listen. Uppercase and lowercase use the same letter name. Compare B, D and E here. Previews have no reward sounds and do not affect scores. ${state.settings.sound?'':'Sound is off. Turn on Voice and sound in Settings first.'}</p><div class="field"><h3 class="field-title">26 letters</h3><div class="letter-picker">${ALPHABET.map(l=>`<button data-action="preview-audio" data-audio="${l}" aria-label="Listen to letter ${l}">${l}</button>`).join('')}</div></div><div class="field"><h3 class="field-title">10 words</h3><div class="word-picker">${WORDS.map(w=>`<button data-action="preview-audio" data-audio="${w.id}" aria-label="Listen to word ${w.id}"><span>${w.emoji}</span><b>${w.id}</b></button>`).join('')}</div></div><div class="field"><h3 class="field-title">${PROMPT_AUDIO.length} English prompts</h3><div class="option-row">${PROMPT_AUDIO.map(([key,label])=>`<button class="option" data-action="preview-audio" data-audio="${key}">${label}</button>`).join('')}</div></div>`;}
+function pictureAudioForm(){
+  const preview=(key,text)=>`<button class="option" data-action="preview-audio" data-audio="${key}">${icon('sound')}${esc(text)}</button>`;
+  return `<div class="field"><h3 class="field-title">English to use together</h3>
+    <p class="note">Take turns at snack time. Ask “Can I have an apple?” Wait for your child to hand it over or say “Here you go!” Say “Thank you!” and swap roles. No microphone or speaking test.</p>
+    <div class="option-row">${['give','thanks','welcome'].map(k=>preview(k,TALK_LINES[k])).join('')}</div>
+    <h3 class="field-title">Picture orders</h3>
+    <p class="note">The letters in your task come first. Tap either phrase to hear it.</p>
+    ${[...state.task.letters,...ALPHABET.filter(l=>!state.task.letters.includes(l))].map(l=>`<div class="talk-preview">${pictureArt(l)}${preview('link-'+l,PICTURE_LINES['link-'+l])}${preview('ask-'+l,PICTURE_LINES['ask-'+l])}</div>`).join('')}
+    <h3 class="field-title">Everyday English</h3>
+    <div class="option-row">${Object.entries(TALK_LINES).filter(([k])=>!['give','thanks','welcome'].includes(k)).map(([k,text])=>preview(k,text)).join('')}</div></div>`;
+}
+function audioForm(){return `<p class="note">Tap to listen. Uppercase and lowercase use the same letter name. Compare B, D and E here. Previews have no reward sounds and do not affect scores. ${state.settings.sound?'':'Sound is off. Turn on Voice and sound in Settings first.'}</p><div class="field"><h3 class="field-title">26 letters</h3><div class="letter-picker">${ALPHABET.map(l=>`<button data-action="preview-audio" data-audio="${l}" aria-label="Listen to letter ${l}">${l}</button>`).join('')}</div></div>${pictureAudioForm()}<div class="field"><h3 class="field-title">10 words</h3><div class="word-picker">${WORDS.map(w=>`<button data-action="preview-audio" data-audio="${w.id}" aria-label="Listen to word ${w.id}"><span>${w.emoji}</span><b>${w.id}</b></button>`).join('')}</div></div><div class="field"><h3 class="field-title">${PROMPT_AUDIO.length} English prompts</h3><div class="option-row">${PROMPT_AUDIO.map(([key,label])=>`<button class="option" data-action="preview-audio" data-audio="${key}">${label}</button>`).join('')}</div></div>`;}
 function parentContent(){return `<nav class="parent-tabs" aria-label="Parent settings">${[['task','Task'],['groups','Mastery'],['settings','Settings'],['audio','Audio'],['records','History']].map(([key,label])=>`<button data-action="parent-tab" data-value="${key}" class="${parentTab===key?'active':''}">${label}</button>`).join('')}</nav>${{task:taskForm,groups:groupForm,settings:settingsForm,audio:audioForm,records:recordsForm}[parentTab]()}`;}
 function renderModal(){
   if(!modal)return;
