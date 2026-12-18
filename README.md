@@ -1,8 +1,21 @@
 # Letter Forest 🦊
 
-[Play Letter Forest](https://nuncazzz.github.io/letter-forest/?v=icing-8)
+[Play Letter Forest](https://nuncazzz.github.io/letter-forest/?v=mama-9)
 
 An English-only alphabet playground for little hands. Cook for Foxy, splash in the bath and hatch a new friend. Works in a phone, tablet or desktop browser without an account or installation.
+
+## Where’s Mama?
+
+**Tap the wiggly basket.** Who’s inside the egg? Pick a picture, tap the egg for a surprise or use Voice play to say “A duck!” or “A chick!” The little one has just hatched and needs help finding Mama.
+
+- Make a pair of letter cookies. Give one to the baby and pack the other for Mama.
+- Follow the green feather across the pond or the red one through the flowers. Tap the next lily pad or flower to hear its letter. The route uses your selected letters and case.
+- Catch the cookie when the wind picks up. Tap the hiding spot or call “Quack, quack!” or “Cheep, cheep!” Share the saved cookie with Mama by touch or say “Here you go!”
+- Tap the toy camera for a family illustration. The sticker book keeps the latest picture of each family in this browser. The game never uses your camera.
+
+You can play the whole adventure by touch. To use speech, tap the blue microphone when the egg appears and choose a mode with a grown-up. All 34 lines are in **Parents → Audio → Where’s Mama?**
+
+The adventure opens by default with **Story talk** on and **Guided rounds** off. Tap the grid in the top left to switch between **Where’s Mama?** and **Cookie Café** or find the other games.
 
 ## Cookie Café
 
@@ -79,7 +92,7 @@ Progress stays in the current browser. Existing letter selections, groups, badge
 
 ## Voice
 
-All game guidance is English, using the Ana synthetic child voice. The game includes 591 MP3 clips. There are 164 original recordings, 104 lines across the 26 picture stories, 61 longer play lines, 115 guided story responses and 147 short lines for free play. The original alphabet and word recordings are unchanged. The game plays static audio and never calls a speech-generation service while playing. Speech takes priority over sound effects. Muting or an audio failure reveals the target letter.
+All game guidance is English, using the Ana synthetic child voice. The game includes 625 MP3 clips. There are 164 original recordings, 104 lines across the 26 picture stories, 61 longer play lines, 115 guided story responses, 147 short lines for free play and 34 lines for the family adventure. The original alphabet and word recordings are unchanged. The game plays static audio and never calls a speech-generation service while playing. Speech takes priority over sound effects. Muting or an audio failure reveals the target letter.
 
 The built-in speech models were trained on synthetic examples generated locally with the [Piper en_US-libritts_r-medium voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/libritts_r/medium/MODEL_CARD), based on [LibriTTS-R by Koizumi et al.](https://www.openslr.org/141/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Only the compact classifiers are bundled in the game.
 
@@ -87,6 +100,6 @@ The built-in speech models were trained on synthetic examples generated locally 
 
 ## Run and publish
 
-To play locally, run `python3 -m http.server 4173` in this directory and open http://localhost:4173. GitHub Pages serves the root of the main branch. Keep `index.html`, `cafe-audio-v6.js`, `cafe-art-v3.js`, `english-audio-v2.js`, `picture-words-v4.js`, `daily-english-v4.js`, seven `story-*-v6.json` packs, six `chat-*-v7.json` packs and five `play-*-v8.json` packs together. The old `quest-audio.js` is retained for cached pages only.
+To play locally, run `python3 -m http.server 4173` in this directory and open http://localhost:4173. GitHub Pages serves the root of the main branch. Keep `index.html`, `cafe-audio-v6.js`, `cafe-art-v3.js`, `english-audio-v2.js`, `picture-words-v4.js`, `daily-english-v4.js`, seven `story-*-v6.json` packs, six `chat-*-v7.json` packs, five `play-*-v8.json` packs and `family-v9.json` together. The old `quest-audio.js` is retained for cached pages only.
 
 Fredoka is used under the SIL Open Font License. The license is included with the embedded font in index.html.
